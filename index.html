@@ -2158,6 +2158,15 @@
       return state.players.find(p => p.id === id) || null;
     }
 
+    function adjustPlayerHand(id, delta) {
+      const p = getPlayer(id);
+      if (!p) return;
+      pushUndoSnapshot();
+      p.handCount = Math.max(0, Math.min(3, (p.handCount || 0) + delta));
+      saveState();
+      renderSidebar();
+    }
+
     function eliminatePlayer(id, reason) {
       const p = getPlayer(id);
       if (!p || !p.alive) return;
