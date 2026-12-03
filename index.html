@@ -560,6 +560,16 @@
     </section>
   </main>
 
+  <!-- FOOTER FIRMA ROSICASALENTINO -->
+  <footer class="mt-auto border-t border-[#283c44] bg-[#081116]/90 py-3 px-4">
+    <div class="max-w-7xl mx-auto flex items-center justify-center gap-2.5 text-xs text-[#b8ab96]">
+      <img src="nuovo%20logo_2.jpg" alt="Logo RosicaSalentino"
+        onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='logo-rosicasalentino.jpg';}else{this.style.display='none';}"
+        class="w-7 h-7 rounded-md object-contain bg-black border border-[#3a525b] shrink-0" />
+      <span>Un gioco di <strong class="text-[#efe3cc] tracking-wide">RosicaSalentino</strong></span>
+    </div>
+  </footer>
+
   <!-- ==================== MODAL: MAZZO 80 CARTE REFERENCE ==================== -->
   <div id="modal-deck" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
     <div class="card-panel rounded-2xl max-w-4xl w-full max-h-[88vh] flex flex-col shadow-2xl border-[#d9b982]/50">
@@ -1159,7 +1169,6 @@
     // ==================== INDAGINE PHASE & VOTE VALIDATION ====================
     function renderIndaginePhase() {
       const alivePlayers = state.players.filter(p => p.alive);
-      const allPlayers = state.players;
 
       // Populate actor & cards
       const actorSel = document.getElementById('ind-actor');
@@ -1275,7 +1284,6 @@
     }
 
     function validateIndagineVotes() {
-      // Regolamento 5.1: tutti i partecipanti (vivi + laurieddri) votano per i candidati al Ballottaggio, max 1 voto ciascuno
       const totalVoters = state.players.length;
       const inputs = Array.from(document.querySelectorAll('.ind-vote-input'));
       let totalVotes = 0;
@@ -1317,7 +1325,6 @@
         voteMap[inp.dataset.playerId] = Math.max(0, parseInt(inp.value, 10) || 0);
       });
 
-      // Sort by votes desc, tie-breaker clockwise from left of last dead player
       const sorted = [...alivePlayers].sort((a, b) => {
         const diff = (voteMap[b.id] || 0) - (voteMap[a.id] || 0);
         if (diff !== 0) return diff;
@@ -1363,7 +1370,6 @@
       document.getElementById('ballot-cand-a-badges').innerHTML = getBallotCandidateTags(candA.id);
       document.getElementById('ballot-cand-b-badges').innerHTML = getBallotCandidateTags(candB.id);
 
-      // Active modifiers banner
       const modBox = document.getElementById('ballot-active-modifiers');
       const notes = [];
       state.ballot.ninaLinks.forEach(l => {
@@ -1391,7 +1397,6 @@
         modBox.classList.add('hidden');
       }
 
-      // Populate actor selector (all alive players, highlighting candidates)
       const alivePlayers = state.players.filter(p => p.alive);
       const actorSel = document.getElementById('bal-actor');
       actorSel.innerHTML = alivePlayers.map(p => {
@@ -1418,7 +1423,6 @@
       const isCand = actorId === state.ballot.candA || actorId === state.ballot.candB;
       const cardSel = document.getElementById('bal-card');
 
-      // Candidates can play any Attacco or Difesa; external players can only play #06 reaction
       const cards = ACTION_CARDS.filter(c => {
         if (c.type !== 'Attacco' && c.type !== 'Difesa') return false;
         if (!isCand && c.id !== '06') return false;
@@ -1511,35 +1515,33 @@
         return;
       }
 
-      // Apply specific card mechanics
       switch (card.id) {
-        case '01': // Tamburello di Nociglia
+        case '01':
           if (!state.nightProtections.includes(target.id)) {
             state.nightProtections.push(target.id);
           }
           addChronicle(`[Difendi] ${actor.name} gioca #01 Tamburello di Nociglia: ${target.name} è protetto dal morso delle Tarantole stanotte.`);
           break;
 
-        case '02': // La Uzzeddha
+        case '02':
           if (!state.ballot.uzzeddhaIds.includes(actor.id)) {
             state.ballot.uzzeddhaIds.push(actor.id);
           }
           addChronicle(`[Difendi] ${actor.name} gioca #02 La Uzzeddha: guadagnerà +3 punti se eliminato in questo Ballottaggio.`);
           break;
 
-        case '03': // Ferie dai Campi
+        case '03':
           if (!state.nightProtections.includes(actor.id)) {
             state.nightProtections.push(actor.id);
           }
           addChronicle(`[Difendi] ${actor.name} gioca #03 Ferie dai Campi: immune dal morso delle Tarantole stanotte.`);
           break;
 
-        case '04': // Grazia di San Paolo
+        case '04':
           {
             const oppId = actor.id === state.ballot.candA ? state.ballot.candB : state.ballot.candA;
             const opp = getPlayer(oppId);
             if (opp) opp.ballotPoints += 1;
-            // Both draw 1 card (up to max 3)
             if (actor.handCount < 3) actor.handCount += 1;
             if (opp && opp.handCount < 3) opp.handCount += 1;
             addChronicle(`[Difendi] ${actor.name} gioca #04 Grazia di San Paolo! Ballottaggio annullato: ${opp ? opp.name : 'Avversario'} prende +1 pt ed entrambi ripescano 1 carta.`);
@@ -1550,28 +1552,28 @@
             return;
           }
 
-        case '05': // Una Vita in Più
+        case '05':
           if (!state.ballot.extraLifeIds.includes(actor.id)) {
             state.ballot.extraLifeIds.push(actor.id);
           }
           addChronicle(`[Difendi] ${actor.name} gioca #05 Una Vita in Più: se perde questo Ballottaggio resta vivo (0 pt).`);
           break;
 
-        case '06': // A Raccogliere Zanguni
+        case '06':
           addChronicle(`[Difendi] ${actor.name} gioca #06 A Raccogliere Zanguni contro ${target ? target.name : 'l\'avversario'}.`);
           break;
 
-        case '07': // La Tua Nina
+        case '07':
           state.ballot.ninaLinks.push({ ownerId: actor.id, ninaId: target.id });
           addChronicle(`[Pizzica] ${actor.name} gioca #07 La Tua Nina scegliendo ${target.name}!`);
           break;
 
-        case '08': // Dipendenti Fino alla Morte
+        case '08':
           state.deathBonds.push({ aId: actor.id, bId: target.id });
           addChronicle(`[Pizzica] ${actor.name} gioca #08 Dipendenti Fino alla Morte con ${target.name} (legame notturno permanente).`);
           break;
 
-        case '09': // Persi la Voce
+        case '09':
           if (state.ballot.candA === actor.id) {
             state.ballot.candA = target.id;
           } else if (state.ballot.candB === actor.id) {
@@ -1581,7 +1583,7 @@
           addChronicle(`[Pizzica] ${actor.name} gioca #09 Persi la Voce e manda ${target.name} al Ballottaggio al suo posto (+3 pt se vince)!`);
           break;
 
-        case '10': // La Figura de lu Pezzente
+        case '10':
           {
             const oppId = actor.id === state.ballot.candA ? state.ballot.candB : state.ballot.candA;
             const opp = getPlayer(oppId);
@@ -1610,7 +1612,6 @@
     }
 
     function validateBallotVotes() {
-      // Regolamento 5.2: votano solo i giocatori vivi esclusi i due candidati al Ballottaggio (i laurieddri non votano)
       const eligibleVoters = state.players.filter(p => p.alive && p.id !== state.ballot.candA && p.id !== state.ballot.candB);
       const eligibleVotersCount = eligibleVoters.length;
       const vA = Math.max(0, parseInt(document.getElementById('votes-cand-a').value, 10) || 0);
@@ -1658,7 +1659,6 @@
 
       pushUndoSnapshot();
 
-      // Regolamento 5.2: in caso di parità nella votazione finale, entrambi restano in gioco e nessuno ottiene il punto
       if (vA === vB) {
         if (typeof candA.handBeforeBallot === 'number') candA.handCount = candA.handBeforeBallot;
         if (typeof candB.handBeforeBallot === 'number') candB.handCount = candB.handBeforeBallot;
@@ -1676,7 +1676,6 @@
         winner.handCount = winner.handBeforeBallot;
       }
 
-      // Winner points (unless forfeited via #10 Pezzente)
       const forfeitedWin = state.ballot.pezzenteInfo && state.ballot.pezzenteInfo.attackerId === winner.id;
       if (!forfeitedWin) {
         const pts = state.ballot.replacedBoost[winner.id] || 1;
@@ -1686,7 +1685,6 @@
         addChronicle(`Ballottaggio vinto da ${winner.name} (0 pt per effetto #10 La Figura de lu Pezzente; mano ripristinata).`);
       }
 
-      // Winner Nina link bonus
       state.ballot.ninaLinks.forEach(link => {
         if (link.ownerId === winner.id) {
           const nina = getPlayer(link.ninaId);
@@ -1697,18 +1695,15 @@
         }
       });
 
-      // Loser Uzzeddha bonus (#02)
       if (state.ballot.uzzeddhaIds.includes(loser.id)) {
         loser.abilityPoints += 3;
         addChronicle(`Effetto #02 La Uzzeddha: ${loser.name} guadagna +3 punti extra prima dell'esito!`);
       }
 
-      // Check #05 Una Vita in Più
       if (state.ballot.extraLifeIds.includes(loser.id)) {
         addChronicle(`Effetto #05 Una Vita in Più: ${loser.name} perde il Ballottaggio (${vA}-${vB}) ma resta VIVO (0 pt)!`);
       } else {
         eliminatePlayer(loser.id, `eliminato al Ballottaggio (${vA} - ${vB})`);
-        // Check Loser Nina link death
         state.ballot.ninaLinks.forEach(link => {
           if (link.ownerId === loser.id) {
             const nina = getPlayer(link.ninaId);
@@ -1739,7 +1734,6 @@
 
       const blocks = [];
 
-      // LIVELLO 3: LU SACRISTANU DI GALATINA (1° chiamata)
       if (level >= 3) {
         const sacristanu = state.players.find(p => p.roleId === 'sacristanu');
         const sacAlive = sacristanu && sacristanu.alive;
@@ -1760,7 +1754,6 @@
           `
         });
 
-        // LIVELLO 3: LAURIEDDRI & IL VIOLINISTA (2° chiamata)
         const violinista = state.players.find(p => p.roleId === 'violinista');
         const violAlive = violinista && violinista.alive;
         blocks.push({
@@ -1780,7 +1773,6 @@
         });
       }
 
-      // TARANTOLA MADRE, TARANTOLA E TARANTOLA SEGRETA
       const activeTarantulas = state.players.filter(p => p.faction === 'Lycosa Tarantula' && p.alive);
       const segreta = state.players.find(p => p.roleId === 'tarantola_segreta' && p.alive);
       const segretaUnrevealed = segreta && !segreta.secretTarantulaRevealed;
@@ -1830,7 +1822,6 @@
         });
       }
 
-      // TAMBURELLISTA – UCCIO (LIV 1+)
       const tamburellista = state.players.find(p => p.roleId === 'tamburellista');
       const tambAlive = tamburellista && tamburellista.alive;
       blocks.push({
@@ -1847,7 +1838,6 @@
         `
       });
 
-      // MACARA – MELUCCIA (LIV 1+)
       const macara = state.players.find(p => p.roleId === 'macara');
       const macAlive = macara && macara.alive;
       blocks.push({
@@ -1864,7 +1854,6 @@
         `
       });
 
-      // TABACCHINE SALVATE DAL TAMBURELLISTA (LIV 1+)
       const savedTabacchine = state.players.filter(p => p.alive && p.isTabacchina && p.tabacchinaSavedCanInspect);
       blocks.push({
         title: `${level >= 3 ? '6' : '4'}. Tabacchine Salvate dal Tamburellista`,
@@ -1882,7 +1871,6 @@
         ` : `<p class="text-xs text-[#9cb0b8]">Mostra silenziosamente la fazione del laurieddru indicato alla Tabacchina abilitata.</p>`
       });
 
-      // LIVELLO 2+: MESCIA – DORINA & MASSARU – DON MARIO
       if (level >= 2) {
         const mescia = state.players.find(p => p.roleId === 'mescia');
         const massaru = state.players.find(p => p.roleId === 'massaru');
@@ -1897,7 +1885,6 @@
         });
       }
 
-      // CHIUSURA NOTTE E SONATA FUNEBRE (LIV 3)
       const violinistaAlive = state.players.some(p => p.roleId === 'violinista' && p.alive);
       blocks.push({
         title: 'Chiusura della Fase Tarantismo',
@@ -1945,7 +1932,6 @@
       const nightDeaths = [];
       const dawnMessages = [];
 
-      // 1. Lu Sacristanu di Galatina blessing (Liv 3)
       if (sacristanu && sacristanuTargetId && !sacristanu.sacristanuBlessedIds.includes(sacristanuTargetId)) {
         const sTarget = getPlayer(sacristanuTargetId);
         if (sTarget && sTarget.alive) {
@@ -1959,7 +1945,6 @@
         }
       }
 
-      // 2. Macara investigation log
       if (macara && macaraTargetId) {
         const mTarget = getPlayer(macaraTargetId);
         if (mTarget) {
@@ -1967,7 +1952,6 @@
         }
       }
 
-      // 3. Tabacchina saved inspection log
       if (tabacchinaInspectId) {
         const deadT = getPlayer(tabacchinaInspectId);
         if (deadT) {
@@ -1975,7 +1959,6 @@
         }
       }
 
-      // 4. Tarantula attack resolution
       const activeTarantulas = state.players.filter(p => p.faction === 'Lycosa Tarantula' && p.alive);
       const segretaInTwoTargets = segreta && !segreta.secretTarantulaRevealed &&
         (tarantulaTargetId === segreta.id || tarantulaTarget2Id === segreta.id);
@@ -1987,7 +1970,6 @@
       } else if (tarantulaTargetId && activeTarantulas.length > 0) {
         const victim = getPlayer(tarantulaTargetId);
         if (victim && victim.alive) {
-          // Bonus 1° Tarantismo if Tamburellista is targeted
           if (state.cycle === 1 && victim.roleId === 'tamburellista') {
             if (madre) madre.abilityPoints += 2;
             tarantoleBase.forEach(tb => { tb.abilityPoints += 1; });
@@ -2028,7 +2010,6 @@
         }
       }
 
-      // Apply night deaths + permanent death bonds (#08 E damme la manu)
       nightDeaths.forEach(d => {
         const p = getPlayer(d.id);
         if (p && p.alive) {
@@ -2091,14 +2072,12 @@
       const mbriacuneAliveWin = winningFaction === 'Paesani' && state.players.some(p => p.roleId === 'mbriacune' && p.alive);
 
       state.players.forEach(p => {
-        // 1. Punti Fazione: +2 se vince ed è vivo, +1 se vince ed è laurieddru
         if (p.faction === winningFaction) {
           p.factionPoints = p.alive ? 2 : 1;
         } else {
           p.factionPoints = 0;
         }
 
-        // 3. Punti Individuali di Ruolo
         if (p.roleId === 'tabacchina_rita') {
           p.abilityPoints += deadTarantulasCount;
         }
@@ -2124,7 +2103,6 @@
           p.abilityPoints += 3;
         }
 
-        // 4. Punto Anima Gemella: +1 se sia il giocatore sia la sua Anima Gemella sono presenti e vivi a fine partita
         p.soulmatePoints = 0;
         if (p.alive && p.soulmateRoleId) {
           const partner = state.players.find(other => other.roleId === p.soulmateRoleId && other.alive);
@@ -2192,8 +2170,8 @@
         const btn = document.getElementById('filter-' + f);
         if (btn) {
           btn.className = f === filter
-            ? 'px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-800 text-white'
-            : 'px-2 py-0.5 rounded text-[11px] font-semibold bg-stone-800 text-stone-300';
+            ? 'px-2 py-0.5 rounded text-[11px] font-bold bg-[#efe3cc] text-[#1f1814]'
+            : 'px-2 py-0.5 rounded text-[11px] font-semibold bg-[#182e38] text-[#cbbda4]';
         }
       });
       renderActionLogs();
@@ -2245,7 +2223,6 @@
         return;
       }
 
-      // Active gameplay
       gameSec.classList.remove('hidden');
       const aliveCount = state.players.filter(p => p.alive).length;
       const deadCount = state.players.length - aliveCount;
@@ -2287,7 +2264,6 @@
     }
 
     function renderSidebar() {
-      // Roster & Hand counts
       const rosterEl = document.getElementById('sidebar-roster');
       rosterEl.innerHTML = state.players.map(p => {
         const isTar = p.faction === 'Lycosa Tarantula';
@@ -2316,7 +2292,6 @@
 
       renderActionLogs();
 
-      // Event Chronicle
       const chronEl = document.getElementById('event-chronicle');
       chronEl.innerHTML = state.chronicle.map(c =>
         `<div class="p-2 rounded-lg bg-[#0b171d] border border-[#293d45]">
@@ -2324,18 +2299,6 @@
           <span>${escapeHtml(c.text)}</span>
         </div>`
       ).join('');
-    }
-    function setLogFilter(filter) {
-      state.logFilter = filter;
-      ['ALL', 'Indagine', 'Attacco', 'Difesa'].forEach(f => {
-        const btn = document.getElementById('filter-' + f);
-        if (btn) {
-          btn.className = f === filter
-            ? 'px-2 py-0.5 rounded text-[11px] font-bold bg-[#efe3cc] text-[#1f1814]'
-            : 'px-2 py-0.5 rounded text-[11px] font-semibold bg-[#182e38] text-[#cbbda4]';
-        }
-      });
-      renderActionLogs();
     }
 
     function renderActionLogs() {
