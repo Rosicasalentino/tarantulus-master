@@ -353,7 +353,7 @@
                 Voti espressi: 0 / 0 votanti
               </span>
             </div>
-            <p class="text-xs text-stone-400 mb-4">
+            <p id="bal-voters-list-hint" class="text-xs text-stone-400 mb-4">
               Votano ad occhi chiusi <strong>solo i giocatori vivi esclusi i due candidati al Ballottaggio</strong> (anche i <em>laurieddri</em> tengono gli occhi aperti ma NON votano). Ogni votante può dare <strong>al massimo 1 voto</strong>. In caso di parità finale entrambi restano in gioco (0 pt).
             </p>
 
@@ -1239,6 +1239,7 @@
       });
 
       pushUndoSnapshot();
+      state.players.forEach(p => { p.handBeforeBallot = p.handCount; });
       state.ballot = {
         candA: sorted[0].id,
         candB: sorted[1].id,
@@ -1524,15 +1525,24 @@
 
     function validateBallotVotes() {
       // Regolamento 5.2: votano solo i giocatori vivi esclusi i due candidati al Ballottaggio (i laurieddri non votano)
-      const eligibleVotersCount = state.players.filter(p => p.alive && p.id !== state.ballot.candA && p.id !== state.ballot.candB).length;
+      const eligibleVoters = state.players.filter(p => p.alive && p.id !== state.ballot.candA && p.id !== state.ballot.candB);
+      const eligibleVotersCount = eligibleVoters.length;
       const vA = Math.max(0, parseInt(document.getElementById('votes-cand-a').value, 10) || 0);
       const vB = Math.max(0, parseInt(document.getElementById('votes-cand-b').value, 10) || 0);
       const total = vA + vB;
 
       const badge = document.getElementById('bal-vote-counter-badge');
+      const hint = document.getElementById('bal-voters-list-hint');
       const errBox = document.getElementById('bal-votes-error');
       const errText = document.getElementById('bal-votes-error-text');
       const btn = document.getElementById('btn-resolve-ballottaggio');
+
+      const candA = getPlayer(state.ballot.candA);
+      const candB = getPlayer(state.ballot.candB);
+      const votersNames = eligibleVoters.map(p => p.name).join(', ') || 'Nessuno';
+      if (hint) {
+        hint.innerHTML = `Votano ad occhi chiusi <strong>solo i ${eligibleVotersCount} giocatori vivi aventi diritto</strong> (${escapeHtml(votersNames)}). Esclusi dal voto i due candidati al Ballottaggio (${candA ? escapeHtml(candA.name) : ''} e ${candB ? escapeHtml(candB.name) : ''}) e i <em>laurieddri</em>.`;
+      }
 
       badge.textContent = `Voti espressi: ${total} / ${eligibleVotersCount} votanti`;
 
@@ -1564,7 +1574,9 @@
 
       // Regolamento 5.2: in caso di parità nella votazione finale, entrambi restano in gioco e nessuno ottiene il punto
       if (vA === vB) {
-        addChronicle(`Ballottaggio terminato in parità (${vA} - ${vB}): sia ${candA.name} sia ${candB.name} restano in gioco (0 pt).`);
+        if (typeof candA.handBeforeBallot === 'number') candA.handCount = candA.handBeforeBallot;
+        if (typeof candB.handBeforeBallot === 'number') candB.handCount = candB.handBeforeBallot;
+        addChronicle(`Ballottaggio terminato in parità (${vA} - ${vB}): sia ${candA.name} sia ${candB.name} restano in gioco (0 pt) e ripristinano la mano precedente.`);
         state.phase = 'tarantismo';
         saveState();
         renderAll();
@@ -1574,14 +1586,18 @@
       const loser = vA > vB ? candA : candB;
       const winner = vA > vB ? candB : candA;
 
+      if (typeof winner.handBeforeBallot === 'number') {
+        winner.handCount = winner.handBeforeBallot;
+      }
+
       // Winner points (unless forfeited via #10 Pezzente)
       const forfeitedWin = state.ballot.pezzenteInfo && state.ballot.pezzenteInfo.attackerId === winner.id;
       if (!forfeitedWin) {
         const pts = state.ballot.replacedBoost[winner.id] || 1;
         winner.ballotPoints += pts;
-        addChronicle(`Ballottaggio vinto da ${winner.name} (+${pts} pt).`);
+        addChronicle(`Ballottaggio vinto da ${winner.name} (+${pts} pt; mano ripristinata).`);
       } else {
-        addChronicle(`Ballottaggio vinto da ${winner.name} (0 pt per effetto #10 La Figura de lu Pezzente).`);
+        addChronicle(`Ballottaggio vinto da ${winner.name} (0 pt per effetto #10 La Figura de lu Pezzente; mano ripristinata).`);
       }
 
       // Winner Nina link bonus
@@ -1646,11 +1662,11 @@
           title: '1. Lu Sacristanu di Galatina (Benedizione)',
           active: sacAlive,
           statusText: sacAlive
-            ? `Giocatore attivo: ${sacristanu.name} (Tabacchine immuni finché è vivo)`
+            ? `Giocatore attivo: ${sacristanu.name} (Immune alle Tarantole; Tabacchine protette esclusa La Tarantata)`
             : 'Ruolo assente o laurieddru (recita e attendi 5 sec)',
           script: `«Apra gli occhi lu Sacristanu di Galatina e mi indichi chi desidera benedire. Sacristanu, chiuda gli occhi.»`,
           controlHtml: `
-            <label class="block text-xs font-semibold text-amber-300 mb-1">Persona benedetta (diversa ogni turno, non se stesso; se benedice una Tarantola muore):</label>
+            <label class="block text-xs font-semibold text-amber-300 mb-1">Persona benedetta (diversa ogni turno, non se stesso; se benedice una Tarantola muore; finché vivo né lui né le Tabacchine - esclusa La Tarantata - muoiono di notte):</label>
             <select id="night-sacristanu-target" class="w-full bg-stone-900 border border-stone-700 rounded-xl px-3 py-2 text-sm text-white">
               <option value="">-- Nessuna benedizione --</option>
               ${alivePlayers.filter(p => (!sacristanu || p.id !== sacristanu.id) && !alreadyBlessed.includes(p.id)).map(p => `<option value="${p.id}">${escapeHtml(p.name)} (${p.roleName})</option>`).join('')}
@@ -1694,7 +1710,7 @@
           controlHtml: `
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <div>
-                <label class="block text-xs font-semibold text-amber-300 mb-1">Bersaglio scelto da pizzicare (1° indicazione):</label>
+                <label class="block text-xs font-semibold text-amber-300 mb-1">Bersaglio scelto da pizzicare (Lu Sacristanu e le Tabacchine - esclusa La Tarantata - non muoiono finché il Sacristanu è vivo):</label>
                 <select id="night-tarantula-target" class="w-full bg-stone-900 border border-stone-700 rounded-xl px-3 py-2 text-sm text-white">
                   <option value="">-- Nessuna vittima --</option>
                   ${alivePlayers.map(p => `<option value="${p.id}">${escapeHtml(p.name)} (${p.roleName})</option>`).join('')}
