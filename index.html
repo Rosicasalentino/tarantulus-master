@@ -102,11 +102,21 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
           <div class="bg-[#1b1412] p-4 rounded-xl border border-stone-800">
             <label class="block text-xs font-semibold uppercase tracking-wider text-amber-400 mb-2">Modalità Partita</label>
-            <select id="setup-mode" class="w-full bg-stone-900 border border-stone-700 rounded-xl px-3 py-2.5 text-sm text-stone-100 focus:outline-none focus:border-amber-600">
+            <select id="setup-mode" onchange="handleSetupModeChange()" class="w-full bg-stone-900 border border-stone-700 rounded-xl px-3 py-2.5 text-sm text-stone-100 focus:outline-none focus:border-amber-600">
               <option value="single">Partita Singola</option>
               <option value="progressive">Campagna Crescente (Liv. 1 → 2 → 3)</option>
               <option value="fixed3">Campagna Singolo Livello (3 Partite)</option>
             </select>
+          </div>
+
+          <div class="bg-[#1b1412] p-4 rounded-xl border border-stone-800">
+            <label class="block text-xs font-semibold uppercase tracking-wider text-amber-400 mb-2">Livello Ruoli Attivo</label>
+            <select id="setup-level" onchange="renderRoleAssignments()" class="w-full bg-stone-900 border border-stone-700 rounded-xl px-3 py-2.5 text-sm text-stone-100 disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus:border-amber-600">
+              <option value="1">Livello 1 – Piazza del paese (Tarantole, Tamburellista, Macara, Tabacchine, Mariti)</option>
+              <option value="2">Livello 2 – Fabbrica del tabacco (+ Massaru, Mescia, La Piccinna, La Tarantata)</option>
+              <option value="3">Livello 3 – Chiesa di Sant'Antonio Abate (+ Lu Mbriacune, Il Violinista, Tarantola Segreta, Lu Sacristanu)</option>
+            </select>
+            <p id="setup-level-lock-hint" class="hidden mt-1.5 text-[11px] text-amber-400">Bloccato automaticamente dalla Campagna Crescente (Livello 1 → 2 → 3).</p>
           </div>
 
           <div class="bg-[#1b1412] p-4 rounded-xl border border-stone-800">
@@ -809,9 +819,36 @@
     }
 
     // ==================== SETUP LOGIC ====================
+    function syncProgressiveLevelLock() {
+      const modeSel = document.getElementById('setup-mode');
+      const levelSel = document.getElementById('setup-level');
+      const hintEl = document.getElementById('setup-level-lock-hint');
+      if (!modeSel || !levelSel) return;
+
+      const isProgressive = modeSel.value === 'progressive';
+      if (isProgressive) {
+        const forcedLevel = Math.min(3, Math.max(1, state.campaignGameNumber || 1));
+        state.level = forcedLevel;
+        levelSel.value = String(forcedLevel);
+        levelSel.disabled = true;
+        if (hintEl) hintEl.classList.remove('hidden');
+      } else {
+        levelSel.disabled = false;
+        if (hintEl) hintEl.classList.add('hidden');
+      }
+    }
+
+    function handleSetupModeChange() {
+      state.mode = document.getElementById('setup-mode').value;
+      syncProgressiveLevelLock();
+      saveState();
+      renderRoleAssignments();
+    }
+
     function renderSetupView() {
       document.getElementById('setup-mode').value = state.mode;
       document.getElementById('setup-level').value = String(state.level);
+      syncProgressiveLevelLock();
       renderRoleAssignments();
     }
 
@@ -929,6 +966,10 @@
 
     function startGame() {
       const mode = document.getElementById('setup-mode').value;
+      if (mode === 'progressive') {
+        const forcedLevel = Math.min(3, Math.max(1, state.campaignGameNumber || 1));
+        document.getElementById('setup-level').value = String(forcedLevel);
+      }
       const level = parseInt(document.getElementById('setup-level').value, 10);
       const errBox = document.getElementById('setup-validation-msg');
       errBox.classList.add('hidden');
