@@ -132,7 +132,11 @@
         <!-- PLAYERS LIST & ROLES -->
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <h3 class="text-sm font-semibold uppercase tracking-wider text-stone-300">Giocatori in Ordine Orario (6 – 12)</h3>
-          <div class="flex gap-2">
+          <div class="flex flex-wrap gap-2">
+            <button onclick="randomizeRoles()" type="button"
+              class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-800/80 hover:bg-amber-700 text-amber-100 border border-amber-600/50 transition shadow">
+              🎲 Estrai Ruoli Casuali
+            </button>
             <button onclick="addPlayerRow()" id="btn-add-player"
               class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-900/70 hover:bg-emerald-800 text-emerald-100 border border-emerald-700/50 transition">
               + Aggiungi Giocatore
@@ -813,6 +817,67 @@
       state.setupDraft.splice(idx, 1);
       saveState();
       renderRoleAssignments();
+    }
+
+    function randomizeRoles() {
+      const level = parseInt(document.getElementById('setup-level').value, 10) || 1;
+      const count = state.setupDraft.length;
+      const expectedTarantulas = Math.floor(count / 4);
+
+      // Build balanced Tarantula pool (always 1 Tarantola Madre + optional special/base Tarantulas)
+      const tarantulaPool = ['tarantola_madre'];
+      const extraTarantulaIds = [];
+      if (level >= 3) {
+        extraTarantulaIds.push('tarantola_segreta', 'violinista');
+      }
+      // Shuffle extra special Tarantulas
+      for (let i = extraTarantulaIds.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [extraTarantulaIds[i], extraTarantulaIds[j]] = [extraTarantulaIds[j], extraTarantulaIds[i]];
+      }
+      while (tarantulaPool.length < expectedTarantulas) {
+        if (extraTarantulaIds.length > 0) {
+          tarantulaPool.push(extraTarantulaIds.pop());
+        } else {
+          tarantulaPool.push('tarantola');
+        }
+      }
+
+      // Build Contadini pool with special roles for active level + base Contadini/Tabacchine
+      const contadiniNeeded = count - expectedTarantulas;
+      const uniqueSpecials = ROLES_CATALOG
+        .filter(r => r.faction === 'Contadini' && r.level <= level && r.unique)
+        .map(r => r.id);
+
+      // Shuffle unique specials
+      for (let i = uniqueSpecials.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [uniqueSpecials[i], uniqueSpecials[j]] = [uniqueSpecials[j], uniqueSpecials[i]];
+      }
+
+      const contadiniPool = uniqueSpecials.slice(0, contadiniNeeded);
+      while (contadiniPool.length < contadiniNeeded) {
+        if (level >= 2 && Math.random() < 0.35) {
+          contadiniPool.push('tabacchina');
+        } else {
+          contadiniPool.push('contadino');
+        }
+      }
+
+      // Combine and Fisher-Yates shuffle across all seats
+      const finalDeck = [...tarantulaPool, ...contadiniPool];
+      for (let i = finalDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [finalDeck[i], finalDeck[j]] = [finalDeck[j], finalDeck[i]];
+      }
+
+      state.setupDraft.forEach((p, idx) => {
+        p.roleId = finalDeck[idx];
+      });
+
+      saveState();
+      renderRoleAssignments();
+      showToast(`Ruoli sorteggiati casualmente per ${count} giocatori (Livello ${level})!`, 'success');
     }
 
     function renderRoleAssignments() {
