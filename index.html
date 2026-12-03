@@ -72,13 +72,6 @@
       border: 2px solid #241b16;
       box-shadow: inset 0 0 0 2px rgba(243, 232, 210, 0.65);
     }
-    select:disabled {
-      pointer-events: none;
-      opacity: 0.45;
-      background-color: #070f13 !important;
-      color: #7c9096 !important;
-      border-color: #24363d !important;
-    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-[#8e231c] selection:text-[#f5ebd6]">
@@ -330,4 +323,31 @@
           <div id="indagine-cycle1-box" class="hidden card-panel rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
             <div>
               <h3 class="font-display text-xl font-bold text-[#efe3cc]">Fine Indagine – 1° Ciclo</h3>
-              <p class="text-xs text-[#b8ab96]">Nel primo ciclo di gioco non
+              <p class="text-xs text-[#b8ab96]">Nel primo ciclo di gioco non si effettua il Ballottaggio.</p>
+            </div>
+            <button onclick="skipFirstBallottaggio()"
+              class="px-5 py-2.5 rounded-xl font-bold text-xs tracking-wide bg-[#8e231c] hover:bg-[#a62b23] text-[#f5ebd6] border border-[#efe3cc]/60 shadow transition">
+              PASSA AL TARANTISMO (NOTTE 1) →
+            </button>
+          </div>
+        </div>
+
+        <!-- ==================== PHASE B: BALLOTTAGGIO ==================== -->
+        <div id="phase-ballottaggio" class="hidden space-y-5">
+          <!-- Candidates Banner -->
+          <div class="card-panel rounded-2xl p-5 border-[#7a2a24]">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#e37b73]">Giorno • Ciclo <span class="cycle-num">2</span></span>
+            <h2 class="font-display text-2xl font-bold text-[#f5ebd6] mb-3">Fase Ballottaggio</h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+              <div class="parchment-note p-4 rounded-xl flex items-center justify-between">
+                <div>
+                  <span class="text-[11px] uppercase tracking-wider text-[#8e231c] font-bold">Candidato A</span>
+                  <p id="ballot-cand-a-name" class="font-display text-2xl font-bold text-[#1f1814]">—</p>
+                </div>
+                <span id="ballot-cand-a-badges" class="text-xs font-semibold text-[#5a4b41] text-right"></span>
+              </div>
+              <div class="parchment-note p-4 rounded-xl flex items-center justify-between">
+                <div>
+                  <span class="text-[11px] uppercase tracking-wider text-[#8e231c] font-bold">Candidato B</span>
+                  <p id="ballot-cand-b-name" class="font-display text-2xl font-bold text-[#1f1
