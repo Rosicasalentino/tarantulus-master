@@ -7,64 +7,111 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400&family=Patrick+Hand&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --night-deep: #091318;
+      --night-card: #102028;
+      --night-elevated: #162a34;
+      --parchment: #efe3cc;
+      --parchment-dark: #dfd0b3;
+      --ink-dark: #1f1814;
+      --ink-muted: #5a4b41;
+      --crimson: #8e231c;
+      --ochre: #b57b2a;
+    }
     body {
-      font-family: 'Inter', sans-serif;
-      background-color: #181311;
-      color: #f4ece6;
+      font-family: 'Literata', Georgia, serif;
+      background-color: var(--night-deep);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(33, 66, 78, 0.35) 0%, transparent 45%),
+        radial-gradient(circle at 85% 90%, rgba(22, 48, 58, 0.4) 0%, transparent 50%),
+        linear-gradient(180deg, #070f13 0%, #0d1b22 50%, #081116 100%);
+      color: var(--parchment);
     }
     .font-display {
-      font-family: 'Cinzel', serif;
+      font-family: 'Patrick Hand', cursive, sans-serif;
+      letter-spacing: 0.04em;
     }
-    /* Custom scrollbar for dark terracotta theme */
+    /* Custom scrollbar in tinta pergamena e notte */
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
     }
     ::-webkit-scrollbar-track {
-      background: #231b18;
+      background: #0b161c;
     }
     ::-webkit-scrollbar-thumb {
-      background: #5c3a2e;
+      background: #4e4234;
       border-radius: 9999px;
+      border: 1px solid #26201a;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #8b4c39;
+      background: #7b664f;
+    }
+    /* Effetto bordo carta illustrata a mano */
+    .card-parchment-header {
+      background: linear-gradient(180deg, #f5ebd6 0%, #e6d6b8 100%);
+      color: #1f1814;
+      border: 2px solid #2b211b;
+      box-shadow: 0 4px 0 #18120f, 0 10px 20px rgba(0, 0, 0, 0.45);
+    }
+    .card-panel {
+      background: linear-gradient(180deg, #11222a 0%, #0d1b22 100%);
+      border: 1.5px solid #354c54;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(239, 227, 204, 0.08);
+    }
+    .parchment-note {
+      background: linear-gradient(180deg, #f3e8d2 0%, #e5d5b5 100%);
+      color: #211915;
+      border: 1.5px solid #2d221c;
+      box-shadow: 0 3px 0 #1a1410;
+    }
+    .soul-seal {
+      border-radius: 9999px;
+      border: 2px solid #241b16;
+      box-shadow: inset 0 0 0 2px rgba(243, 232, 210, 0.65);
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-amber-700 selection:text-white">
+<body class="min-h-screen flex flex-col selection:bg-[#8e231c] selection:text-[#f5ebd6]">
 
-  <!-- TOP HEADER BAR -->
-  <header class="bg-[#231916] border-b border-amber-900/50 sticky top-0 z-30 shadow-lg">
+  <!-- TOP HEADER BAR (CARTIGLIO MONTERUGA) -->
+  <header class="bg-[#0b171d]/95 backdrop-blur border-b-2 border-[#364b52] sticky top-0 z-30 shadow-xl">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-800 to-amber-700 flex items-center justify-center shadow-inner border border-amber-500/30">
-          <svg class="w-6 h-6 text-amber-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <circle cx="12" cy="11" r="3"/>
-            <circle cx="12" cy="16" r="4"/>
-            <path d="M9 10L4 6M15 10l5-4M8 12l-5 1M16 12l5 1M8 15l-4 4M16 15l4 4M9 18l-2 4M15 18l2 4"/>
+        <!-- Sigillo Ragnatela / Tarantola -->
+        <div class="w-11 h-11 rounded-full bg-[#131110] flex items-center justify-center shadow-md border-2 border-[#e8dac0] ring-2 ring-[#241b16]">
+          <svg class="w-7 h-7 text-[#efe3cc]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="12" cy="12" r="9" stroke-dasharray="2 2" opacity="0.45"/>
+            <circle cx="12" cy="10.5" r="2.3" fill="currentColor"/>
+            <ellipse cx="12" cy="15.2" rx="3.2" ry="3.8" fill="currentColor"/>
+            <path d="M9.5 10L4.5 6.5M14.5 10l5-3.5M8.8 12l-5 1.2M15.2 12l5 1.2M9 14.5l-4.5 4M15 14.5l4.5 4M9.8 17.5l-2 4M14.2 17.5l2 4" stroke-linecap="round"/>
           </svg>
         </div>
-        <div>
-          <h1 class="font-display text-lg sm:text-xl font-bold tracking-wider text-amber-200 leading-tight">TARANTULUS</h1>
-          <p class="text-xs text-stone-400">Plancia di Regia del Master • Monteruga</p>
+        <!-- Cartiglio Titolo -->
+        <div class="card-parchment-header px-3.5 py-1 rounded-xl">
+          <div class="flex items-center gap-2">
+            <span class="text-[10px] font-bold tracking-widest uppercase text-[#5a4b41]">✦</span>
+            <h1 class="font-display text-xl sm:text-2xl font-bold tracking-wider text-[#1f1814] leading-none">TARANTULUS</h1>
+            <span class="text-[10px] font-bold tracking-widest uppercase text-[#5a4b41]">✦</span>
+          </div>
+          <p class="text-[11px] font-semibold text-[#5a4b41] leading-tight mt-0.5">Plancia del Master • Villaggio di Monteruga</p>
         </div>
       </div>
 
       <!-- Status Pills & Controls -->
       <div class="flex flex-wrap items-center gap-2">
-        <span id="badge-mode" class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-medium bg-stone-800 text-amber-300 border border-amber-800/40">
+        <span id="badge-mode" class="hidden sm:inline-flex items-center px-3 py-1 rounded-xl text-xs font-semibold bg-[#13262f] text-[#efe3cc] border border-[#3a525b]">
           Setup Partita
         </span>
-        <span id="badge-cycle" class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-red-950/80 text-red-200 border border-red-800/50">
+        <span id="badge-cycle" class="inline-flex items-center px-3 py-1 rounded-xl text-xs font-bold bg-[#efe3cc] text-[#1f1814] border-2 border-[#2a201a] shadow-sm">
           Ciclo 1
         </span>
 
         <!-- UNDO BUTTON -->
         <button id="btn-undo" onclick="undoLastAction()" disabled
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-900/60 hover:bg-amber-800 disabled:opacity-40 disabled:cursor-not-allowed text-amber-100 border border-amber-700/50 transition shadow">
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#182e38] hover:bg-[#213e4b] disabled:opacity-40 disabled:cursor-not-allowed text-[#efe3cc] border border-[#45606a] transition shadow">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 15L3 9m0 0l6-6M3 9h12a6 6 0 010 12h-3"/>
           </svg>
@@ -74,13 +121,13 @@
 
         <!-- DECK REFERENCE MODAL BUTTON -->
         <button onclick="toggleDeckModal(true)"
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-stone-800 hover:bg-stone-700 text-stone-200 border border-stone-700 transition">
-          <span>Mazzo 80 Carte</span>
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#efe3cc] hover:bg-[#e2d1b2] text-[#1f1814] border border-[#2d221c] transition shadow-sm">
+          <span>📜 Mazzo 80 Carte</span>
         </button>
 
         <!-- RESET BUTTON -->
         <button onclick="confirmReset()"
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-red-950/60 hover:bg-red-900/80 text-red-200 border border-red-800/40 transition">
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#6e1d17] hover:bg-[#8c241c] text-[#f5ebd6] border border-[#a83b32]/60 transition shadow-sm">
           <span>Nuova Partita</span>
         </button>
       </div>
@@ -95,36 +142,41 @@
 
     <!-- ==================== VIEW 1: SETUP ==================== -->
     <section id="view-setup" class="space-y-6">
-      <div class="bg-[#231a17] border border-amber-900/40 rounded-2xl p-5 sm:p-6 shadow-xl">
-        <h2 class="font-display text-xl font-bold text-amber-200 mb-1">1. Configurazione Partita & Campagna</h2>
-        <p class="text-sm text-stone-400 mb-5">Inserisci da 6 a 12 giocatori in ordine orario attorno al tavolo, scegli il livello dei ruoli e la modalità di gioco.</p>
+      <div class="card-panel rounded-2xl p-5 sm:p-6">
+        <div class="parchment-note rounded-xl px-4 py-3 mb-5 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-display text-2xl font-bold text-[#1f1814] leading-tight">1. Configurazione Partita & Campagna</h2>
+            <p class="text-xs sm:text-sm text-[#4a3d35]">Inserisci da 6 a 12 giocatori in ordine orario attorno al tavolo, scegli il livello dei ruoli e la modalità di gioco.</p>
+          </div>
+          <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-[#1f1814] text-[#efe3cc]">Monteruga</span>
+        </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-          <div class="bg-[#1b1412] p-4 rounded-xl border border-stone-800">
-            <label class="block text-xs font-semibold uppercase tracking-wider text-amber-400 mb-2">Modalità Partita</label>
-            <select id="setup-mode" onchange="handleSetupModeChange()" class="w-full bg-stone-900 border border-stone-700 rounded-xl px-3 py-2.5 text-sm text-stone-100 focus:outline-none focus:border-amber-600">
+          <div class="bg-[#0b171d] p-4 rounded-xl border border-[#2f454d]">
+            <label class="block text-xs font-bold uppercase tracking-wider text-[#d9b982] mb-2">Modalità Partita</label>
+            <select id="setup-mode" onchange="handleSetupModeChange()" class="w-full bg-[#13252e] border border-[#3c5660] rounded-xl px-3 py-2.5 text-sm text-[#f5ebd6] focus:outline-none focus:border-[#d9b982]">
               <option value="single">Partita Singola</option>
               <option value="progressive">Campagna Crescente (Liv. 1 → 2 → 3)</option>
               <option value="fixed3">Campagna Singolo Livello (3 Partite)</option>
             </select>
           </div>
 
-          <div class="bg-[#1b1412] p-4 rounded-xl border border-stone-800">
-            <label class="block text-xs font-semibold uppercase tracking-wider text-amber-400 mb-2">Livello Ruoli Attivo</label>
-            <select id="setup-level" onchange="renderRoleAssignments()" class="w-full bg-stone-900 border border-stone-700 rounded-xl px-3 py-2.5 text-sm text-stone-100 disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus:border-amber-600">
+          <div class="bg-[#0b171d] p-4 rounded-xl border border-[#2f454d]">
+            <label class="block text-xs font-bold uppercase tracking-wider text-[#d9b982] mb-2">Livello Ruoli Attivo</label>
+            <select id="setup-level" onchange="renderRoleAssignments()" class="w-full bg-[#13252e] border border-[#3c5660] rounded-xl px-3 py-2.5 text-sm text-[#f5ebd6] disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus:border-[#d9b982]">
               <option value="1">Livello 1 – Piazza del paese (Tarantole, Tamburellista, Macara, Tabacchine, Mariti)</option>
               <option value="2">Livello 2 – Fabbrica del tabacco (+ Massaru, Mescia, La Piccinna, La Tarantata)</option>
               <option value="3">Livello 3 – Chiesa di Sant'Antonio Abate (+ Lu Mbriacune, Il Violinista, Tarantola Segreta, Lu Sacristanu)</option>
             </select>
-            <p id="setup-level-lock-hint" class="hidden mt-1.5 text-[11px] text-amber-400">Bloccato automaticamente dalla Campagna Crescente (Livello 1 → 2 → 3).</p>
+            <p id="setup-level-lock-hint" class="hidden mt-1.5 text-[11px] text-[#e2c285]">Bloccato automaticamente dalla Campagna Crescente (Livello 1 → 2 → 3).</p>
           </div>
 
-          <div class="bg-[#1b1412] p-4 rounded-xl border border-stone-800 flex flex-col justify-between">
+          <div class="bg-[#0b171d] p-4 rounded-xl border border-[#2f454d] flex flex-col justify-between">
             <div>
-              <span class="block text-xs font-semibold uppercase tracking-wider text-amber-400 mb-1">Composizione Obbligatoria</span>
-              <p id="tarantula-quota-info" class="text-xs text-stone-300">Sempre 1 Tarantola Madre, 1 Tamburellista, almeno 1 Tabacchina; 1 Tarantola ogni 4 giocatori (inclusa Madre).</p>
+              <span class="block text-xs font-bold uppercase tracking-wider text-[#d9b982] mb-1">Composizione Obbligatoria</span>
+              <p id="tarantula-quota-info" class="text-xs text-[#cbbda4]">Sempre 1 Tarantola Madre, 1 Tamburellista, almeno 1 Tabacchina; 1 Tarantola ogni 4 giocatori (inclusa Madre).</p>
             </div>
-            <div id="tarantula-quota-badge" class="mt-2 inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-950/60 text-amber-300 border border-amber-800/40 w-fit">
+            <div id="tarantula-quota-badge" class="mt-2 inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-[#efe3cc] text-[#1f1814] border border-[#2d221c] w-fit">
               6 giocatori → 1 Tarantola
             </div>
           </div>
@@ -132,14 +184,14 @@
 
         <!-- PLAYERS LIST & ROLES -->
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <h3 class="text-sm font-semibold uppercase tracking-wider text-stone-300">Giocatori in Ordine Orario (6 – 12)</h3>
+          <h3 class="font-display text-lg font-bold tracking-wide text-[#efe3cc]">Giocatori in Ordine Orario (6 – 12)</h3>
           <div class="flex flex-wrap gap-2">
             <button onclick="randomizeRoles()" type="button"
-              class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-800/80 hover:bg-amber-700 text-amber-100 border border-amber-600/50 transition shadow">
+              class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#efe3cc] hover:bg-[#e1d0b0] text-[#1f1814] border border-[#2d221c] transition shadow">
               🎲 Estrai Ruoli Casuali
             </button>
             <button onclick="addPlayerRow()" id="btn-add-player"
-              class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-900/70 hover:bg-emerald-800 text-emerald-100 border border-emerald-700/50 transition">
+              class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#1d4d44] hover:bg-[#256156] text-[#f5ebd6] border border-[#4c8579]/60 transition">
               + Aggiungi Giocatore
             </button>
           </div>
@@ -147,12 +199,12 @@
 
         <div id="setup-players-list" class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6"></div>
 
-        <div id="setup-validation-msg" class="hidden mb-4 p-3.5 rounded-xl bg-red-950/80 border border-red-700 text-red-200 text-sm"></div>
+        <div id="setup-validation-msg" class="hidden mb-4 p-3.5 rounded-xl bg-[#4a1410] border border-[#b8443b] text-[#f5ebd6] text-sm"></div>
 
-        <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-stone-800">
-          <p class="text-xs text-stone-400">Ogni giocatore riceve <strong class="text-amber-300">3 Carte Azione</strong> coperte all'inizio della partita.</p>
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[#2d434b]">
+          <p class="text-xs text-[#cbbda4]">Ogni giocatore riceve <strong class="text-[#f5ebd6]">3 Carte Azione</strong> coperte all'inizio della partita.</p>
           <button onclick="startGame()"
-            class="w-full sm:w-auto px-6 py-3 rounded-xl font-display font-bold text-sm tracking-wide bg-gradient-to-r from-red-800 to-amber-700 hover:from-red-700 hover:to-amber-600 text-white shadow-lg border border-amber-400/30 transition">
+            class="w-full sm:w-auto px-7 py-3 rounded-xl font-display font-bold text-lg tracking-wider bg-[#8e231c] hover:bg-[#a62b23] text-[#f5ebd6] shadow-lg border-2 border-[#efe3cc]/80 transition">
             AVVIA PARTITA →
           </button>
         </div>
@@ -166,115 +218,115 @@
       <div class="lg:col-span-8 space-y-5">
 
         <!-- PHASE STEPPER -->
-        <div class="bg-[#231a17] border border-amber-900/40 rounded-2xl p-3 sm:p-4 shadow-md flex flex-wrap items-center justify-between gap-2">
+        <div class="card-panel rounded-2xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <span id="step-pill-indagine" class="px-3 py-1.5 rounded-xl text-xs font-bold transition">1. Fase Indagine</span>
-            <span class="text-stone-600">→</span>
+            <span class="text-[#5c7680]">→</span>
             <span id="step-pill-ballottaggio" class="px-3 py-1.5 rounded-xl text-xs font-bold transition">2. Ballottaggio</span>
-            <span class="text-stone-600">→</span>
+            <span class="text-[#5c7680]">→</span>
             <span id="step-pill-tarantismo" class="px-3 py-1.5 rounded-xl text-xs font-bold transition">3. Tarantismo</span>
           </div>
-          <div class="text-xs text-stone-400">
-            Vivi: <strong id="count-alive" class="text-emerald-400">0</strong> • Laurieddri: <strong id="count-dead" class="text-red-400">0</strong>
+          <div class="text-xs text-[#cbbda4]">
+            Vivi: <strong id="count-alive" class="text-[#7fd1ae]">0</strong> • Laurieddri: <strong id="count-dead" class="text-[#e37b73]">0</strong>
           </div>
         </div>
 
         <!-- ==================== PHASE A: INDAGINE ==================== -->
         <div id="phase-indagine" class="space-y-5">
           <!-- Timer & Narrative -->
-          <div class="bg-[#231a17] border border-amber-900/40 rounded-2xl p-5 shadow-xl">
+          <div class="card-panel rounded-2xl p-5">
             <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
               <div>
-                <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">Giorno • Ciclo <span class="cycle-num">1</span></span>
-                <h2 class="font-display text-xl font-bold text-amber-100">Fase Indagine & Confronto</h2>
+                <span class="text-xs font-bold uppercase tracking-wider text-[#d9b982]">Giorno • Ciclo <span class="cycle-num">1</span></span>
+                <h2 class="font-display text-2xl font-bold text-[#f5ebd6]">Fase Indagine & Confronto</h2>
               </div>
               <!-- 5 Min Timer -->
-              <div class="flex items-center gap-2 bg-[#181210] px-3 py-2 rounded-xl border border-stone-800">
-                <span id="timer-display" class="font-mono text-lg font-bold text-amber-300">05:00</span>
-                <button onclick="toggleTimer()" id="btn-timer-toggle" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-800 hover:bg-amber-700 text-white">Avvia</button>
-                <button onclick="resetTimer()" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-stone-800 hover:bg-stone-700 text-stone-300">Reset</button>
+              <div class="flex items-center gap-2 bg-[#091318] px-3 py-2 rounded-xl border border-[#334952]">
+                <span id="timer-display" class="font-mono text-lg font-bold text-[#efe3cc]">05:00</span>
+                <button onclick="toggleTimer()" id="btn-timer-toggle" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#efe3cc] hover:bg-[#dfd0b3] text-[#1f1814]">Avvia</button>
+                <button onclick="resetTimer()" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#182e38] hover:bg-[#23404d] text-[#cbbda4]">Reset</button>
               </div>
             </div>
 
-            <div class="p-3.5 rounded-xl bg-[#191311] border-l-4 border-amber-600 text-sm text-stone-300 space-y-1">
-              <p><strong class="text-amber-200">Regole della Fase:</strong> I giocatori discutono liberamente. I <em>laurieddri</em> non possono parlare (salvo risposta diretta a <em>«A una a una le sentia cantare...»</em>). Ogni giocatore vivo può giocare al massimo <strong>1 Carta Indagine</strong>.</p>
-              <p id="cycle1-skip-notice" class="hidden text-amber-400 font-medium pt-1">⚡ Nota Ciclo 1: Al termine dell'Indagine si salta il Ballottaggio e si passa direttamente al Tarantismo!</p>
+            <div class="parchment-note p-3.5 rounded-xl text-xs sm:text-sm space-y-1">
+              <p><strong>Regole della Fase:</strong> I giocatori discutono liberamente. I <em>laurieddri</em> non possono parlare (salvo risposta diretta a <em>«A una a una le sentia cantare...»</em>). Ogni giocatore vivo può giocare al massimo <strong>1 Carta Indagine</strong>.</p>
+              <p id="cycle1-skip-notice" class="hidden text-[#8e231c] font-bold pt-1">⚡ Nota Ciclo 1: Al termine dell'Indagine si salta il Ballottaggio e si passa direttamente al Tarantismo!</p>
             </div>
           </div>
 
           <!-- LOG CARTE INDAGINE -->
-          <div class="bg-[#231a17] border border-amber-900/40 rounded-2xl p-5 shadow-xl">
-            <h3 class="font-display text-base font-bold text-amber-200 mb-1">Registra Carta Indagine (#11 – #26)</h3>
-            <p class="text-xs text-stone-400 mb-4">Traccia chi gioca la carta, verso quale bersaglio (vivo o laurieddru), eventuale annullamento con <em>Lettera Stracciata (#26)</em> e note sull'esito.</p>
+          <div class="card-panel rounded-2xl p-5">
+            <h3 class="font-display text-xl font-bold text-[#efe3cc] mb-1">Registra Carta Indagine (#11 – #26)</h3>
+            <p class="text-xs text-[#b8ab96] mb-4">Traccia chi gioca la carta, verso quale bersaglio (vivo o laurieddru), eventuale annullamento con <em>Lettera Stracciata (#26)</em> e note sull'esito.</p>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
               <div>
-                <label class="block text-xs font-medium text-stone-400 mb-1">Giocatore che usa la carta</label>
-                <select id="ind-actor" class="w-full bg-stone-900 border border-stone-700 rounded-xl px-3 py-2 text-sm text-stone-100"></select>
+                <label class="block text-xs font-semibold text-[#cbbda4] mb-1">Giocatore che usa la carta</label>
+                <select id="ind-actor" class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6]"></select>
               </div>
               <div>
-                <label class="block text-xs font-medium text-stone-400 mb-1">Carta Indagine Giocata</label>
-                <select id="ind-card" onchange="updateIndagineTargetOptions()" class="w-full bg-stone-900 border border-stone-700 rounded-xl px-3 py-2 text-sm text-stone-100"></select>
+                <label class="block text-xs font-semibold text-[#cbbda4] mb-1">Carta Indagine Giocata</label>
+                <select id="ind-card" onchange="updateIndagineTargetOptions()" class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6]"></select>
               </div>
               <div>
-                <label class="block text-xs font-medium text-stone-400 mb-1">Verso chi (Bersaglio interrogato)</label>
-                <select id="ind-target" class="w-full bg-stone-900 border border-stone-700 rounded-xl px-3 py-2 text-sm text-stone-100"></select>
+                <label class="block text-xs font-semibold text-[#cbbda4] mb-1">Verso chi (Bersaglio interrogato)</label>
+                <select id="ind-target" class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6]"></select>
               </div>
               <div>
-                <label class="block text-xs font-medium text-stone-400 mb-1">Esito / Note del Master (es. Sì, No, Colore)</label>
+                <label class="block text-xs font-semibold text-[#cbbda4] mb-1">Esito / Note del Master (es. Sì, No, Colore)</label>
                 <input type="text" id="ind-note" placeholder="Es. Risponde: Sì / Fazzoletto rosso..."
-                  class="w-full bg-stone-900 border border-stone-700 rounded-xl px-3 py-2 text-sm text-stone-100 placeholder-stone-500" />
+                  class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6] placeholder-[#6f828a]" />
               </div>
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
-              <label class="inline-flex items-center gap-2 text-xs text-amber-300 cursor-pointer">
-                <input type="checkbox" id="ind-cancelled" class="rounded bg-stone-900 border-stone-600 text-amber-600 focus:ring-0" />
+              <label class="inline-flex items-center gap-2 text-xs text-[#d9b982] cursor-pointer">
+                <input type="checkbox" id="ind-cancelled" class="rounded bg-[#0b171d] border-[#4d6670] text-[#8e231c] focus:ring-0" />
                 <span>Annullata dal bersaglio con <strong>#26 Lettera Stracciata</strong> (consuma comunque la carta)</span>
               </label>
               <button onclick="recordIndagineCard()"
-                class="px-4 py-2 rounded-xl text-xs font-bold bg-amber-700 hover:bg-amber-600 text-white shadow transition">
+                class="px-4 py-2 rounded-xl text-xs font-bold bg-[#efe3cc] hover:bg-[#e0cfa9] text-[#1f1814] border border-[#2d221c] shadow transition">
                 + Registra Carta Indagine
               </button>
             </div>
           </div>
 
           <!-- VOTAZIONE NOMINA CANDIDATI AL BALLOTTAGGIO (SE CICLO > 1) -->
-          <div id="indagine-nomination-box" class="bg-[#231a17] border border-amber-900/40 rounded-2xl p-5 shadow-xl">
+          <div id="indagine-nomination-box" class="card-panel rounded-2xl p-5">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <h3 class="font-display text-base font-bold text-amber-200">Votazione Nomina Candidati al Ballottaggio</h3>
-              <span id="ind-vote-counter-badge" class="px-3 py-1 rounded-xl text-xs font-bold bg-stone-900 text-amber-300 border border-stone-700">
+              <h3 class="font-display text-xl font-bold text-[#efe3cc]">Votazione Nomina Candidati al Ballottaggio</h3>
+              <span id="ind-vote-counter-badge" class="px-3 py-1 rounded-xl text-xs font-bold bg-[#0b171d] text-[#d9b982] border border-[#354c54]">
                 Voti espressi: 0 / 0 votanti
               </span>
             </div>
-            <p class="text-xs text-stone-400 mb-4">
+            <p class="text-xs text-[#b8ab96] mb-4">
               Votano <strong>tutti i partecipanti</strong> (vivi ad occhi chiusi; <em>laurieddri</em> e <em>La Piccinna</em> ad occhi aperti), esprimendo <strong>al massimo 1 voto ciascuno</strong>. I 2 giocatori vivi più votati vanno al Ballottaggio (parità risolta in senso orario dalla sinistra dell'ultimo <em>laurieddru</em>).
             </p>
 
             <div id="ind-votes-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 mb-4"></div>
 
             <!-- VALIDATION ERROR BANNER FOR VOTES -->
-            <div id="ind-votes-error" class="hidden mb-4 p-3 rounded-xl bg-red-950/90 border border-red-600 text-red-200 text-xs font-semibold flex items-center gap-2">
+            <div id="ind-votes-error" class="hidden mb-4 p-3 rounded-xl bg-[#4a1410] border border-[#b8443b] text-[#f5ebd6] text-xs font-semibold flex items-center gap-2">
               <span>⚠️</span>
               <span id="ind-votes-error-text">Il numero totale dei voti supera il numero dei votanti ammessi!</span>
             </div>
 
             <div class="flex justify-end">
               <button id="btn-to-ballottaggio" onclick="confirmIndagineToBallottaggio()"
-                class="px-5 py-2.5 rounded-xl font-bold text-xs tracking-wide bg-gradient-to-r from-red-800 to-amber-700 hover:from-red-700 hover:to-amber-600 disabled:opacity-40 disabled:cursor-not-allowed text-white shadow transition">
+                class="px-5 py-2.5 rounded-xl font-bold text-xs tracking-wide bg-[#8e231c] hover:bg-[#a62b23] disabled:opacity-40 disabled:cursor-not-allowed text-[#f5ebd6] border border-[#efe3cc]/60 shadow transition">
                 CONFERMA CANDIDATI E PASSA AL BALLOTTAGGIO →
               </button>
             </div>
           </div>
 
           <!-- SKIP BALLOTTAGGIO BUTTON (SOLO CICLO 1) -->
-          <div id="indagine-cycle1-box" class="hidden bg-[#231a17] border border-amber-900/40 rounded-2xl p-5 shadow-xl flex flex-wrap items-center justify-between gap-4">
+          <div id="indagine-cycle1-box" class="hidden card-panel rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h3 class="font-display text-base font-bold text-amber-200">Fine Indagine – 1° Ciclo</h3>
-              <p class="text-xs text-stone-400">Nel primo ciclo di gioco non si effettua il Ballottaggio.</p>
+              <h3 class="font-display text-xl font-bold text-[#efe3cc]">Fine Indagine – 1° Ciclo</h3>
+              <p class="text-xs text-[#b8ab96]">Nel primo ciclo di gioco non si effettua il Ballottaggio.</p>
             </div>
             <button onclick="skipFirstBallottaggio()"
-              class="px-5 py-2.5 rounded-xl font-bold text-xs tracking-wide bg-gradient-to-r from-red-800 to-amber-700 hover:from-red-700 hover:to-amber-600 text-white shadow transition">
+              class="px-5 py-2.5 rounded-xl font-bold text-xs tracking-wide bg-[#8e231c] hover:bg-[#a62b23] text-[#f5ebd6] border border-[#efe3cc]/60 shadow transition">
               PASSA AL TARANTISMO (NOTTE 1) →
             </button>
           </div>
@@ -283,113 +335,113 @@
         <!-- ==================== PHASE B: BALLOTTAGGIO ==================== -->
         <div id="phase-ballottaggio" class="hidden space-y-5">
           <!-- Candidates Banner -->
-          <div class="bg-[#231a17] border border-red-900/50 rounded-2xl p-5 shadow-xl">
-            <span class="text-xs font-semibold uppercase tracking-wider text-red-400">Giorno • Ciclo <span class="cycle-num">2</span></span>
-            <h2 class="font-display text-xl font-bold text-amber-100 mb-3">Fase Ballottaggio</h2>
+          <div class="card-panel rounded-2xl p-5 border-[#7a2a24]">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#e37b73]">Giorno • Ciclo <span class="cycle-num">2</span></span>
+            <h2 class="font-display text-2xl font-bold text-[#f5ebd6] mb-3">Fase Ballottaggio</h2>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
-              <div class="p-4 rounded-xl bg-red-950/40 border border-red-800/60 flex items-center justify-between">
+              <div class="parchment-note p-4 rounded-xl flex items-center justify-between">
                 <div>
-                  <span class="text-[11px] uppercase tracking-wider text-red-300 font-semibold">Candidato A</span>
-                  <p id="ballot-cand-a-name" class="font-display text-lg font-bold text-white">—</p>
+                  <span class="text-[11px] uppercase tracking-wider text-[#8e231c] font-bold">Candidato A</span>
+                  <p id="ballot-cand-a-name" class="font-display text-2xl font-bold text-[#1f1814]">—</p>
                 </div>
-                <span id="ballot-cand-a-badges" class="text-xs text-amber-300 text-right"></span>
+                <span id="ballot-cand-a-badges" class="text-xs font-semibold text-[#5a4b41] text-right"></span>
               </div>
-              <div class="p-4 rounded-xl bg-red-950/40 border border-red-800/60 flex items-center justify-between">
+              <div class="parchment-note p-4 rounded-xl flex items-center justify-between">
                 <div>
-                  <span class="text-[11px] uppercase tracking-wider text-red-300 font-semibold">Candidato B</span>
-                  <p id="ballot-cand-b-name" class="font-display text-lg font-bold text-white">—</p>
+                  <span class="text-[11px] uppercase tracking-wider text-[#8e231c] font-bold">Candidato B</span>
+                  <p id="ballot-cand-b-name" class="font-display text-2xl font-bold text-[#1f1814]">—</p>
                 </div>
-                <span id="ballot-cand-b-badges" class="text-xs text-amber-300 text-right"></span>
+                <span id="ballot-cand-b-badges" class="text-xs font-semibold text-[#5a4b41] text-right"></span>
               </div>
             </div>
 
-            <div id="ballot-active-modifiers" class="hidden p-3 rounded-xl bg-amber-950/40 border border-amber-700/50 text-xs text-amber-200 space-y-1"></div>
+            <div id="ballot-active-modifiers" class="hidden p-3 rounded-xl bg-[#0b171d] border border-[#d9b982]/40 text-xs text-[#efe3cc] space-y-1"></div>
           </div>
 
           <!-- REGISTRA CARTE PIZZICA (ATTACCO) E DIFENDI (DIFESA) -->
-          <div class="bg-[#231a17] border border-amber-900/40 rounded-2xl p-5 shadow-xl">
-            <h3 class="font-display text-base font-bold text-amber-200 mb-1">Registra Carta Pizzica (Attacco) o Difendi (Difesa) (#01 – #10)</h3>
-            <p class="text-xs text-stone-400 mb-4">
+          <div class="card-panel rounded-2xl p-5">
+            <h3 class="font-display text-xl font-bold text-[#efe3cc] mb-1">Registra Carta Pizzica (Attacco) o Difendi (Difesa) (#01 – #10)</h3>
+            <p class="text-xs text-[#b8ab96] mb-4">
               Durante il Ballottaggio i candidati possono giocare carte Attacco o Difesa (e gli esterni bersagliati possono reagire con <em>#06 A Raccogliere Zanguni</em>). Punti, sostituzioni e legami vengono applicati automaticamente.
             </p>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
               <div>
-                <label class="block text-xs font-medium text-stone-400 mb-1">Giocatore che gioca la carta</label>
-                <select id="bal-actor" onchange="updateBallotCardOptions()" class="w-full bg-stone-900 border border-stone-700 rounded-xl px-3 py-2 text-sm text-stone-100"></select>
+                <label class="block text-xs font-semibold text-[#cbbda4] mb-1">Giocatore che gioca la carta</label>
+                <select id="bal-actor" onchange="updateBallotCardOptions()" class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6]"></select>
               </div>
               <div>
-                <label class="block text-xs font-medium text-stone-400 mb-1">Carta Attacco / Difesa Giocata</label>
-                <select id="bal-card" onchange="updateBallotTargetOptions()" class="w-full bg-stone-900 border border-stone-700 rounded-xl px-3 py-2 text-sm text-stone-100"></select>
+                <label class="block text-xs font-semibold text-[#cbbda4] mb-1">Carta Attacco / Difesa Giocata</label>
+                <select id="bal-card" onchange="updateBallotTargetOptions()" class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6]"></select>
               </div>
               <div>
-                <label class="block text-xs font-medium text-stone-400 mb-1">Verso chi (Bersaglio / Scelta)</label>
-                <select id="bal-target" class="w-full bg-stone-900 border border-stone-700 rounded-xl px-3 py-2 text-sm text-stone-100"></select>
+                <label class="block text-xs font-semibold text-[#cbbda4] mb-1">Verso chi (Bersaglio / Scelta)</label>
+                <select id="bal-target" class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6]"></select>
               </div>
               <div>
-                <label class="block text-xs font-medium text-stone-400 mb-1">Note del Master (opzionale)</label>
+                <label class="block text-xs font-semibold text-[#cbbda4] mb-1">Note del Master (opzionale)</label>
                 <input type="text" id="bal-note" placeholder="Es. Giocata prima delle arringhe..."
-                  class="w-full bg-stone-900 border border-stone-700 rounded-xl px-3 py-2 text-sm text-stone-100 placeholder-stone-500" />
+                  class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6] placeholder-[#6f828a]" />
               </div>
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
-              <label class="inline-flex items-center gap-2 text-xs text-amber-300 cursor-pointer">
-                <input type="checkbox" id="bal-cancelled" class="rounded bg-stone-900 border-stone-600 text-amber-600 focus:ring-0" />
+              <label class="inline-flex items-center gap-2 text-xs text-[#d9b982] cursor-pointer">
+                <input type="checkbox" id="bal-cancelled" class="rounded bg-[#0b171d] border-[#4d6670] text-[#8e231c] focus:ring-0" />
                 <span>Annullata dal bersaglio con <strong>#06 A Raccogliere Zanguni</strong> (nessun effetto)</span>
               </label>
               <button onclick="recordBallottaggioCard()"
-                class="px-4 py-2 rounded-xl text-xs font-bold bg-red-800 hover:bg-red-700 text-white shadow transition">
+                class="px-4 py-2 rounded-xl text-xs font-bold bg-[#8e231c] hover:bg-[#a62b23] text-[#f5ebd6] border border-[#efe3cc]/50 shadow transition">
                 + Applica & Registra Carta Ballottaggio
               </button>
             </div>
           </div>
 
           <!-- VOTAZIONE FINALE BALLOTTAGGIO CON CONTROLLO VOTANTI -->
-          <div class="bg-[#231a17] border border-amber-900/40 rounded-2xl p-5 shadow-xl">
+          <div class="card-panel rounded-2xl p-5">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <h3 class="font-display text-base font-bold text-amber-200">Votazione Finale di Eliminazione</h3>
-              <span id="bal-vote-counter-badge" class="px-3 py-1 rounded-xl text-xs font-bold bg-stone-900 text-amber-300 border border-stone-700">
+              <h3 class="font-display text-xl font-bold text-[#efe3cc]">Votazione Finale di Eliminazione</h3>
+              <span id="bal-vote-counter-badge" class="px-3 py-1 rounded-xl text-xs font-bold bg-[#0b171d] text-[#d9b982] border border-[#354c54]">
                 Voti espressi: 0 / 0 votanti
               </span>
             </div>
-            <p id="bal-voters-list-hint" class="text-xs text-stone-400 mb-4">
+            <p id="bal-voters-list-hint" class="text-xs text-[#b8ab96] mb-4">
               Votano ad occhi chiusi <strong>solo i giocatori vivi esclusi i due candidati al Ballottaggio</strong> (anche i <em>laurieddri</em> tengono gli occhi aperti ma NON votano). Ogni votante può dare <strong>al massimo 1 voto</strong>. In caso di parità finale entrambi restano in gioco (0 pt).
             </p>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
-              <div class="p-4 rounded-xl bg-[#181210] border border-stone-800">
-                <label id="label-votes-a" class="block text-sm font-bold text-amber-200 mb-2">Voti per Candidato A</label>
+              <div class="p-4 rounded-xl bg-[#0b171d] border border-[#354c54]">
+                <label id="label-votes-a" class="block text-sm font-bold text-[#efe3cc] mb-2">Voti per Candidato A</label>
                 <div class="flex items-center gap-2">
-                  <button type="button" onclick="adjustBallotVote('A', -1)" class="w-9 h-9 rounded-xl bg-stone-800 hover:bg-stone-700 font-bold text-lg">-</button>
+                  <button type="button" onclick="adjustBallotVote('A', -1)" class="w-9 h-9 rounded-xl bg-[#182e38] hover:bg-[#23414f] font-bold text-lg text-[#efe3cc]">-</button>
                   <input type="number" id="votes-cand-a" min="0" value="0" oninput="validateBallotVotes()"
-                    class="w-full text-center bg-stone-900 border border-stone-700 rounded-xl py-2 text-lg font-bold text-white" />
-                  <button type="button" onclick="adjustBallotVote('A', 1)" class="w-9 h-9 rounded-xl bg-stone-800 hover:bg-stone-700 font-bold text-lg">+</button>
+                    class="w-full text-center bg-[#13252e] border border-[#3c5660] rounded-xl py-2 text-lg font-bold text-[#f5ebd6]" />
+                  <button type="button" onclick="adjustBallotVote('A', 1)" class="w-9 h-9 rounded-xl bg-[#182e38] hover:bg-[#23414f] font-bold text-lg text-[#efe3cc]">+</button>
                 </div>
               </div>
 
-              <div class="p-4 rounded-xl bg-[#181210] border border-stone-800">
-                <label id="label-votes-b" class="block text-sm font-bold text-amber-200 mb-2">Voti per Candidato B</label>
+              <div class="p-4 rounded-xl bg-[#0b171d] border border-[#354c54]">
+                <label id="label-votes-b" class="block text-sm font-bold text-[#efe3cc] mb-2">Voti per Candidato B</label>
                 <div class="flex items-center gap-2">
-                  <button type="button" onclick="adjustBallotVote('B', -1)" class="w-9 h-9 rounded-xl bg-stone-800 hover:bg-stone-700 font-bold text-lg">-</button>
+                  <button type="button" onclick="adjustBallotVote('B', -1)" class="w-9 h-9 rounded-xl bg-[#182e38] hover:bg-[#23414f] font-bold text-lg text-[#efe3cc]">-</button>
                   <input type="number" id="votes-cand-b" min="0" value="0" oninput="validateBallotVotes()"
-                    class="w-full text-center bg-stone-900 border border-stone-700 rounded-xl py-2 text-lg font-bold text-white" />
-                  <button type="button" onclick="adjustBallotVote('B', 1)" class="w-9 h-9 rounded-xl bg-stone-800 hover:bg-stone-700 font-bold text-lg">+</button>
+                    class="w-full text-center bg-[#13252e] border border-[#3c5660] rounded-xl py-2 text-lg font-bold text-[#f5ebd6]" />
+                  <button type="button" onclick="adjustBallotVote('B', 1)" class="w-9 h-9 rounded-xl bg-[#182e38] hover:bg-[#23414f] font-bold text-lg text-[#efe3cc]">+</button>
                 </div>
               </div>
             </div>
 
             <!-- VALIDATION ERROR BANNER FOR BALLOT VOTES -->
-            <div id="bal-votes-error" class="hidden mb-4 p-3 rounded-xl bg-red-950/90 border border-red-600 text-red-200 text-xs font-semibold flex items-center gap-2">
+            <div id="bal-votes-error" class="hidden mb-4 p-3 rounded-xl bg-[#4a1410] border border-[#b8443b] text-[#f5ebd6] text-xs font-semibold flex items-center gap-2">
               <span>⚠️</span>
               <span id="bal-votes-error-text">Il numero totale dei voti supera il numero dei votanti ammessi!</span>
             </div>
 
-            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-stone-800">
-              <p class="text-xs text-stone-400">A fine Ballottaggio chi ha almeno 1 carta in mano pesca 1 carta per eventuale sostituzione.</p>
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#2d434b]">
+              <p class="text-xs text-[#b8ab96]">A fine Ballottaggio chi ha almeno 1 carta in mano pesca 1 carta per eventuale sostituzione.</p>
               <button id="btn-resolve-ballottaggio" onclick="resolveBallottaggio()"
-                class="px-5 py-2.5 rounded-xl font-bold text-xs tracking-wide bg-gradient-to-r from-red-800 to-amber-700 hover:from-red-700 hover:to-amber-600 disabled:opacity-40 disabled:cursor-not-allowed text-white shadow transition">
+                class="px-5 py-2.5 rounded-xl font-bold text-xs tracking-wide bg-[#8e231c] hover:bg-[#a62b23] disabled:opacity-40 disabled:cursor-not-allowed text-[#f5ebd6] border border-[#efe3cc]/60 shadow transition">
                 CONFERMA ESITO BALLOTTAGGIO E PASSA AL TARANTISMO →
               </button>
             </div>
@@ -398,17 +450,17 @@
 
         <!-- ==================== PHASE C: TARANTISMO (NOTTE) ==================== -->
         <div id="phase-tarantismo" class="hidden space-y-5">
-          <div class="bg-[#231a17] border border-purple-900/40 rounded-2xl p-5 shadow-xl">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div class="card-panel rounded-2xl p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
               <div>
-                <span class="text-xs font-semibold uppercase tracking-wider text-purple-300">Notte • Ciclo <span class="cycle-num">1</span></span>
-                <h2 class="font-display text-xl font-bold text-amber-100">Fase Tarantismo (Copione Notturno Fisso)</h2>
+                <span class="text-xs font-bold uppercase tracking-wider text-[#9ad0db]">Notte • Ciclo <span class="cycle-num">1</span></span>
+                <h2 class="font-display text-2xl font-bold text-[#f5ebd6]">Fase Tarantismo (Copione Notturno Fisso)</h2>
               </div>
-              <span class="px-3 py-1 rounded-xl text-xs font-semibold bg-purple-950/70 text-purple-200 border border-purple-700/50">
+              <span class="px-3 py-1 rounded-xl text-xs font-bold bg-[#efe3cc] text-[#1f1814] border border-[#2d221c]">
                 Recita sempre tutte le battute
               </span>
             </div>
-            <p class="text-xs text-stone-300 bg-[#181210] p-3 rounded-xl border-l-4 border-purple-500">
+            <p class="parchment-note text-xs p-3 rounded-xl">
               <strong>Regola Anti-Indizio:</strong> Leggi ad alta voce <em>ogni singola formula</em> prevista dal livello attivo, anche se il ruolo è assente o già <em>laurieddru</em>. Quando un ruolo è assente o eliminato, attendi 5 secondi in silenzio prima di passare alla battuta successiva.
             </p>
           </div>
@@ -416,10 +468,10 @@
           <!-- SCRIPT STEPS CONTAINER -->
           <div id="tarantismo-script-container" class="space-y-4"></div>
 
-          <div class="bg-[#231a17] border border-amber-900/40 rounded-2xl p-5 shadow-xl flex flex-wrap items-center justify-between gap-4">
-            <p class="text-xs text-stone-300">Al termine dell'ultima battuta, l'app risolverà automaticamente morsi, protezioni, benedizioni, legami e condizioni di vittoria.</p>
+          <div class="card-panel rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+            <p class="text-xs text-[#cbbda4]">Al termine dell'ultima battuta, l'app risolverà automaticamente morsi, protezioni, benedizioni, legami e condizioni di vittoria.</p>
             <button onclick="resolveTarantismo()"
-              class="w-full sm:w-auto px-6 py-3 rounded-xl font-display font-bold text-xs tracking-wide bg-gradient-to-r from-purple-900 to-red-800 hover:from-purple-800 hover:to-red-700 text-white shadow-lg border border-purple-400/30 transition">
+              class="w-full sm:w-auto px-6 py-3 rounded-xl font-display font-bold text-lg tracking-wider bg-[#8e231c] hover:bg-[#a62b23] text-[#f5ebd6] shadow-lg border-2 border-[#efe3cc]/80 transition">
               RISOLVI LA NOTTE E ANNUNCIA L'ALBA →
             </button>
           </div>
@@ -427,15 +479,17 @@
 
         <!-- ==================== VIEW 3: GAME OVER / SCOREBOARD ==================== -->
         <div id="view-gameover" class="hidden space-y-5">
-          <div class="bg-[#231a17] border border-amber-500/50 rounded-2xl p-6 shadow-2xl">
-            <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Fine Partita</span>
-            <h2 id="gameover-winner-title" class="font-display text-2xl sm:text-3xl font-bold text-white mt-1 mb-2">Vittoria!</h2>
-            <p id="gameover-winner-desc" class="text-sm text-stone-300 mb-6"></p>
+          <div class="card-panel rounded-2xl p-6 border-[#d9b982]">
+            <div class="parchment-note rounded-xl p-4 mb-6">
+              <span class="text-xs font-bold uppercase tracking-widest text-[#8e231c]">Fine Partita</span>
+              <h2 id="gameover-winner-title" class="font-display text-3xl font-bold text-[#1f1814] mt-0.5 mb-1">Vittoria!</h2>
+              <p id="gameover-winner-desc" class="text-sm text-[#3d312a]"></p>
+            </div>
 
-            <div class="overflow-x-auto rounded-xl border border-stone-800 mb-6">
+            <div class="overflow-x-auto rounded-xl border border-[#354c54] mb-6">
               <table class="w-full text-left border-collapse text-sm">
                 <thead>
-                  <tr class="bg-[#181210] text-amber-300 text-xs uppercase border-b border-stone-800">
+                  <tr class="bg-[#091318] text-[#d9b982] text-xs uppercase border-b border-[#354c54]">
                     <th class="py-3 px-3">Giocatore</th>
                     <th class="py-3 px-3">Ruolo / Anima</th>
                     <th class="py-3 px-3">Stato</th>
@@ -446,7 +500,7 @@
                     <th class="py-3 px-3 text-right">Totale</th>
                   </tr>
                 </thead>
-                <tbody id="scoreboard-body" class="divide-y divide-stone-800/80"></tbody>
+                <tbody id="scoreboard-body" class="divide-y divide-[#23373f]"></tbody>
               </table>
             </div>
 
@@ -454,11 +508,11 @@
               <div id="campaign-cumulative-box" class="w-full mb-3"></div>
               <div class="flex gap-3">
                 <button id="btn-next-campaign-game" onclick="startNextCampaignGame()"
-                  class="hidden px-5 py-2.5 rounded-xl font-bold text-xs bg-amber-700 hover:bg-amber-600 text-white shadow transition">
+                  class="hidden px-5 py-2.5 rounded-xl font-bold text-xs bg-[#efe3cc] hover:bg-[#e1d0b0] text-[#1f1814] border border-[#2d221c] shadow transition">
                   PROSSIMA PARTITA DELLA CAMPAGNA →
                 </button>
                 <button onclick="confirmReset()"
-                  class="px-5 py-2.5 rounded-xl font-bold text-xs bg-stone-800 hover:bg-stone-700 text-stone-200 border border-stone-700 transition">
+                  class="px-5 py-2.5 rounded-xl font-bold text-xs bg-[#182e38] hover:bg-[#223f4d] text-[#efe3cc] border border-[#3c5660] transition">
                   Torna al Setup Iniziale
                 </button>
               </div>
@@ -472,34 +526,34 @@
       <aside class="lg:col-span-4 space-y-5">
 
         <!-- ROSTER & HAND TRACKER -->
-        <div class="bg-[#231a17] border border-amber-900/40 rounded-2xl p-4 shadow-xl">
+        <div class="card-panel rounded-2xl p-4">
           <div class="flex items-center justify-between mb-3">
-            <h3 class="font-display text-sm font-bold text-amber-200 uppercase tracking-wider">Tavolo & Carte in Mano</h3>
-            <span class="text-[11px] text-stone-400">Max 3 carte</span>
+            <h3 class="font-display text-lg font-bold text-[#efe3cc] tracking-wide">Tavolo & Carte in Mano</h3>
+            <span class="text-[11px] text-[#b8ab96]">Max 3 carte</span>
           </div>
           <div id="sidebar-roster" class="space-y-2"></div>
         </div>
 
         <!-- ACTION CARDS LOG -->
-        <div class="bg-[#231a17] border border-amber-900/40 rounded-2xl p-4 shadow-xl">
+        <div class="card-panel rounded-2xl p-4">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <h3 class="font-display text-sm font-bold text-amber-200 uppercase tracking-wider">Registro Carte Giocate</h3>
+            <h3 class="font-display text-lg font-bold text-[#efe3cc] tracking-wide">Registro Carte Giocate</h3>
             <div class="flex gap-1">
-              <button onclick="setLogFilter('ALL')" id="filter-ALL" class="px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-800 text-white">Tutte</button>
-              <button onclick="setLogFilter('Indagine')" id="filter-Indagine" class="px-2 py-0.5 rounded text-[11px] font-semibold bg-stone-800 text-stone-300">Indagine</button>
-              <button onclick="setLogFilter('Attacco')" id="filter-Attacco" class="px-2 py-0.5 rounded text-[11px] font-semibold bg-stone-800 text-stone-300">Pizzica</button>
-              <button onclick="setLogFilter('Difesa')" id="filter-Difesa" class="px-2 py-0.5 rounded text-[11px] font-semibold bg-stone-800 text-stone-300">Difendi</button>
+              <button onclick="setLogFilter('ALL')" id="filter-ALL" class="px-2 py-0.5 rounded text-[11px] font-bold bg-[#efe3cc] text-[#1f1814]">Tutte</button>
+              <button onclick="setLogFilter('Indagine')" id="filter-Indagine" class="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#182e38] text-[#cbbda4]">Indagine</button>
+              <button onclick="setLogFilter('Attacco')" id="filter-Attacco" class="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#182e38] text-[#cbbda4]">Pizzica</button>
+              <button onclick="setLogFilter('Difesa')" id="filter-Difesa" class="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#182e38] text-[#cbbda4]">Difendi</button>
             </div>
           </div>
           <div id="action-log-list" class="space-y-2 max-h-96 overflow-y-auto pr-1 text-xs">
-            <p class="text-stone-500 italic">Nessuna carta giocata finora.</p>
+            <p class="text-[#788b92] italic">Nessuna carta giocata finora.</p>
           </div>
         </div>
 
         <!-- EVENT CHRONICLE -->
-        <div class="bg-[#231a17] border border-amber-900/40 rounded-2xl p-4 shadow-xl">
-          <h3 class="font-display text-sm font-bold text-amber-200 uppercase tracking-wider mb-2">Cronaca di Monteruga</h3>
-          <div id="event-chronicle" class="space-y-1.5 max-h-56 overflow-y-auto pr-1 text-xs text-stone-300"></div>
+        <div class="card-panel rounded-2xl p-4">
+          <h3 class="font-display text-lg font-bold text-[#efe3cc] tracking-wide mb-2">Cronaca di Monteruga</h3>
+          <div id="event-chronicle" class="space-y-1.5 max-h-56 overflow-y-auto pr-1 text-xs text-[#d6c9b2]"></div>
         </div>
 
       </aside>
@@ -508,13 +562,13 @@
 
   <!-- ==================== MODAL: MAZZO 80 CARTE REFERENCE ==================== -->
   <div id="modal-deck" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
-    <div class="bg-[#231a17] border border-amber-800/60 rounded-2xl max-w-4xl w-full max-h-[88vh] flex flex-col shadow-2xl">
-      <div class="p-4 sm:p-5 border-b border-stone-800 flex items-center justify-between">
+    <div class="card-panel rounded-2xl max-w-4xl w-full max-h-[88vh] flex flex-col shadow-2xl border-[#d9b982]/50">
+      <div class="p-4 sm:p-5 border-b border-[#2e444c] flex items-center justify-between">
         <div>
-          <h3 class="font-display text-lg font-bold text-amber-200">Archivio Ufficiale – Mazzo da 80 Carte Azione</h3>
-          <p class="text-xs text-stone-400">26 tipologie uniche: 24 Difesa • 16 Attacco (Pizzica) • 40 Indagine</p>
+          <h3 class="font-display text-2xl font-bold text-[#efe3cc]">Archivio Ufficiale – Mazzo da 80 Carte Azione</h3>
+          <p class="text-xs text-[#b8ab96]">26 tipologie uniche: 24 Difesa • 16 Attacco (Pizzica) • 40 Indagine</p>
         </div>
-        <button onclick="toggleDeckModal(false)" class="px-3 py-1.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs font-bold">Chiudi ✕</button>
+        <button onclick="toggleDeckModal(false)" class="px-3 py-1.5 rounded-xl bg-[#efe3cc] hover:bg-[#e1d0b0] text-[#1f1814] text-xs font-bold">Chiudi ✕</button>
       </div>
       <div id="modal-deck-body" class="p-4 sm:p-5 overflow-y-auto space-y-3 text-xs"></div>
     </div>
@@ -522,12 +576,12 @@
 
   <!-- ==================== MODAL: CUSTOM CONFIRMATION ==================== -->
   <div id="modal-confirm" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-[#231a17] border border-red-800/60 rounded-2xl max-w-md w-full p-5 shadow-2xl">
-      <h3 id="confirm-title" class="font-display text-lg font-bold text-amber-200 mb-2">Conferma Operazione</h3>
-      <p id="confirm-message" class="text-sm text-stone-300 mb-5"></p>
+    <div class="card-panel rounded-2xl max-w-md w-full p-5 shadow-2xl border-[#8e231c]">
+      <h3 id="confirm-title" class="font-display text-2xl font-bold text-[#efe3cc] mb-2">Conferma Operazione</h3>
+      <p id="confirm-message" class="text-sm text-[#d6c9b2] mb-5"></p>
       <div class="flex justify-end gap-3">
-        <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-stone-800 hover:bg-stone-700 text-stone-200">Annulla</button>
-        <button id="confirm-ok-btn" class="px-4 py-2 rounded-xl text-xs font-bold bg-red-800 hover:bg-red-700 text-white">Conferma</button>
+        <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-[#182e38] hover:bg-[#23404d] text-[#efe3cc]">Annulla</button>
+        <button id="confirm-ok-btn" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#8e231c] hover:bg-[#a62b23] text-[#f5ebd6]">Conferma</button>
       </div>
     </div>
   </div>
@@ -759,11 +813,11 @@
       const container = document.getElementById('toast-container');
       const el = document.createElement('div');
       const colors = {
-        info: 'bg-stone-900 border-amber-600 text-amber-100',
-        success: 'bg-emerald-950 border-emerald-500 text-emerald-100',
-        error: 'bg-red-950 border-red-500 text-red-100'
+        info: 'bg-[#102028] border-[#d9b982] text-[#f5ebd6]',
+        success: 'bg-[#13352f] border-[#59a896] text-[#f5ebd6]',
+        error: 'bg-[#4a1410] border-[#c44b41] text-[#f5ebd6]'
       };
-      el.className = `pointer-events-auto p-3.5 rounded-xl border shadow-xl text-xs font-medium transition-all ${colors[type] || colors.info}`;
+      el.className = `pointer-events-auto p-3.5 rounded-xl border-2 shadow-xl text-xs font-medium transition-all ${colors[type] || colors.info}`;
       el.textContent = msg;
       container.appendChild(el);
       setTimeout(() => {
@@ -934,22 +988,22 @@
           p.roleId = 'marito_nzinu';
         }
         const row = document.createElement('div');
-        row.className = 'bg-[#191311] border border-stone-800 rounded-xl p-3 flex items-center gap-2.5';
+        row.className = 'bg-[#0b171d] border border-[#2f454d] rounded-xl p-3 flex items-center gap-2.5';
 
         const optionsHtml = availableRoles.map(r =>
           `<option value="${r.id}" ${p.roleId === r.id ? 'selected' : ''}>${r.name} (Liv.${r.level} • ${r.soul})</option>`
         ).join('');
 
         row.innerHTML = `
-          <span class="w-6 h-6 rounded-lg bg-stone-800 text-amber-300 text-xs font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
+          <span class="w-6 h-6 rounded-full bg-[#efe3cc] text-[#1f1814] border border-[#2d221c] text-xs font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
           <input type="text" value="${escapeHtml(p.name)}"
             oninput="state.setupDraft[${idx}].name = this.value; saveState();"
-            class="w-1/2 bg-stone-900 border border-stone-700 rounded-lg px-2.5 py-1.5 text-sm text-white focus:outline-none focus:border-amber-600" />
+            class="w-1/2 bg-[#13252e] border border-[#3c5660] rounded-lg px-2.5 py-1.5 text-sm text-[#f5ebd6] focus:outline-none focus:border-[#d9b982]" />
           <select onchange="state.setupDraft[${idx}].roleId = this.value; saveState();"
-            class="w-1/2 bg-stone-900 border border-stone-700 rounded-lg px-2 py-1.5 text-xs text-amber-100 focus:outline-none focus:border-amber-600">
+            class="w-1/2 bg-[#13252e] border border-[#3c5660] rounded-lg px-2 py-1.5 text-xs text-[#efe3cc] focus:outline-none focus:border-[#d9b982]">
             ${optionsHtml}
           </select>
-          ${count > 6 ? `<button onclick="removePlayerRow(${idx})" class="text-red-400 hover:text-red-300 text-xs px-1.5" title="Rimuovi">✕</button>` : ''}
+          ${count > 6 ? `<button onclick="removePlayerRow(${idx})" class="text-[#e37b73] hover:text-[#f5ebd6] text-xs px-1.5" title="Rimuovi">✕</button>` : ''}
         `;
         container.appendChild(row);
       });
@@ -1130,13 +1184,13 @@
       if (!isCycle1) {
         const grid = document.getElementById('ind-votes-grid');
         grid.innerHTML = alivePlayers.map(p => `
-          <div class="bg-[#181210] border border-stone-800 rounded-xl p-3 flex items-center justify-between gap-2">
-            <span class="text-xs font-semibold text-stone-200 truncate">${escapeHtml(p.name)}</span>
+          <div class="bg-[#0b171d] border border-[#354c54] rounded-xl p-3 flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-[#f5ebd6] truncate">${escapeHtml(p.name)}</span>
             <div class="flex items-center gap-1.5">
-              <button type="button" onclick="adjustIndagineVote('${p.id}', -1)" class="w-7 h-7 rounded-lg bg-stone-800 hover:bg-stone-700 font-bold text-xs">-</button>
+              <button type="button" onclick="adjustIndagineVote('${p.id}', -1)" class="w-7 h-7 rounded-lg bg-[#182e38] hover:bg-[#23414f] font-bold text-xs text-[#efe3cc]">-</button>
               <input type="number" min="0" value="0" data-player-id="${p.id}" oninput="validateIndagineVotes()"
-                class="ind-vote-input w-12 text-center bg-stone-900 border border-stone-700 rounded-lg py-1 text-xs font-bold text-amber-200" />
-              <button type="button" onclick="adjustIndagineVote('${p.id}', 1)" class="w-7 h-7 rounded-lg bg-stone-800 hover:bg-stone-700 font-bold text-xs">+</button>
+                class="ind-vote-input w-12 text-center bg-[#13252e] border border-[#3c5660] rounded-lg py-1 text-xs font-bold text-[#efe3cc]" />
+              <button type="button" onclick="adjustIndagineVote('${p.id}', 1)" class="w-7 h-7 rounded-lg bg-[#182e38] hover:bg-[#23414f] font-bold text-xs text-[#efe3cc]">+</button>
             </div>
           </div>
         `).join('');
@@ -1238,13 +1292,13 @@
       badge.textContent = `Voti espressi: ${totalVotes} / ${totalVoters} votanti`;
 
       if (totalVotes > totalVoters) {
-        badge.className = 'px-3 py-1 rounded-xl text-xs font-bold bg-red-950 text-red-200 border border-red-600';
+        badge.className = 'px-3 py-1 rounded-xl text-xs font-bold bg-[#4a1410] text-[#f5ebd6] border border-[#b8443b]';
         errText.textContent = `Errore votazione: sono stati inseriti ${totalVotes} voti, ma i votanti totali (vivi + laurieddri) sono ${totalVoters}. Ogni giocatore può votare al massimo una volta: correggi i voti per proseguire.`;
         errBox.classList.remove('hidden');
         btn.disabled = true;
         return false;
       } else {
-        badge.className = 'px-3 py-1 rounded-xl text-xs font-bold bg-stone-900 text-amber-300 border border-stone-700';
+        badge.className = 'px-3 py-1 rounded-xl text-xs font-bold bg-[#0b171d] text-[#d9b982] border border-[#354c54]';
         errBox.classList.add('hidden');
         btn.disabled = false;
         return true;
@@ -1579,13 +1633,13 @@
       badge.textContent = `Voti espressi: ${total} / ${eligibleVotersCount} votanti`;
 
       if (total > eligibleVotersCount) {
-        badge.className = 'px-3 py-1 rounded-xl text-xs font-bold bg-red-950 text-red-200 border border-red-600';
+        badge.className = 'px-3 py-1 rounded-xl text-xs font-bold bg-[#4a1410] text-[#f5ebd6] border border-[#b8443b]';
         errText.textContent = `Errore votazione: il totale dei voti (${total}) supera il numero dei giocatori vivi aventi diritto al voto (${eligibleVotersCount}, esclusi i due candidati al Ballottaggio e i laurieddri). Ogni votante può votare al massimo una volta: correggi i voti per proseguire.`;
         errBox.classList.remove('hidden');
         btn.disabled = true;
         return false;
       } else {
-        badge.className = 'px-3 py-1 rounded-xl text-xs font-bold bg-stone-900 text-amber-300 border border-stone-700';
+        badge.className = 'px-3 py-1 rounded-xl text-xs font-bold bg-[#0b171d] text-[#d9b982] border border-[#354c54]';
         errBox.classList.add('hidden');
         btn.disabled = false;
         return true;
@@ -1698,8 +1752,8 @@
             : 'Ruolo assente o laurieddru (recita e attendi 5 sec)',
           script: `«Apra gli occhi lu Sacristanu di Galatina e mi indichi chi desidera benedire. Sacristanu, chiuda gli occhi.»`,
           controlHtml: `
-            <label class="block text-xs font-semibold text-amber-300 mb-1">Persona benedetta (diversa ogni turno, non se stesso; se benedice una Tarantola muore; finché vivo né lui né le Tabacchine - esclusa La Tarantata - muoiono di notte):</label>
-            <select id="night-sacristanu-target" class="w-full bg-stone-900 border border-stone-700 rounded-xl px-3 py-2 text-sm text-white">
+            <label class="block text-xs font-semibold text-[#d9b982] mb-1">Persona benedetta (diversa ogni turno, non se stesso; se benedice una Tarantola muore; finché vivo né lui né le Tabacchine - esclusa La Tarantata - muoiono di notte):</label>
+            <select id="night-sacristanu-target" class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6]">
               <option value="">-- Nessuna benedizione --</option>
               ${alivePlayers.filter(p => (!sacristanu || p.id !== sacristanu.id) && !alreadyBlessed.includes(p.id)).map(p => `<option value="${p.id}">${escapeHtml(p.name)} (${p.roleName})</option>`).join('')}
             </select>
@@ -1717,8 +1771,8 @@
             : 'Violinista assente/eliminato o nessun laurieddru (recita e attendi 5 sec)',
           script: `«Aprano gli occhi i laurieddri. Se il Violinista è in vita, alzi la mano mantenendo gli occhi chiusi. Laurieddri, solo se il violinista è in vita, scegliete concordemente una persona da visitare. Laurieddri, chiudete gli occhi.»`,
           controlHtml: `
-            <label class="block text-xs font-semibold text-amber-300 mb-1">Giocatore vivo visitato dai Laurieddri (annulla l'attacco delle Tarantole su di lui):</label>
-            <select id="night-laurieddri-visit" class="w-full bg-stone-900 border border-stone-700 rounded-xl px-3 py-2 text-sm text-white">
+            <label class="block text-xs font-semibold text-[#d9b982] mb-1">Giocatore vivo visitato dai Laurieddri (annulla l'attacco delle Tarantole su di lui):</label>
+            <select id="night-laurieddri-visit" class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6]">
               <option value="">-- Nessuna visita --</option>
               ${alivePlayers.map(p => `<option value="${p.id}">${escapeHtml(p.name)}</option>`).join('')}
             </select>
@@ -1742,15 +1796,15 @@
           controlHtml: `
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <div>
-                <label class="block text-xs font-semibold text-amber-300 mb-1">Bersaglio scelto da pizzicare (Lu Sacristanu e le Tabacchine - esclusa La Tarantata - non muoiono finché il Sacristanu è vivo):</label>
-                <select id="night-tarantula-target" class="w-full bg-stone-900 border border-stone-700 rounded-xl px-3 py-2 text-sm text-white">
+                <label class="block text-xs font-semibold text-[#d9b982] mb-1">Bersaglio scelto da pizzicare (Lu Sacristanu e le Tabacchine - esclusa La Tarantata - non muoiono finché il Sacristanu è vivo):</label>
+                <select id="night-tarantula-target" class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6]">
                   <option value="">-- Nessuna vittima --</option>
                   ${alivePlayers.map(p => `<option value="${p.id}">${escapeHtml(p.name)} (${p.roleName})</option>`).join('')}
                 </select>
               </div>
               <div>
-                <label class="block text-xs font-semibold text-amber-300 mb-1">2° giocatore indicato (solo se Tarantola Segreta non scoperta):</label>
-                <select id="night-tarantula-target-2" ${!segretaUnrevealed ? 'disabled' : ''} class="w-full bg-stone-900 border border-stone-700 rounded-xl px-3 py-2 text-sm text-white disabled:opacity-40">
+                <label class="block text-xs font-semibold text-[#d9b982] mb-1">2° giocatore indicato (solo se Tarantola Segreta non scoperta):</label>
+                <select id="night-tarantula-target-2" ${!segretaUnrevealed ? 'disabled' : ''} class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6] disabled:opacity-40">
                   <option value="">-- Nessun 2° bersaglio --</option>
                   ${alivePlayers.map(p => `<option value="${p.id}">${escapeHtml(p.name)} (${p.roleName})</option>`).join('')}
                 </select>
@@ -1767,8 +1821,8 @@
             : 'Tutte le Tarantole eliminate (recita e attendi 5 sec)',
           script: `«Aprano gli occhi le Tarantole. Riconoscetevi e indicate un cittadino da pizzicare. Tarantole, chiudete gli occhi.»`,
           controlHtml: `
-            <label class="block text-xs font-semibold text-amber-300 mb-1">Cittadino scelto da pizzicare (divieto di auto-interazione; +2/+1 pt al 1° turno se Tamburellista):</label>
-            <select id="night-tarantula-target" class="w-full bg-stone-900 border border-stone-700 rounded-xl px-3 py-2 text-sm text-white">
+            <label class="block text-xs font-semibold text-[#d9b982] mb-1">Cittadino scelto da pizzicare (divieto di auto-interazione; +2/+1 pt al 1° turno se Tamburellista):</label>
+            <select id="night-tarantula-target" class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6]">
               <option value="">-- Nessuna vittima --</option>
               ${alivePlayers.filter(p => p.faction !== 'Lycosa Tarantula').map(p => `<option value="${p.id}">${escapeHtml(p.name)} (${p.roleName})</option>`).join('')}
             </select>
@@ -1785,8 +1839,8 @@
         statusText: tambAlive ? `Giocatore attivo: ${tamburellista.name}` : 'Ruolo assente o laurieddru (recita e attendi 5 sec)',
         script: `«Apra gli occhi il Tamburellista e mi indichi a chi vuole suonare la sua pizzica questa sera. Tamburellista, chiuda gli occhi.»`,
         controlHtml: `
-          <label class="block text-xs font-semibold text-amber-300 mb-1">Giocatore protetto (non può proteggere se stesso; +2 pt se salva una Tabacchina):</label>
-          <select id="night-tamburellista-target" class="w-full bg-stone-900 border border-stone-700 rounded-xl px-3 py-2 text-sm text-white">
+          <label class="block text-xs font-semibold text-[#d9b982] mb-1">Giocatore protetto (non può proteggere se stesso; +2 pt se salva una Tabacchina):</label>
+          <select id="night-tamburellista-target" class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6]">
             <option value="">-- Nessuno --</option>
             ${alivePlayers.filter(p => !tamburellista || p.id !== tamburellista.id).map(p => `<option value="${p.id}">${escapeHtml(p.name)} (${p.roleName})</option>`).join('')}
           </select>
@@ -1802,8 +1856,8 @@
         statusText: macAlive ? `Giocatore attivo: ${macara.name}` : 'Ruolo assente o laurieddru (recita e attendi 5 sec)',
         script: `«Apra gli occhi la Macara e mi indichi di quale giocatore vuole conoscere l'anima. Macara, chiuda gli occhi.»`,
         controlHtml: `
-          <label class="block text-xs font-semibold text-amber-300 mb-1">Giocatore indagato dalla Macara (mostra Pura o Dannata):</label>
-          <select id="night-macara-target" class="w-full bg-stone-900 border border-stone-700 rounded-xl px-3 py-2 text-sm text-white">
+          <label class="block text-xs font-semibold text-[#d9b982] mb-1">Giocatore indagato dalla Macara (mostra Pura o Dannata):</label>
+          <select id="night-macara-target" class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6]">
             <option value="">-- Nessuno --</option>
             ${alivePlayers.filter(p => !macara || p.id !== macara.id).map(p => `<option value="${p.id}">${escapeHtml(p.name)} → Anima ${p.soul}</option>`).join('')}
           </select>
@@ -1820,12 +1874,12 @@
           : 'Nessuna Tabacchina salvata in precedenza (recita e attendi 5 sec)',
         script: `«Ogni Tabacchina che è stata salvata dal Tamburellista in una fase Tarantismo precedente e che è ancora in vita, apra gli occhi e mi indichi un laurieddru di cui vuole conoscere la fazione. Ogni Tabacchina può utilizzare questa possibilità una volta in questa fase. Tabacchina, chiuda gli occhi.»`,
         controlHtml: savedTabacchine.length > 0 && deadPlayers.length > 0 ? `
-          <label class="block text-xs font-semibold text-amber-300 mb-1">Laurieddru controllato dalla Tabacchina salvata:</label>
-          <select id="night-tabacchina-inspect" class="w-full bg-stone-900 border border-stone-700 rounded-xl px-3 py-2 text-sm text-white">
+          <label class="block text-xs font-semibold text-[#d9b982] mb-1">Laurieddru controllato dalla Tabacchina salvata:</label>
+          <select id="night-tabacchina-inspect" class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6]">
             <option value="">-- Nessuna indagine --</option>
             ${deadPlayers.map(p => `<option value="${p.id}">${escapeHtml(p.name)} → Fazione: ${p.faction}</option>`).join('')}
           </select>
-        ` : `<p class="text-xs text-stone-400">Mostra silenziosamente la fazione del laurieddru indicato alla Tabacchina abilitata.</p>`
+        ` : `<p class="text-xs text-[#9cb0b8]">Mostra silenziosamente la fazione del laurieddru indicato alla Tabacchina abilitata.</p>`
       });
 
       // LIVELLO 2+: MESCIA – DORINA & MASSARU – DON MARIO
@@ -1839,7 +1893,7 @@
             ? `1° Tarantismo: Mescia (${mescia ? mescia.name : 'assente'}) riconosce Lu Massaru (${massaru ? massaru.name : 'assente'})`
             : 'Riconoscimento già avvenuto al 1° Tarantismo (recita e attendi 5 sec)',
           script: `«Apra gli occhi la Mescia. Lu massaru alzi la mano mantenendo gli occhi chiusi. Mescia, chiuda gli occhi. Lu massaru abbassi la mano.»`,
-          controlHtml: `<p class="text-xs text-stone-400">La Mescia riconosce Lu Massaru; Lu Massaru non riconosce lei.</p>`
+          controlHtml: `<p class="text-xs text-[#9cb0b8]">La Mescia riconosce Lu Massaru; Lu Massaru non riconosce lei.</p>`
         });
       }
 
@@ -1856,14 +1910,14 @@
       });
 
       container.innerHTML = blocks.map(b => `
-        <div class="bg-[#231a17] border ${b.active ? 'border-amber-800/60' : 'border-stone-800'} rounded-2xl p-4 shadow">
+        <div class="card-panel rounded-2xl p-4 ${b.active ? 'border-[#d9b982]/60' : 'border-[#283c44]'}">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <h3 class="font-display text-sm font-bold text-amber-200">${b.title}</h3>
-            <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-semibold ${b.active ? 'bg-emerald-950 text-emerald-300 border border-emerald-700/50' : 'bg-stone-900 text-stone-400 border border-stone-700'}">
+            <h3 class="font-display text-lg font-bold text-[#efe3cc]">${b.title}</h3>
+            <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold ${b.active ? 'bg-[#efe3cc] text-[#1f1814] border border-[#2d221c]' : 'bg-[#0b171d] text-[#8da1a8] border border-[#2d424a]'}">
               ${b.statusText}
             </span>
           </div>
-          <p class="text-sm italic text-stone-200 bg-[#181210] p-3 rounded-xl border border-stone-800/80 mb-3">${b.script}</p>
+          <p class="parchment-note text-sm italic p-3 rounded-xl mb-3">${b.script}</p>
           ${b.controlHtml}
         </div>
       `).join('');
@@ -2201,8 +2255,8 @@
       const pillBal = document.getElementById('step-pill-ballottaggio');
       const pillTar = document.getElementById('step-pill-tarantismo');
 
-      const inactivePill = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-stone-900 text-stone-500 border border-stone-800';
-      const activePill = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-800 text-white border border-amber-500/50 shadow';
+      const inactivePill = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#0b171d] text-[#7c9096] border border-[#283b42]';
+      const activePill = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-[#efe3cc] text-[#1f1814] border-2 border-[#2a201a] shadow';
 
       pillInd.className = state.phase === 'indagine' ? activePill : inactivePill;
       pillBal.className = state.phase === 'ballottaggio' ? activePill : inactivePill;
@@ -2228,19 +2282,24 @@
       const rosterEl = document.getElementById('sidebar-roster');
       rosterEl.innerHTML = state.players.map(p => {
         const isTar = p.faction === 'Lycosa Tarantula';
+        const isDamned = p.soul === 'Dannata';
+        const soulBadge = isDamned
+          ? `<span class="soul-seal inline-flex items-center px-1.5 py-0.2 bg-[#171312] text-[#efe3cc] text-[10px] font-bold">🕸️ Dannata</span>`
+          : `<span class="soul-seal inline-flex items-center px-1.5 py-0.2 bg-[#efe3cc] text-[#1f1814] text-[10px] font-bold">☀️ Pura</span>`;
         return `
-          <div class="p-2.5 rounded-xl border ${p.alive ? 'bg-[#191311] border-stone-800' : 'bg-stone-950/60 border-stone-900 opacity-65'} flex items-center justify-between gap-2">
+          <div class="p-2.5 rounded-xl border ${p.alive ? 'bg-[#0b171d] border-[#2f454d]' : 'bg-[#070f13]/80 border-[#1f3036] opacity-65'} flex items-center justify-between gap-2">
             <div class="min-w-0">
-              <div class="flex items-center gap-1.5">
-                <span class="text-xs font-bold ${p.alive ? 'text-stone-100' : 'line-through text-stone-400'} truncate">${escapeHtml(p.name)}</span>
-                ${!p.alive ? '<span class="text-[10px] px-1.5 py-0.2 rounded bg-red-950 text-red-300">Laurieddru</span>' : ''}
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-xs font-bold ${p.alive ? 'text-[#f5ebd6]' : 'line-through text-[#8fa1a8]'} truncate">${escapeHtml(p.name)}</span>
+                ${soulBadge}
+                ${!p.alive ? '<span class="text-[10px] px-1.5 py-0.2 rounded bg-[#5c1914] text-[#f5ebd6]">Laurieddru</span>' : ''}
               </div>
-              <p class="text-[11px] ${isTar ? 'text-red-400' : 'text-amber-400/90'} truncate">${escapeHtml(p.roleName)} • ${p.soul}</p>
+              <p class="text-[11px] ${isTar ? 'text-[#e37b73]' : 'text-[#d9b982]'} truncate mt-0.5">${escapeHtml(p.roleName)}</p>
             </div>
             <div class="flex items-center gap-1 shrink-0" title="Carte Azione in mano">
-              <button onclick="adjustPlayerHand('${p.id}', -1)" class="w-6 h-6 rounded bg-stone-800 hover:bg-stone-700 text-xs font-bold">-</button>
-              <span class="px-2 py-0.5 rounded bg-stone-900 border border-stone-700 text-xs font-mono font-bold text-amber-200">${p.handCount}🃏</span>
-              <button onclick="adjustPlayerHand('${p.id}', 1)" class="w-6 h-6 rounded bg-stone-800 hover:bg-stone-700 text-xs font-bold">+</button>
+              <button onclick="adjustPlayerHand('${p.id}', -1)" class="w-6 h-6 rounded bg-[#182e38] hover:bg-[#244250] text-xs font-bold text-[#efe3cc]">-</button>
+              <span class="px-2 py-0.5 rounded bg-[#efe3cc] border border-[#2d221c] text-xs font-mono font-bold text-[#1f1814]">${p.handCount}🃏</span>
+              <button onclick="adjustPlayerHand('${p.id}', 1)" class="w-6 h-6 rounded bg-[#182e38] hover:bg-[#244250] text-xs font-bold text-[#efe3cc]">+</button>
             </div>
           </div>
         `;
@@ -2251,20 +2310,23 @@
       // Event Chronicle
       const chronEl = document.getElementById('event-chronicle');
       chronEl.innerHTML = state.chronicle.map(c =>
-        `<div class="p-2 rounded-lg bg-[#191311] border border-stone-800/70">
-          <span class="text-[10px] font-bold text-amber-500 mr-1">[C${c.cycle}]</span>
+        `<div class="p-2 rounded-lg bg-[#0b171d] border border-[#293d45]">
+          <span class="text-[10px] font-bold text-[#d9b982] mr-1">[C${c.cycle}]</span>
           <span>${escapeHtml(c.text)}</span>
         </div>`
       ).join('');
     }
-
-    function adjustPlayerHand(playerId, delta) {
-      const p = getPlayer(playerId);
-      if (!p) return;
-      pushUndoSnapshot();
-      p.handCount = Math.max(0, Math.min(3, p.handCount + delta));
-      saveState();
-      renderSidebar();
+    function setLogFilter(filter) {
+      state.logFilter = filter;
+      ['ALL', 'Indagine', 'Attacco', 'Difesa'].forEach(f => {
+        const btn = document.getElementById('filter-' + f);
+        if (btn) {
+          btn.className = f === filter
+            ? 'px-2 py-0.5 rounded text-[11px] font-bold bg-[#efe3cc] text-[#1f1814]'
+            : 'px-2 py-0.5 rounded text-[11px] font-semibold bg-[#182e38] text-[#cbbda4]';
+        }
+      });
+      renderActionLogs();
     }
 
     function renderActionLogs() {
@@ -2280,20 +2342,20 @@
 
       listEl.innerHTML = filtered.map(l => {
         const badgeColor = l.type === 'Indagine'
-          ? 'bg-amber-950 text-amber-300 border-amber-700/50'
+          ? 'bg-[#efe3cc] text-[#1f1814] border-[#2d221c]'
           : (l.type === 'Attacco'
-              ? 'bg-red-950 text-red-300 border-red-700/50'
-              : 'bg-sky-950 text-sky-300 border-sky-700/50');
+              ? 'bg-[#6e1d17] text-[#f5ebd6] border-[#a83b32]'
+              : 'bg-[#1b4652] text-[#f5ebd6] border-[#4f8696]');
         const labelType = l.type === 'Attacco' ? 'Pizzica' : (l.type === 'Difesa' ? 'Difendi' : 'Indagine');
         return `
-          <div class="p-2.5 rounded-xl bg-[#191311] border border-stone-800 space-y-1">
+          <div class="p-2.5 rounded-xl bg-[#0b171d] border border-[#2f454d] space-y-1">
             <div class="flex items-center justify-between gap-1">
               <span class="px-1.5 py-0.5 rounded border text-[10px] font-bold ${badgeColor}">${labelType} • C${l.cycle}</span>
-              ${l.cancelled ? '<span class="text-[10px] font-bold text-red-400">ANNULLATA</span>' : ''}
+              ${l.cancelled ? '<span class="text-[10px] font-bold text-[#e37b73]">ANNULLATA</span>' : ''}
             </div>
-            <p class="font-semibold text-stone-100">${escapeHtml(l.actorName)} → <span class="text-amber-300">${escapeHtml(l.targetName)}</span></p>
-            <p class="text-[11px] text-stone-300">${escapeHtml(l.cardTitle)}</p>
-            ${l.note ? `<p class="text-[11px] italic text-stone-400">Nota: ${escapeHtml(l.note)}</p>` : ''}
+            <p class="font-semibold text-[#f5ebd6]">${escapeHtml(l.actorName)} → <span class="text-[#d9b982]">${escapeHtml(l.targetName)}</span></p>
+            <p class="text-[11px] text-[#cbbda4]">${escapeHtml(l.cardTitle)}</p>
+            ${l.note ? `<p class="text-[11px] italic text-[#8fa1a8]">Nota: ${escapeHtml(l.note)}</p>` : ''}
           </div>
         `;
       }).join('');
@@ -2304,15 +2366,15 @@
       const sorted = [...state.players].sort((a, b) => b.totalPoints - a.totalPoints);
 
       tbody.innerHTML = sorted.map(p => `
-        <tr class="hover:bg-stone-900/50">
-          <td class="py-2.5 px-3 font-bold text-white">${escapeHtml(p.name)}</td>
-          <td class="py-2.5 px-3 text-xs text-stone-300">${escapeHtml(p.roleName)} (${p.soul})</td>
-          <td class="py-2.5 px-3 text-xs">${p.alive ? '<span class="text-emerald-400">Vivo</span>' : '<span class="text-red-400">Laurieddru</span>'}</td>
+        <tr class="hover:bg-[#162b34]/60">
+          <td class="py-2.5 px-3 font-bold text-[#f5ebd6]">${escapeHtml(p.name)}</td>
+          <td class="py-2.5 px-3 text-xs text-[#cbbda4]">${escapeHtml(p.roleName)} (${p.soul})</td>
+          <td class="py-2.5 px-3 text-xs">${p.alive ? '<span class="text-[#7fd1ae] font-semibold">Vivo</span>' : '<span class="text-[#e37b73] font-semibold">Laurieddru</span>'}</td>
           <td class="py-2.5 px-3 text-center font-mono">${p.factionPoints}</td>
           <td class="py-2.5 px-3 text-center font-mono">${p.ballotPoints}</td>
           <td class="py-2.5 px-3 text-center font-mono">${p.abilityPoints}</td>
           <td class="py-2.5 px-3 text-center font-mono">${p.soulmatePoints}</td>
-          <td class="py-2.5 px-3 text-right font-bold text-amber-300 font-mono">${p.totalPoints} pt</td>
+          <td class="py-2.5 px-3 text-right font-bold text-[#efe3cc] font-mono">${p.totalPoints} pt</td>
         </tr>
       `).join('');
 
@@ -2330,31 +2392,31 @@
         const rowsHtml = sortedCampaign.map(([n, pts], idx) => {
           const isLeader = pts === maxPts && maxPts > 0;
           return `
-            <tr class="${isLeader && isFinalGame ? 'bg-amber-950/50 text-amber-200 font-bold' : 'text-stone-200'}">
+            <tr class="${isLeader && isFinalGame ? 'bg-[#efe3cc] text-[#1f1814] font-bold' : 'text-[#efe3cc]'}">
               <td class="py-2 px-3 font-mono">${idx + 1}°</td>
               <td class="py-2 px-3">${escapeHtml(n)} ${isLeader && isFinalGame ? '🏆 Vincitore Campagna' : ''}</td>
-              <td class="py-2 px-3 text-right font-mono font-bold text-amber-300">${pts} pt</td>
+              <td class="py-2 px-3 text-right font-mono font-bold ${isLeader && isFinalGame ? 'text-[#8e231c]' : 'text-[#d9b982]'}">${pts} pt</td>
             </tr>
           `;
         }).join('');
 
         cumBox.innerHTML = `
-          <div class="p-4 rounded-xl bg-[#181210] border ${isFinalGame ? 'border-amber-500/70' : 'border-amber-900/50'}">
+          <div class="p-4 rounded-xl bg-[#0b171d] border ${isFinalGame ? 'border-[#efe3cc]' : 'border-[#354c54]'}">
             <div class="flex items-center justify-between mb-2">
-              <h4 class="font-display text-sm font-bold text-amber-300 uppercase tracking-wider">
+              <h4 class="font-display text-lg font-bold text-[#efe3cc] tracking-wide">
                 ${isFinalGame ? '🏆 Classifica Finale Complessiva (3 Partite)' : `Classifica Complessiva Campagna (Gara ${state.campaignGameNumber}/3)`}
               </h4>
-              <span class="text-[11px] text-stone-400">Somma punti accumulati</span>
+              <span class="text-[11px] text-[#b8ab96]">Somma punti accumulati</span>
             </div>
             <table class="w-full text-left border-collapse text-xs">
               <thead>
-                <tr class="text-stone-400 border-b border-stone-800">
+                <tr class="text-[#b8ab96] border-b border-[#2c4048]">
                   <th class="py-1.5 px-3 w-12">Pos.</th>
                   <th class="py-1.5 px-3">Giocatore</th>
                   <th class="py-1.5 px-3 text-right">Punti Totali</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-stone-800/60">${rowsHtml}</tbody>
+              <tbody class="divide-y divide-[#203239]">${rowsHtml}</tbody>
             </table>
           </div>
         `;
@@ -2374,13 +2436,13 @@
       body.innerHTML = ACTION_CARDS.map(c => {
         const tag = c.type === 'Attacco' ? 'Pizzica (Attacco)' : (c.type === 'Difesa' ? 'Difendi (Difesa)' : 'Indagine');
         return `
-          <div class="p-3 rounded-xl bg-[#191311] border border-stone-800">
+          <div class="parchment-note p-3 rounded-xl">
             <div class="flex items-center justify-between gap-2 mb-1">
-              <span class="font-bold text-amber-200">${escapeHtml(c.title)}</span>
-              <span class="text-[11px] text-stone-400">${tag} • ${c.copies} copie</span>
+              <span class="font-display text-base font-bold text-[#1f1814]">${escapeHtml(c.title)}</span>
+              <span class="text-[11px] font-bold text-[#5a4b41]">${tag} • ${c.copies} copie</span>
             </div>
-            <p class="italic text-stone-400 mb-1">«${escapeHtml(c.verse)}»</p>
-            <p class="text-stone-200">${escapeHtml(c.desc)}</p>
+            <p class="italic text-[#8e231c] mb-1">«${escapeHtml(c.verse)}»</p>
+            <p class="text-[#261e19]">${escapeHtml(c.desc)}</p>
           </div>
         `;
       }).join('');
