@@ -354,7 +354,7 @@
               </span>
             </div>
             <p class="text-xs text-stone-400 mb-4">
-              Votano ad occhi chiusi <strong>solo i giocatori vivi</strong> (esclusi i <em>laurieddri</em>, che tengono gli occhi aperti ma NON votano). Ogni votante può dare <strong>al massimo 1 voto</strong>. In caso di parità finale entrambi restano in gioco (0 pt).
+              Votano ad occhi chiusi <strong>solo i giocatori vivi esclusi i due candidati al Ballottaggio</strong> (anche i <em>laurieddri</em> tengono gli occhi aperti ma NON votano). Ogni votante può dare <strong>al massimo 1 voto</strong>. In caso di parità finale entrambi restano in gioco (0 pt).
             </p>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
@@ -1523,7 +1523,8 @@
     }
 
     function validateBallotVotes() {
-      const aliveCount = state.players.filter(p => p.alive).length;
+      // Regolamento 5.2: votano solo i giocatori vivi esclusi i due candidati al Ballottaggio (i laurieddri non votano)
+      const eligibleVotersCount = state.players.filter(p => p.alive && p.id !== state.ballot.candA && p.id !== state.ballot.candB).length;
       const vA = Math.max(0, parseInt(document.getElementById('votes-cand-a').value, 10) || 0);
       const vB = Math.max(0, parseInt(document.getElementById('votes-cand-b').value, 10) || 0);
       const total = vA + vB;
@@ -1533,11 +1534,11 @@
       const errText = document.getElementById('bal-votes-error-text');
       const btn = document.getElementById('btn-resolve-ballottaggio');
 
-      badge.textContent = `Voti espressi: ${total} / ${aliveCount} votanti`;
+      badge.textContent = `Voti espressi: ${total} / ${eligibleVotersCount} votanti`;
 
-      if (total > aliveCount) {
+      if (total > eligibleVotersCount) {
         badge.className = 'px-3 py-1 rounded-xl text-xs font-bold bg-red-950 text-red-200 border border-red-600';
-        errText.textContent = `Errore votazione: il totale dei voti (${total}) supera il numero dei giocatori vivi votanti (${aliveCount}). Ogni giocatore può votare al massimo una volta: correggi i voti per proseguire.`;
+        errText.textContent = `Errore votazione: il totale dei voti (${total}) supera il numero dei giocatori vivi aventi diritto al voto (${eligibleVotersCount}, esclusi i due candidati al Ballottaggio e i laurieddri). Ogni votante può votare al massimo una volta: correggi i voti per proseguire.`;
         errBox.classList.remove('hidden');
         btn.disabled = true;
         return false;
