@@ -112,16 +112,16 @@
           <div class="bg-[#1b1412] p-4 rounded-xl border border-stone-800">
             <label class="block text-xs font-semibold uppercase tracking-wider text-amber-400 mb-2">Livello Ruoli Attivo</label>
             <select id="setup-level" onchange="renderRoleAssignments()" class="w-full bg-stone-900 border border-stone-700 rounded-xl px-3 py-2.5 text-sm text-stone-100 focus:outline-none focus:border-amber-600">
-              <option value="1">Livello 1 – Base (Tarantole, Contadini, Massaro, Pizzicata)</option>
-              <option value="2">Livello 2 – Intermedio (+ Sacristanu, Tarantata, Tabacchine, Tamburellista)</option>
-              <option value="3">Livello 3 – Avanzato (+ Tarantola Segreta, Violinista, Anima Gemella)</option>
+              <option value="1">Livello 1 – Piazza del paese (Tarantole, Tamburellista, Macara, Tabacchine, Mariti)</option>
+              <option value="2">Livello 2 – Fabbrica del tabacco (+ Massaru, Mescia, La Piccinna, La Tarantata)</option>
+              <option value="3">Livello 3 – Chiesa di Sant'Antonio Abate (+ Lu Mbriacune, Il Violinista, Tarantola Segreta, Lu Sacristanu)</option>
             </select>
           </div>
 
           <div class="bg-[#1b1412] p-4 rounded-xl border border-stone-800 flex flex-col justify-between">
             <div>
-              <span class="block text-xs font-semibold uppercase tracking-wider text-amber-400 mb-1">Bilanciamento Tarantole</span>
-              <p id="tarantula-quota-info" class="text-sm text-stone-300">1 Tarantola ogni 4 giocatori (inclusa Tarantola Madre).</p>
+              <span class="block text-xs font-semibold uppercase tracking-wider text-amber-400 mb-1">Composizione Obbligatoria</span>
+              <p id="tarantula-quota-info" class="text-xs text-stone-300">Sempre 1 Tarantola Madre, 1 Tamburellista, almeno 1 Tabacchina; 1 Tarantola ogni 4 giocatori (inclusa Madre).</p>
             </div>
             <div id="tarantula-quota-badge" class="mt-2 inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-950/60 text-amber-300 border border-amber-800/40 w-fit">
               6 giocatori → 1 Tarantola
@@ -247,7 +247,7 @@
               </span>
             </div>
             <p class="text-xs text-stone-400 mb-4">
-              Ogni giocatore vivo (esclusi i <em>laurieddri</em>) può esprimere <strong>al massimo 1 voto</strong>. I 2 giocatori più votati vanno al Ballottaggio (parità risolta in senso orario dalla sinistra dell'ultimo <em>laurieddru</em>).
+              Votano <strong>tutti i partecipanti</strong> (vivi ad occhi chiusi; <em>laurieddri</em> e <em>La Piccinna</em> ad occhi aperti), esprimendo <strong>al massimo 1 voto ciascuno</strong>. I 2 giocatori vivi più votati vanno al Ballottaggio (parità risolta in senso orario dalla sinistra dell'ultimo <em>laurieddru</em>).
             </p>
 
             <div id="ind-votes-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 mb-4"></div>
@@ -354,7 +354,7 @@
               </span>
             </div>
             <p class="text-xs text-stone-400 mb-4">
-              Votano tutti i giocatori vivi (esclusi i <em>laurieddri</em>). Ogni votante può dare <strong>al massimo 1 voto</strong> al candidato che vuole eliminare (chi riceve più voti perde il Ballottaggio; in caso di parità si risolve in senso orario dalla sinistra dell'ultimo <em>laurieddru</em>).
+              Votano ad occhi chiusi <strong>solo i giocatori vivi</strong> (esclusi i <em>laurieddri</em>, che tengono gli occhi aperti ma NON votano). Ogni votante può dare <strong>al massimo 1 voto</strong>. In caso di parità finale entrambi restano in gioco (0 pt).
             </p>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
@@ -532,20 +532,33 @@
   </div>
 
   <script>
-    // ==================== DATA DEFINITIONS ====================
+    // ==================== DATA DEFINITIONS (REGOLAMENTO v7) ====================
     const ROLES_CATALOG = [
-      { id: 'tarantola_madre', name: 'Tarantola Madre', level: 1, soul: 'Dannata', faction: 'Tarantole', unique: true },
-      { id: 'tarantola', name: 'Tarantola', level: 1, soul: 'Dannata', faction: 'Tarantole', unique: false },
-      { id: 'contadino', name: 'Contadino', level: 1, soul: 'Pura', faction: 'Contadini', unique: false },
-      { id: 'massaro', name: 'Lu Massaro', level: 1, soul: 'Pura', faction: 'Contadini', unique: true },
-      { id: 'pizzicata', name: 'La Pizzicata', level: 1, soul: 'Pura', faction: 'Contadini', unique: true },
-      { id: 'sacristanu', name: 'Lu Sacristanu', level: 2, soul: 'Pura', faction: 'Contadini', unique: true },
-      { id: 'tarantata', name: 'La Tarantata', level: 2, soul: 'Pura', faction: 'Contadini', unique: true },
-      { id: 'tabacchina', name: 'Tabacchina', level: 2, soul: 'Pura', faction: 'Contadini', unique: false },
-      { id: 'tamburellista', name: 'Lu Tamburellista', level: 2, soul: 'Pura', faction: 'Contadini', unique: true },
-      { id: 'tarantola_segreta', name: 'Tarantola Segreta', level: 3, soul: 'Dannata', faction: 'Tarantole', unique: true },
-      { id: 'violinista', name: 'Il Violinista', level: 3, soul: 'Dannata', faction: 'Tarantole', unique: true },
-      { id: 'anima_gemella', name: 'Anima Gemella', level: 3, soul: 'Pura', faction: 'Contadini', unique: true }
+      // LIVELLO 1 – PIAZZA DEL PAESE
+      { id: 'tarantola_madre', name: 'Tarantola Madre', level: 1, soul: 'Dannata', faction: 'Lycosa Tarantula', soulmate: 'tarantola', unique: true },
+      { id: 'tarantola', name: 'Tarantola', level: 1, soul: 'Dannata', faction: 'Lycosa Tarantula', soulmate: 'tarantola_madre', unique: false },
+      { id: 'tamburellista', name: 'Tamburellista – Uccio', level: 1, soul: 'Pura', faction: 'Paesani', soulmate: 'tabacchina_gina', unique: true },
+      { id: 'macara', name: 'Macara – Meluccia', level: 1, soul: 'Pura', faction: 'Paesani', soulmate: 'tabacchina_nina', unique: true },
+      { id: 'tabacchina_gina', name: 'Tabacchina Gina', level: 1, soul: 'Pura', faction: 'Paesani', soulmate: 'tamburellista', unique: true, isTabacchina: true },
+      { id: 'tabacchina_nina', name: 'Tabacchina Nina', level: 1, soul: 'Pura', faction: 'Paesani', soulmate: 'macara', unique: true, isTabacchina: true },
+      { id: 'tabacchina_carmela', name: 'Tabacchina Carmela', level: 1, soul: 'Pura', faction: 'Paesani', soulmate: 'marito_nzinu', unique: true, isTabacchina: true },
+      { id: 'tabacchina_pia', name: 'Tabacchina Pia', level: 1, soul: 'Pura', faction: 'Paesani', soulmate: 'marito_santinu', unique: true, isTabacchina: true },
+      { id: 'tabacchina_rita', name: 'Tabacchina Rita', level: 1, soul: 'Pura', faction: 'Paesani', soulmate: 'marito_tonino', unique: true, isTabacchina: true },
+      { id: 'marito_nzinu', name: 'Marito della tabacchina – Nzinu', level: 1, soul: 'Pura', faction: 'Paesani', soulmate: 'tabacchina_carmela', unique: true },
+      { id: 'marito_santinu', name: 'Marito della tabacchina – Santinu', level: 1, soul: 'Pura', faction: 'Paesani', soulmate: 'tabacchina_pia', unique: true },
+      { id: 'marito_tonino', name: 'Marito della tabacchina – Tonino', level: 1, soul: 'Pura', faction: 'Paesani', soulmate: 'tabacchina_rita', unique: true },
+
+      // LIVELLO 2 – FABBRICA DEL TABACCO
+      { id: 'massaru', name: 'Massaru – Don Mario', level: 2, soul: 'Dannata', faction: 'Paesani', soulmate: 'mescia', unique: true },
+      { id: 'mescia', name: 'Mescia – Dorina', level: 2, soul: 'Pura', faction: 'Paesani', soulmate: 'massaru', unique: true },
+      { id: 'piccinna', name: 'La Piccinna – Giovannina', level: 2, soul: 'Pura', faction: 'Paesani', soulmate: 'tarantata', unique: true },
+      { id: 'tarantata', name: 'La Tarantata – Tetta', level: 2, soul: 'Pura', faction: 'Paesani', soulmate: 'piccinna', unique: true, isTabacchina: true },
+
+      // LIVELLO 3 – CHIESA DI SANT'ANTONIO ABATE
+      { id: 'mbriacune', name: 'Lu Mbriacune – Pino', level: 3, soul: 'Pura', faction: 'Paesani', soulmate: null, unique: true },
+      { id: 'violinista', name: 'Il Violinista – Totò', level: 3, soul: 'Dannata', faction: 'Paesani', soulmate: 'sacristanu', unique: true },
+      { id: 'tarantola_segreta', name: 'Tarantola Segreta', level: 3, soul: 'Dannata', faction: 'Lycosa Tarantula', soulmate: null, unique: true },
+      { id: 'sacristanu', name: 'Lu Sacristanu di Galatina', level: 3, soul: 'Dannata', faction: 'Paesani', soulmate: 'violinista', unique: true }
     ];
 
     const ACTION_CARDS = [
@@ -643,7 +656,7 @@
       { id: '26', type: 'Indagine', copies: 2, title: '#26 Lettera Stracciata (Reazione)', verse: 'E la lèttera ca me tèsti jèu l’àggiu fàtta pèzzi pèzzi', targetType: 'alive_other', desc: 'Reazione in Fase Indagine: annulla e scarta la Carta Indagine appena giocata contro di te.' }
     ];
 
-    const STORAGE_KEY = 'tarantulus_master_state_v3';
+    const STORAGE_KEY = 'tarantulus_master_state_v7';
 
     // ==================== APPLICATION STATE ====================
     let state = {
@@ -672,11 +685,11 @@
       logFilter: 'ALL',
       setupDraft: [
         { name: 'Giocatore 1', roleId: 'tarantola_madre' },
-        { name: 'Giocatore 2', roleId: 'massaro' },
-        { name: 'Giocatore 3', roleId: 'pizzicata' },
-        { name: 'Giocatore 4', roleId: 'contadino' },
-        { name: 'Giocatore 5', roleId: 'contadino' },
-        { name: 'Giocatore 6', roleId: 'contadino' }
+        { name: 'Giocatore 2', roleId: 'tamburellista' },
+        { name: 'Giocatore 3', roleId: 'macara' },
+        { name: 'Giocatore 4', roleId: 'tabacchina_gina' },
+        { name: 'Giocatore 5', roleId: 'tabacchina_nina' },
+        { name: 'Giocatore 6', roleId: 'marito_nzinu' }
       ]
     };
 
@@ -804,9 +817,12 @@
 
     function addPlayerRow() {
       if (state.setupDraft.length >= 12) return;
+      const used = new Set(state.setupDraft.map(p => p.roleId));
+      const level = parseInt(document.getElementById('setup-level')?.value || state.level, 10) || 1;
+      const fallback = ROLES_CATALOG.find(r => r.level <= level && r.faction === 'Paesani' && !used.has(r.id)) || { id: 'marito_nzinu' };
       state.setupDraft.push({
         name: `Giocatore ${state.setupDraft.length + 1}`,
-        roleId: 'contadino'
+        roleId: fallback.id
       });
       saveState();
       renderRoleAssignments();
@@ -824,52 +840,36 @@
       const count = state.setupDraft.length;
       const expectedTarantulas = Math.floor(count / 4);
 
-      // Build balanced Tarantula pool (always 1 Tarantola Madre + optional special/base Tarantulas)
+      // 1. Tarantula pool: always 1 Tarantola Madre + optional Tarantola Segreta (Liv 3) + Tarantole base
       const tarantulaPool = ['tarantola_madre'];
-      const extraTarantulaIds = [];
-      if (level >= 3) {
-        extraTarantulaIds.push('tarantola_segreta', 'violinista');
-      }
-      // Shuffle extra special Tarantulas
-      for (let i = extraTarantulaIds.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [extraTarantulaIds[i], extraTarantulaIds[j]] = [extraTarantulaIds[j], extraTarantulaIds[i]];
+      if (level >= 3 && tarantulaPool.length < expectedTarantulas && Math.random() < 0.7) {
+        tarantulaPool.push('tarantola_segreta');
       }
       while (tarantulaPool.length < expectedTarantulas) {
-        if (extraTarantulaIds.length > 0) {
-          tarantulaPool.push(extraTarantulaIds.pop());
-        } else {
-          tarantulaPool.push('tarantola');
-        }
+        tarantulaPool.push('tarantola');
       }
 
-      // Build Contadini pool with special roles for active level + base Contadini/Tabacchine
-      const contadiniNeeded = count - expectedTarantulas;
-      const uniqueSpecials = ROLES_CATALOG
-        .filter(r => r.faction === 'Contadini' && r.level <= level && r.unique)
+      // 2. Paesani pool: always Tamburellista + at least 1 Tabacchina, plus random mix from active level
+      const paesaniNeeded = count - expectedTarantulas;
+      const paesaniPool = ['tamburellista'];
+
+      const tabacchinePool = ROLES_CATALOG
+        .filter(r => r.isTabacchina && r.level <= level && r.id !== 'tarantata')
         .map(r => r.id);
+      shuffleArray(tabacchinePool);
+      paesaniPool.push(tabacchinePool.pop()); // mandatory at least 1 Tabacchina
 
-      // Shuffle unique specials
-      for (let i = uniqueSpecials.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [uniqueSpecials[i], uniqueSpecials[j]] = [uniqueSpecials[j], uniqueSpecials[i]];
+      const otherPaesani = ROLES_CATALOG
+        .filter(r => r.faction === 'Paesani' && r.level <= level && !paesaniPool.includes(r.id))
+        .map(r => r.id);
+      shuffleArray(otherPaesani);
+
+      while (paesaniPool.length < paesaniNeeded && otherPaesani.length > 0) {
+        paesaniPool.push(otherPaesani.pop());
       }
 
-      const contadiniPool = uniqueSpecials.slice(0, contadiniNeeded);
-      while (contadiniPool.length < contadiniNeeded) {
-        if (level >= 2 && Math.random() < 0.35) {
-          contadiniPool.push('tabacchina');
-        } else {
-          contadiniPool.push('contadino');
-        }
-      }
-
-      // Combine and Fisher-Yates shuffle across all seats
-      const finalDeck = [...tarantulaPool, ...contadiniPool];
-      for (let i = finalDeck.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [finalDeck[i], finalDeck[j]] = [finalDeck[j], finalDeck[i]];
-      }
+      const finalDeck = [...tarantulaPool, ...paesaniPool];
+      shuffleArray(finalDeck);
 
       state.setupDraft.forEach((p, idx) => {
         p.roleId = finalDeck[idx];
@@ -880,6 +880,13 @@
       showToast(`Ruoli sorteggiati casualmente per ${count} giocatori (Livello ${level})!`, 'success');
     }
 
+    function shuffleArray(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+    }
+
     function renderRoleAssignments() {
       const level = parseInt(document.getElementById('setup-level').value, 10) || 1;
       state.level = level;
@@ -887,7 +894,7 @@
       const expectedTarantulas = Math.floor(count / 4);
 
       document.getElementById('tarantula-quota-badge').textContent =
-        `${count} giocatori → ${expectedTarantulas} Tarantol${expectedTarantulas === 1 ? 'a' : 'e'} (inclusa Tarantola Madre)`;
+        `${count} giocatori → ${expectedTarantulas} Tarantol${expectedTarantulas === 1 ? 'a' : 'e'} (inclusa Tarantola Madre) + Tamburellista + ≥1 Tabacchina`;
       document.getElementById('btn-add-player').disabled = count >= 12;
 
       const availableRoles = ROLES_CATALOG.filter(r => r.level <= level);
@@ -896,7 +903,7 @@
 
       state.setupDraft.forEach((p, idx) => {
         if (!availableRoles.some(r => r.id === p.roleId)) {
-          p.roleId = 'contadino';
+          p.roleId = 'marito_nzinu';
         }
         const row = document.createElement('div');
         row.className = 'bg-[#191311] border border-stone-800 rounded-xl p-3 flex items-center gap-2.5';
@@ -940,7 +947,7 @@
 
       const assignedRoles = state.setupDraft.map(p => ROLES_CATALOG.find(r => r.id === p.roleId));
       const expectedTarantulas = Math.floor(assignedRoles.length / 4);
-      const actualTarantulas = assignedRoles.filter(r => r.faction === 'Tarantole').length;
+      const actualTarantulas = assignedRoles.filter(r => r.faction === 'Lycosa Tarantula').length;
 
       if (actualTarantulas !== expectedTarantulas) {
         errBox.textContent = `Con ${assignedRoles.length} giocatori devono esserci esattamente ${expectedTarantulas} Tarantole (attualmente selezionate: ${actualTarantulas}).`;
@@ -948,7 +955,17 @@
         return;
       }
       if (!assignedRoles.some(r => r.id === 'tarantola_madre')) {
-        errBox.textContent = 'Deve essere presente esattamente 1 Tarantola Madre.';
+        errBox.textContent = 'Composizione obbligatoria: deve essere presente 1 Tarantola Madre.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+      if (!assignedRoles.some(r => r.id === 'tamburellista')) {
+        errBox.textContent = 'Composizione obbligatoria: deve essere presente 1 Tamburellista – Uccio.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+      if (!assignedRoles.some(r => r.isTabacchina && r.id !== 'tarantata')) {
+        errBox.textContent = 'Composizione obbligatoria: deve essere presente almeno 1 Tabacchina (Gina, Nina, Carmela, Pia o Rita).';
         errBox.classList.remove('hidden');
         return;
       }
@@ -988,23 +1005,20 @@
           roleName: r.name,
           soul: r.soul,
           faction: r.faction,
+          soulmateRoleId: r.soulmate,
+          isTabacchina: !!r.isTabacchina,
           alive: true,
           handCount: 3,
-          blessed: false,
           tarantataTransformed: false,
-          sacristanuUsed: false,
-          tabacchinaUsed: false,
+          secretTarantulaRevealed: false,
+          sacristanuBlessedIds: [],
+          tabacchinaSavedCanInspect: false,
           // Score trackers
           ballotPoints: 0,
           abilityPoints: 0,
           soulmatePoints: 0,
           // Ability counters
-          massaroRight: 0,
-          massaroWrong: 0,
-          pizzicataHits: 0,
-          tamburellistaSaves: 0,
-          violinistaChecks: 0,
-          tarantolaKills: 0
+          tamburellistaSaves: 0
         };
       });
 
@@ -1175,7 +1189,8 @@
     }
 
     function validateIndagineVotes() {
-      const aliveCount = state.players.filter(p => p.alive).length;
+      // Regolamento 5.1: tutti i partecipanti (vivi + laurieddri) votano per i candidati al Ballottaggio, max 1 voto ciascuno
+      const totalVoters = state.players.length;
       const inputs = Array.from(document.querySelectorAll('.ind-vote-input'));
       let totalVotes = 0;
       inputs.forEach(inp => {
@@ -1188,11 +1203,11 @@
       const errText = document.getElementById('ind-votes-error-text');
       const btn = document.getElementById('btn-to-ballottaggio');
 
-      badge.textContent = `Voti espressi: ${totalVotes} / ${aliveCount} votanti`;
+      badge.textContent = `Voti espressi: ${totalVotes} / ${totalVoters} votanti`;
 
-      if (totalVotes > aliveCount) {
+      if (totalVotes > totalVoters) {
         badge.className = 'px-3 py-1 rounded-xl text-xs font-bold bg-red-950 text-red-200 border border-red-600';
-        errText.textContent = `Errore votazione: sono stati inseriti ${totalVotes} voti, ma i giocatori vivi votanti sono ${aliveCount}. Ogni giocatore può votare al massimo una volta: correggi i voti per proseguire.`;
+        errText.textContent = `Errore votazione: sono stati inseriti ${totalVotes} voti, ma i votanti totali (vivi + laurieddri) sono ${totalVoters}. Ogni giocatore può votare al massimo una volta: correggi i voti per proseguire.`;
         errBox.classList.remove('hidden');
         btn.disabled = true;
         return false;
@@ -1544,27 +1559,19 @@
       const vA = Math.max(0, parseInt(document.getElementById('votes-cand-a').value, 10) || 0);
       const vB = Math.max(0, parseInt(document.getElementById('votes-cand-b').value, 10) || 0);
 
-      // Candidate with more votes loses; tie-breaker clockwise from left of last dead player loses
-      let loser, winner;
-      if (vA > vB) {
-        loser = candA;
-        winner = candB;
-      } else if (vB > vA) {
-        loser = candB;
-        winner = candA;
-      } else {
-        const distA = getClockwiseDistanceFromLastDead(candA.seat);
-        const distB = getClockwiseDistanceFromLastDead(candB.seat);
-        if (distA <= distB) {
-          loser = candA;
-          winner = candB;
-        } else {
-          loser = candB;
-          winner = candA;
-        }
+      pushUndoSnapshot();
+
+      // Regolamento 5.2: in caso di parità nella votazione finale, entrambi restano in gioco e nessuno ottiene il punto
+      if (vA === vB) {
+        addChronicle(`Ballottaggio terminato in parità (${vA} - ${vB}): sia ${candA.name} sia ${candB.name} restano in gioco (0 pt).`);
+        state.phase = 'tarantismo';
+        saveState();
+        renderAll();
+        return;
       }
 
-      pushUndoSnapshot();
+      const loser = vA > vB ? candA : candB;
+      const winner = vA > vB ? candB : candA;
 
       // Winner points (unless forfeited via #10 Pezzente)
       const forfeitedWin = state.ballot.pezzenteInfo && state.ballot.pezzenteInfo.attackerId === winner.id;
@@ -1620,193 +1627,184 @@
       renderAll();
     }
 
-    // ==================== TARANTISMO (FIXED NIGHT SCRIPT) ====================
+    // ==================== TARANTISMO (FIXED NIGHT SCRIPT - REGOLAMENTO v7) ====================
     function renderTarantismoPhase() {
       const container = document.getElementById('tarantismo-script-container');
       const level = state.level;
       const alivePlayers = state.players.filter(p => p.alive);
       const deadPlayers = state.players.filter(p => !p.alive);
 
-      const aliveOptions = `<option value="">-- Nessuno / Nessuna scelta --</option>` +
-        alivePlayers.map(p => `<option value="${p.id}">${escapeHtml(p.name)}</option>`).join('');
-
       const blocks = [];
 
-      // 1. TARANTOLA MADRE & TARANTOLA SEGRETA (LIV 3) & TARANTOLA
-      const madre = state.players.find(p => p.roleId === 'tarantola_madre');
-      const tarantole = state.players.filter(p => p.faction === 'Tarantole' && p.alive);
-      const segreta = state.players.find(p => p.roleId === 'tarantola_segreta');
-
+      // LIVELLO 3: LU SACRISTANU DI GALATINA (1° chiamata)
       if (level >= 3) {
-        blocks.push({
-          title: '1. Chiamata delle Tarantole & Tarantola Segreta',
-          active: tarantole.length > 0,
-          statusText: tarantole.length > 0
-            ? `Attive: ${tarantole.map(t => t.name + ' (' + t.roleName + ')').join(', ')}`
-            : 'Tutte le Tarantole sono eliminate (recita e attendi 5 sec)',
-          script: `«Scende la notte su Monteruga... Tutti chiudono gli occhi. Si svegliano le Tarantole: Tarantola Madre e Tarantole, aprite gli occhi e riconoscetevi. La Tarantola Segreta resta con gli occhi chiusi e alza la mano per farsi riconoscere. (Attendi 3 secondi) La Tarantola Segreta abbassa la mano. Ora le Tarantole scelgono silenziosamente una vittima da mordere... Chiudete gli occhi.»`,
-          controlHtml: `
-            <label class="block text-xs font-semibold text-amber-300 mb-1">Vittima scelta dalle Tarantole (non possono mordersi tra loro):</label>
-            <select id="night-tarantula-target" class="w-full bg-stone-900 border border-stone-700 rounded-xl px-3 py-2 text-sm text-white">
-              <option value="">-- Nessuna vittima --</option>
-              ${alivePlayers.filter(p => p.faction !== 'Tarantole').map(p => `<option value="${p.id}">${escapeHtml(p.name)}</option>`).join('')}
-            </select>
-          `
-        });
-      } else {
-        blocks.push({
-          title: '1. Chiamata delle Tarantole',
-          active: tarantole.length > 0,
-          statusText: tarantole.length > 0
-            ? `Attive: ${tarantole.map(t => t.name + ' (' + t.roleName + ')').join(', ')}`
-            : 'Tutte le Tarantole sono eliminate (recita e attendi 5 sec)',
-          script: `«Scende la notte su Monteruga... Tutti chiudono gli occhi. Si svegliano la Tarantola Madre e le Tarantole: aprite gli occhi, riconoscetevi e scegliete silenziosamente una vittima da mordere... Chiudete gli occhi.»`,
-          controlHtml: `
-            <label class="block text-xs font-semibold text-amber-300 mb-1">Vittima scelta dalle Tarantole (non possono mordersi tra loro):</label>
-            <select id="night-tarantula-target" class="w-full bg-stone-900 border border-stone-700 rounded-xl px-3 py-2 text-sm text-white">
-              <option value="">-- Nessuna vittima --</option>
-              ${alivePlayers.filter(p => p.faction !== 'Tarantole').map(p => `<option value="${p.id}">${escapeHtml(p.name)}</option>`).join('')}
-            </select>
-          `
-        });
-      }
-
-      // 2. LU MASSARO (LIV 1+)
-      const massaro = state.players.find(p => p.roleId === 'massaro');
-      const massaroAlive = massaro && massaro.alive;
-      blocks.push({
-        title: '2. Lu Massaro (Indagine Anima)',
-        active: massaroAlive,
-        statusText: massaroAlive ? `Giocatore attivo: ${massaro.name}` : 'Ruolo assente o laurieddru (recita e attendi 5 sec)',
-        script: `«Si sveglia Lu Massaro. Indica un giocatore di cui vuoi conoscere la natura dell'anima... (Fai cenno con il capo: SÌ = Anima Pura, NO = Anima Dannata). Lu Massaro chiude gli occhi.»`,
-        controlHtml: `
-          <label class="block text-xs font-semibold text-amber-300 mb-1">Giocatore investigato da Lu Massaro:</label>
-          <select id="night-massaro-target" class="w-full bg-stone-900 border border-stone-700 rounded-xl px-3 py-2 text-sm text-white">
-            <option value="">-- Nessuno --</option>
-            ${alivePlayers.filter(p => !massaro || p.id !== massaro.id).map(p => `<option value="${p.id}">${escapeHtml(p.name)} (${p.soul})</option>`).join('')}
-          </select>
-        `
-      });
-
-      // 3. LA PIZZICATA (LIV 1+)
-      const pizzicata = state.players.find(p => p.roleId === 'pizzicata');
-      const pizzicataAlive = pizzicata && pizzicata.alive;
-      blocks.push({
-        title: '3. La Pizzicata (Blocco Abilità)',
-        active: pizzicataAlive,
-        statusText: pizzicataAlive ? `Giocatore attivo: ${pizzicata.name}` : 'Ruolo assente o laurieddru (recita e attendi 5 sec)',
-        script: `«Si sveglia La Pizzicata. Indica un giocatore da travolgere con la danza per bloccarne l'abilità questa notte... La Pizzicata chiude gli occhi.»`,
-        controlHtml: `
-          <label class="block text-xs font-semibold text-amber-300 mb-1">Giocatore bloccato da La Pizzicata:</label>
-          <select id="night-pizzicata-target" class="w-full bg-stone-900 border border-stone-700 rounded-xl px-3 py-2 text-sm text-white">
-            <option value="">-- Nessuno --</option>
-            ${alivePlayers.filter(p => !pizzicata || p.id !== pizzicata.id).map(p => `<option value="${p.id}">${escapeHtml(p.name)}</option>`).join('')}
-          </select>
-        `
-      });
-
-      // LEVEL 2+ ROLES
-      if (level >= 2) {
-        // 4. LU SACRISTANU
         const sacristanu = state.players.find(p => p.roleId === 'sacristanu');
         const sacAlive = sacristanu && sacristanu.alive;
+        const alreadyBlessed = sacristanu ? sacristanu.sacristanuBlessedIds : [];
         blocks.push({
-          title: '4. Lu Sacristanu (Benedizione / Purificazione)',
+          title: '1. Lu Sacristanu di Galatina (Benedizione)',
           active: sacAlive,
           statusText: sacAlive
-            ? `Giocatore attivo: ${sacristanu.name} (${sacristanu.sacristanuUsed ? 'Potere già usato' : 'Potere disponibile'})`
+            ? `Giocatore attivo: ${sacristanu.name} (Tabacchine immuni finché è vivo)`
             : 'Ruolo assente o laurieddru (recita e attendi 5 sec)',
-          script: `«Si sveglia Lu Sacristanu. Se vuoi usare la tua benedizione unica in partita, indica un giocatore; altrimenti fai cenno di no... Lu Sacristanu chiude gli occhi.»`,
+          script: `«Apra gli occhi lu Sacristanu di Galatina e mi indichi chi desidera benedire. Sacristanu, chiuda gli occhi.»`,
           controlHtml: `
-            <label class="block text-xs font-semibold text-amber-300 mb-1">Bersaglio de Lu Sacristanu (1 volta per partita):</label>
-            <select id="night-sacristanu-target" ${sacristanu && sacristanu.sacristanuUsed ? 'disabled' : ''} class="w-full bg-stone-900 border border-stone-700 rounded-xl px-3 py-2 text-sm text-white disabled:opacity-50">
-              <option value="">-- Non usa il potere --</option>
-              ${alivePlayers.filter(p => !sacristanu || p.id !== sacristanu.id).map(p => `<option value="${p.id}">${escapeHtml(p.name)} (${p.roleName})</option>`).join('')}
+            <label class="block text-xs font-semibold text-amber-300 mb-1">Persona benedetta (diversa ogni turno, non se stesso; se benedice una Tarantola muore):</label>
+            <select id="night-sacristanu-target" class="w-full bg-stone-900 border border-stone-700 rounded-xl px-3 py-2 text-sm text-white">
+              <option value="">-- Nessuna benedizione --</option>
+              ${alivePlayers.filter(p => (!sacristanu || p.id !== sacristanu.id) && !alreadyBlessed.includes(p.id)).map(p => `<option value="${p.id}">${escapeHtml(p.name)} (${p.roleName})</option>`).join('')}
             </select>
           `
         });
 
-        // 5. LA TARANTATA
-        const tarantata = state.players.find(p => p.roleId === 'tarantata');
-        blocks.push({
-          title: '5. La Tarantata (Nota di Regia)',
-          active: tarantata && tarantata.alive,
-          statusText: tarantata
-            ? (tarantata.tarantataTransformed ? `${tarantata.name} è già trasformata in Tarantola!` : `${tarantata.name} (se morsa dalle Tarantole diventa Tarantola)`)
-            : 'Ruolo assente',
-          script: `«(Nessuna chiamata vocale separata: se La Tarantata viene morsa stanotte non muore e si sveglierà con le Tarantole dalla notte successiva).»`,
-          controlHtml: `<p class="text-xs text-stone-400">Gestito automaticamente alla risoluzione della notte.</p>`
-        });
-
-        // 6. TABACCHINA
-        const tabacchine = state.players.filter(p => p.roleId === 'tabacchina' && p.alive);
-        blocks.push({
-          title: '6. Le Tabacchine (Immunità al primo morso)',
-          active: tabacchine.length > 0,
-          statusText: tabacchine.length > 0
-            ? `Attive: ${tabacchine.map(t => `${t.name} (${t.tabacchinaUsed ? 'già salvata' : 'immune 1° morso'})`).join(', ')}`
-            : 'Ruolo assente o laurieddru',
-          script: `«(Passivo: se una Tabacchina viene morsa per la prima volta, sopravvive e dalla notte successiva saprà chi l'ha morsa).»`,
-          controlHtml: `<p class="text-xs text-stone-400">Gestito automaticamente alla risoluzione della notte.</p>`
-        });
-
-        // 7. LU TAMBURELLISTA
-        const tamburellista = state.players.find(p => p.roleId === 'tamburellista');
-        const tambAlive = tamburellista && tamburellista.alive;
-        blocks.push({
-          title: '7. Lu Tamburellista (Protezione Notturna)',
-          active: tambAlive,
-          statusText: tambAlive ? `Giocatore attivo: ${tamburellista.name}` : 'Ruolo assente o laurieddru (recita e attendi 5 sec)',
-          script: `«Si sveglia Lu Tamburellista. Indica un giocatore da proteggere con il ritmo del tamburello durante questa notte... Lu Tamburellista chiude gli occhi.»`,
-          controlHtml: `
-            <label class="block text-xs font-semibold text-amber-300 mb-1">Giocatore protetto da Lu Tamburellista:</label>
-            <select id="night-tamburellista-target" class="w-full bg-stone-900 border border-stone-700 rounded-xl px-3 py-2 text-sm text-white">
-              <option value="">-- Nessuno --</option>
-              ${alivePlayers.filter(p => !tamburellista || p.id !== tamburellista.id).map(p => `<option value="${p.id}">${escapeHtml(p.name)}</option>`).join('')}
-            </select>
-          `
-        });
-      }
-
-      // LEVEL 3 ROLES
-      if (level >= 3) {
-        // 8. IL VIOLINISTA
+        // LIVELLO 3: LAURIEDDRI & IL VIOLINISTA (2° chiamata)
         const violinista = state.players.find(p => p.roleId === 'violinista');
         const violAlive = violinista && violinista.alive;
         blocks.push({
-          title: '8. Il Violinista (Richiamo dei Laurieddri)',
+          title: '2. Laurieddri & Il Violinista – Totò (Visita Notturna)',
           active: violAlive && deadPlayers.length > 0,
           statusText: violAlive
-            ? `Giocatore attivo: ${violinista.name} (Laurieddri disponibili: ${deadPlayers.length})`
-            : 'Ruolo assente o laurieddru (recita e attendi 5 sec)',
-          script: `«Si sveglia Il Violinista. Se ci sono laurieddri, indicane uno per scoprire quale ruolo ricopriva in vita... (Mostra silenziosamente il ruolo). Il Violinista chiude gli occhi.»`,
+            ? `Violinista attivo: ${violinista.name} • Laurieddri: ${deadPlayers.length}`
+            : 'Violinista assente/eliminato o nessun laurieddru (recita e attendi 5 sec)',
+          script: `«Aprano gli occhi i laurieddri. Se il Violinista è in vita, alzi la mano mantenendo gli occhi chiusi. Laurieddri, solo se il violinista è in vita, scegliete concordemente una persona da visitare. Laurieddri, chiudete gli occhi.»`,
           controlHtml: `
-            <label class="block text-xs font-semibold text-amber-300 mb-1">Laurieddru interrogato da Il Violinista:</label>
-            <select id="night-violinista-target" class="w-full bg-stone-900 border border-stone-700 rounded-xl px-3 py-2 text-sm text-white">
-              <option value="">-- Nessuno --</option>
-              ${deadPlayers.map(p => `<option value="${p.id}">${escapeHtml(p.name)} (${p.roleName})</option>`).join('')}
+            <label class="block text-xs font-semibold text-amber-300 mb-1">Giocatore vivo visitato dai Laurieddri (annulla l'attacco delle Tarantole su di lui):</label>
+            <select id="night-laurieddri-visit" class="w-full bg-stone-900 border border-stone-700 rounded-xl px-3 py-2 text-sm text-white">
+              <option value="">-- Nessuna visita --</option>
+              ${alivePlayers.map(p => `<option value="${p.id}">${escapeHtml(p.name)}</option>`).join('')}
             </select>
           `
         });
+      }
 
-        // 9. ANIMA GEMELLA
-        const anima = state.players.find(p => p.roleId === 'anima_gemella');
+      // TARANTOLA MADRE, TARANTOLA E TARANTOLA SEGRETA
+      const activeTarantulas = state.players.filter(p => p.faction === 'Lycosa Tarantula' && p.alive);
+      const segreta = state.players.find(p => p.roleId === 'tarantola_segreta' && p.alive);
+      const segretaUnrevealed = segreta && !segreta.secretTarantulaRevealed;
+
+      if (level >= 3) {
         blocks.push({
-          title: '9. Anima Gemella (Affinità di Fazione)',
-          active: anima && anima.alive,
-          statusText: anima ? `Giocatore: ${anima.name}` : 'Ruolo assente',
-          script: `«Spunta l'alba su Monteruga... Tutti aprono gli occhi!»`,
-          controlHtml: `<p class="text-xs text-stone-400">Calcolo bonus Anima Gemella automatico a fine partita.</p>`
+          title: '3. Le Tarantole & Tarantola Segreta',
+          active: activeTarantulas.length > 0,
+          statusText: activeTarantulas.length > 0
+            ? `Attive: ${activeTarantulas.map(t => `${t.name} (${t.roleName})`).join(', ')}`
+            : 'Tutte le Tarantole eliminate (recita e attendi 5 sec)',
+          script: `«Aprano gli occhi le Tarantole e riconoscetevi. Tarantole, farò cenno di sì se la Tarantola Segreta è ancora in vita. In questo caso indicate due giocatori distinti ancora in gioco da pizzicare; se non è in vita indicatemi solo una persona da pizzicare. Tarantole, chiudete gli occhi.»<br><br>«Apra gli occhi la Tarantola Segreta. Le altre Tarantole alzino la mano mantenendo gli occhi chiusi. Abbassino le mani. Ora alzino la mano i due giocatori indicati dalle Tarantole. Tarantola Segreta, indica chi dei due vuoi mordere. Tutti chiudano gli occhi.»`,
+          controlHtml: `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div>
+                <label class="block text-xs font-semibold text-amber-300 mb-1">Bersaglio scelto da pizzicare (1° indicazione):</label>
+                <select id="night-tarantula-target" class="w-full bg-stone-900 border border-stone-700 rounded-xl px-3 py-2 text-sm text-white">
+                  <option value="">-- Nessuna vittima --</option>
+                  ${alivePlayers.map(p => `<option value="${p.id}">${escapeHtml(p.name)} (${p.roleName})</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-amber-300 mb-1">2° giocatore indicato (solo se Tarantola Segreta non scoperta):</label>
+                <select id="night-tarantula-target-2" ${!segretaUnrevealed ? 'disabled' : ''} class="w-full bg-stone-900 border border-stone-700 rounded-xl px-3 py-2 text-sm text-white disabled:opacity-40">
+                  <option value="">-- Nessun 2° bersaglio --</option>
+                  ${alivePlayers.map(p => `<option value="${p.id}">${escapeHtml(p.name)} (${p.roleName})</option>`).join('')}
+                </select>
+              </div>
+            </div>
+          `
         });
       } else {
         blocks.push({
-          title: 'Risveglio',
-          active: true,
-          statusText: 'Chiusura della notte',
-          script: `«Spunta l'alba su Monteruga... Tutti aprono gli occhi!»`,
-          controlHtml: ``
+          title: '1. Le Tarantole (Morso Notturno)',
+          active: activeTarantulas.length > 0,
+          statusText: activeTarantulas.length > 0
+            ? `Attive: ${activeTarantulas.map(t => `${t.name} (${t.roleName})`).join(', ')}`
+            : 'Tutte le Tarantole eliminate (recita e attendi 5 sec)',
+          script: `«Aprano gli occhi le Tarantole. Riconoscetevi e indicate un cittadino da pizzicare. Tarantole, chiudete gli occhi.»`,
+          controlHtml: `
+            <label class="block text-xs font-semibold text-amber-300 mb-1">Cittadino scelto da pizzicare (divieto di auto-interazione; +2/+1 pt al 1° turno se Tamburellista):</label>
+            <select id="night-tarantula-target" class="w-full bg-stone-900 border border-stone-700 rounded-xl px-3 py-2 text-sm text-white">
+              <option value="">-- Nessuna vittima --</option>
+              ${alivePlayers.filter(p => p.faction !== 'Lycosa Tarantula').map(p => `<option value="${p.id}">${escapeHtml(p.name)} (${p.roleName})</option>`).join('')}
+            </select>
+          `
         });
       }
+
+      // TAMBURELLISTA – UCCIO (LIV 1+)
+      const tamburellista = state.players.find(p => p.roleId === 'tamburellista');
+      const tambAlive = tamburellista && tamburellista.alive;
+      blocks.push({
+        title: `${level >= 3 ? '4' : '2'}. Tamburellista – Uccio (Protezione con la Pizzica)`,
+        active: tambAlive,
+        statusText: tambAlive ? `Giocatore attivo: ${tamburellista.name}` : 'Ruolo assente o laurieddru (recita e attendi 5 sec)',
+        script: `«Apra gli occhi il Tamburellista e mi indichi a chi vuole suonare la sua pizzica questa sera. Tamburellista, chiuda gli occhi.»`,
+        controlHtml: `
+          <label class="block text-xs font-semibold text-amber-300 mb-1">Giocatore protetto (non può proteggere se stesso; +2 pt se salva una Tabacchina):</label>
+          <select id="night-tamburellista-target" class="w-full bg-stone-900 border border-stone-700 rounded-xl px-3 py-2 text-sm text-white">
+            <option value="">-- Nessuno --</option>
+            ${alivePlayers.filter(p => !tamburellista || p.id !== tamburellista.id).map(p => `<option value="${p.id}">${escapeHtml(p.name)} (${p.roleName})</option>`).join('')}
+          </select>
+        `
+      });
+
+      // MACARA – MELUCCIA (LIV 1+)
+      const macara = state.players.find(p => p.roleId === 'macara');
+      const macAlive = macara && macara.alive;
+      blocks.push({
+        title: `${level >= 3 ? '5' : '3'}. Macara – Meluccia (Indagine sull'Anima)`,
+        active: macAlive,
+        statusText: macAlive ? `Giocatore attivo: ${macara.name}` : 'Ruolo assente o laurieddru (recita e attendi 5 sec)',
+        script: `«Apra gli occhi la Macara e mi indichi di quale giocatore vuole conoscere l'anima. Macara, chiuda gli occhi.»`,
+        controlHtml: `
+          <label class="block text-xs font-semibold text-amber-300 mb-1">Giocatore indagato dalla Macara (mostra Pura o Dannata):</label>
+          <select id="night-macara-target" class="w-full bg-stone-900 border border-stone-700 rounded-xl px-3 py-2 text-sm text-white">
+            <option value="">-- Nessuno --</option>
+            ${alivePlayers.filter(p => !macara || p.id !== macara.id).map(p => `<option value="${p.id}">${escapeHtml(p.name)} → Anima ${p.soul}</option>`).join('')}
+          </select>
+        `
+      });
+
+      // TABACCHINE SALVATE DAL TAMBURELLISTA (LIV 1+)
+      const savedTabacchine = state.players.filter(p => p.alive && p.isTabacchina && p.tabacchinaSavedCanInspect);
+      blocks.push({
+        title: `${level >= 3 ? '6' : '4'}. Tabacchine Salvate dal Tamburellista`,
+        active: savedTabacchine.length > 0 && deadPlayers.length > 0,
+        statusText: savedTabacchine.length > 0
+          ? `Abilitate stanotte: ${savedTabacchine.map(t => t.name).join(', ')}`
+          : 'Nessuna Tabacchina salvata in precedenza (recita e attendi 5 sec)',
+        script: `«Ogni Tabacchina che è stata salvata dal Tamburellista in una fase Tarantismo precedente e che è ancora in vita, apra gli occhi e mi indichi un laurieddru di cui vuole conoscere la fazione. Ogni Tabacchina può utilizzare questa possibilità una volta in questa fase. Tabacchina, chiuda gli occhi.»`,
+        controlHtml: savedTabacchine.length > 0 && deadPlayers.length > 0 ? `
+          <label class="block text-xs font-semibold text-amber-300 mb-1">Laurieddru controllato dalla Tabacchina salvata:</label>
+          <select id="night-tabacchina-inspect" class="w-full bg-stone-900 border border-stone-700 rounded-xl px-3 py-2 text-sm text-white">
+            <option value="">-- Nessuna indagine --</option>
+            ${deadPlayers.map(p => `<option value="${p.id}">${escapeHtml(p.name)} → Fazione: ${p.faction}</option>`).join('')}
+          </select>
+        ` : `<p class="text-xs text-stone-400">Mostra silenziosamente la fazione del laurieddru indicato alla Tabacchina abilitata.</p>`
+      });
+
+      // LIVELLO 2+: MESCIA – DORINA & MASSARU – DON MARIO
+      if (level >= 2) {
+        const mescia = state.players.find(p => p.roleId === 'mescia');
+        const massaru = state.players.find(p => p.roleId === 'massaru');
+        blocks.push({
+          title: `${level >= 3 ? '7' : '5'}. Mescia – Dorina & Massaru – Don Mario`,
+          active: !!(mescia && mescia.alive && massaru && massaru.alive && state.cycle === 1),
+          statusText: state.cycle === 1
+            ? `1° Tarantismo: Mescia (${mescia ? mescia.name : 'assente'}) riconosce Lu Massaru (${massaru ? massaru.name : 'assente'})`
+            : 'Riconoscimento già avvenuto al 1° Tarantismo (recita e attendi 5 sec)',
+          script: `«Apra gli occhi la Mescia. Lu massaru alzi la mano mantenendo gli occhi chiusi. Mescia, chiuda gli occhi. Lu massaru abbassi la mano.»`,
+          controlHtml: `<p class="text-xs text-stone-400">La Mescia riconosce Lu Massaru; Lu Massaru non riconosce lei.</p>`
+        });
+      }
+
+      // CHIUSURA NOTTE E SONATA FUNEBRE (LIV 3)
+      const violinistaAlive = state.players.some(p => p.roleId === 'violinista' && p.alive);
+      blocks.push({
+        title: 'Chiusura della Fase Tarantismo',
+        active: true,
+        statusText: level >= 3 && violinistaAlive ? 'Violinista vivo: recita la sonata funebre!' : 'Risveglio del villaggio',
+        script: level >= 3 && violinistaAlive
+          ? `«La fase Tarantismo è terminata. Tutti possono aprire gli occhi.»<br><br>«La sonata funebre del Violinista attraversa le strade di Monteruga. I vivi ascoltano, i morti ricordano.»`
+          : `«La fase Tarantismo è terminata. Tutti possono aprire gli occhi. Monteruga si risveglia.»`,
+        controlHtml: ``
+      });
 
       container.innerHTML = blocks.map(b => `
         <div class="bg-[#231a17] border ${b.active ? 'border-amber-800/60' : 'border-stone-800'} rounded-2xl p-4 shadow">
@@ -1826,103 +1824,103 @@
       pushUndoSnapshot();
 
       const tarantulaTargetId = document.getElementById('night-tarantula-target')?.value || '';
-      const massaroTargetId = document.getElementById('night-massaro-target')?.value || '';
-      const pizzicataTargetId = document.getElementById('night-pizzicata-target')?.value || '';
-      const sacristanuTargetId = document.getElementById('night-sacristanu-target')?.value || '';
+      const tarantulaTarget2Id = document.getElementById('night-tarantula-target-2')?.value || '';
       const tamburellistaTargetId = document.getElementById('night-tamburellista-target')?.value || '';
-      const violinistaTargetId = document.getElementById('night-violinista-target')?.value || '';
+      const macaraTargetId = document.getElementById('night-macara-target')?.value || '';
+      const sacristanuTargetId = document.getElementById('night-sacristanu-target')?.value || '';
+      const laurieddriVisitId = document.getElementById('night-laurieddri-visit')?.value || '';
+      const tabacchinaInspectId = document.getElementById('night-tabacchina-inspect')?.value || '';
 
-      const massaro = state.players.find(p => p.roleId === 'massaro' && p.alive);
-      const pizzicata = state.players.find(p => p.roleId === 'pizzicata' && p.alive);
-      const sacristanu = state.players.find(p => p.roleId === 'sacristanu' && p.alive);
+      const madre = state.players.find(p => p.roleId === 'tarantola_madre' && p.alive);
+      const tarantoleBase = state.players.filter(p => p.roleId === 'tarantola' && p.alive);
+      const segreta = state.players.find(p => p.roleId === 'tarantola_segreta' && p.alive);
       const tamburellista = state.players.find(p => p.roleId === 'tamburellista' && p.alive);
+      const macara = state.players.find(p => p.roleId === 'macara' && p.alive);
+      const sacristanu = state.players.find(p => p.roleId === 'sacristanu' && p.alive);
       const violinista = state.players.find(p => p.roleId === 'violinista' && p.alive);
 
       const nightDeaths = [];
       const dawnMessages = [];
 
-      // 1. Pizzicata blocks one player's night ability
-      let blockedPlayerId = '';
-      if (pizzicata && pizzicataTargetId) {
-        blockedPlayerId = pizzicataTargetId;
-        const blockedP = getPlayer(blockedPlayerId);
-        if (blockedP && blockedP.faction === 'Tarantole') {
-          pizzicata.pizzicataHits += 1;
-          addChronicle(`[Notte ${state.cycle}] La Pizzicata (${pizzicata.name}) blocca una Tarantola!`);
-        } else if (blockedP) {
-          addChronicle(`[Notte ${state.cycle}] La Pizzicata (${pizzicata.name}) danza con ${blockedP.name}.`);
-        }
-      }
-
-      // 2. Lu Massaro investigation (unless blocked by Pizzicata)
-      if (massaro && massaroTargetId && blockedPlayerId !== massaro.id) {
-        const mTarget = getPlayer(massaroTargetId);
-        if (mTarget) {
-          if (mTarget.soul === 'Dannata') {
-            massaro.massaroRight += 1;
-          } else {
-            massaro.massaroWrong += 1;
-          }
-          addChronicle(`[Notte ${state.cycle}] Lu Massaro (${massaro.name}) indaga ${mTarget.name} (Anima ${mTarget.soul}).`);
-        }
-      }
-
-      // 3. Il Violinista (unless blocked)
-      if (violinista && violinistaTargetId && blockedPlayerId !== violinista.id) {
-        const vTarget = getPlayer(violinistaTargetId);
-        if (vTarget) {
-          violinista.violinistaChecks += 1;
-          addChronicle(`[Notte ${state.cycle}] Il Violinista (${violinista.name}) interroga il laurieddru ${vTarget.name}.`);
-        }
-      }
-
-      // 4. Lu Sacristanu blessing (unless blocked)
-      if (sacristanu && sacristanuTargetId && !sacristanu.sacristanuUsed && blockedPlayerId !== sacristanu.id) {
+      // 1. Lu Sacristanu di Galatina blessing (Liv 3)
+      if (sacristanu && sacristanuTargetId && !sacristanu.sacristanuBlessedIds.includes(sacristanuTargetId)) {
         const sTarget = getPlayer(sacristanuTargetId);
         if (sTarget && sTarget.alive) {
-          sacristanu.sacristanuUsed = true;
-          if (sTarget.faction === 'Tarantole') {
-            sTarget.blessed = true;
-            dawnMessages.push(`${sTarget.name} è stato benedetto da Lu Sacristanu e purificato!`);
-            addChronicle(`[Notte ${state.cycle}] Lu Sacristanu (${sacristanu.name}) benedice ${sTarget.name} (Tarantola purificata!).`);
+          sacristanu.sacristanuBlessedIds.push(sTarget.id);
+          if (sTarget.faction === 'Lycosa Tarantula') {
+            nightDeaths.push({ id: sacristanu.id, reason: `ha benedetto una Tarantola (${sTarget.name})` });
+            addChronicle(`[Notte ${state.cycle}] Lu Sacristanu (${sacristanu.name}) benedice ${sTarget.name} (Lycosa Tarantula) e muore!`);
           } else {
-            nightDeaths.push({ id: sTarget.id, reason: 'colpito dalla benedizione errata de Lu Sacristanu' });
-            addChronicle(`[Notte ${state.cycle}] Lu Sacristanu (${sacristanu.name}) benedice erroneamente ${sTarget.name} (Anima Pura)!`);
+            addChronicle(`[Notte ${state.cycle}] Lu Sacristanu (${sacristanu.name}) benedice ${sTarget.name} (Paesanu: nessun effetto).`);
           }
         }
       }
 
-      // 5. Tarantula bite resolution
-      const activeTarantulas = state.players.filter(p => p.faction === 'Tarantole' && p.alive && !p.blessed);
-      const anyTarantulaBlocked = activeTarantulas.some(t => t.id === blockedPlayerId);
+      // 2. Macara investigation log
+      if (macara && macaraTargetId) {
+        const mTarget = getPlayer(macaraTargetId);
+        if (mTarget) {
+          addChronicle(`[Notte ${state.cycle}] La Macara (${macara.name}) indaga ${mTarget.name} → Anima ${mTarget.soul}.`);
+        }
+      }
 
-      if (tarantulaTargetId && activeTarantulas.length > 0 && !anyTarantulaBlocked) {
+      // 3. Tabacchina saved inspection log
+      if (tabacchinaInspectId) {
+        const deadT = getPlayer(tabacchinaInspectId);
+        if (deadT) {
+          addChronicle(`[Notte ${state.cycle}] Una Tabacchina salvata interroga il laurieddru ${deadT.name} (Fazione: ${deadT.faction}).`);
+        }
+      }
+
+      // 4. Tarantula attack resolution
+      const activeTarantulas = state.players.filter(p => p.faction === 'Lycosa Tarantula' && p.alive);
+      const segretaInTwoTargets = segreta && !segreta.secretTarantulaRevealed &&
+        (tarantulaTargetId === segreta.id || tarantulaTarget2Id === segreta.id);
+
+      if (segretaInTwoTargets) {
+        segreta.secretTarantulaRevealed = true;
+        dawnMessages.push('La Tarantola Segreta è stata indicata tra i due bersagli: nessuno viene morso stanotte e dalla prossima notte si sveglierà con le Tarantole!');
+        addChronicle(`[Notte ${state.cycle}] La Tarantola Segreta (${segreta.name}) viene riconosciuta dalle Tarantole: nessun attacco stanotte.`);
+      } else if (tarantulaTargetId && activeTarantulas.length > 0) {
         const victim = getPlayer(tarantulaTargetId);
         if (victim && victim.alive) {
+          // Bonus 1° Tarantismo if Tamburellista is targeted
+          if (state.cycle === 1 && victim.roleId === 'tamburellista') {
+            if (madre) madre.abilityPoints += 2;
+            tarantoleBase.forEach(tb => { tb.abilityPoints += 1; });
+            addChronicle(`[Notte 1] Le Tarantole individuano il Tamburellista (${victim.name}): +2 pt Tarantola Madre, +1 pt Tarantola!`);
+          }
+
           const protectedByCard = state.nightProtections.includes(victim.id);
-          const protectedByTamburellista = tamburellista && tamburellistaTargetId === victim.id && blockedPlayerId !== tamburellista.id;
+          const protectedByTamburellista = tamburellista && tamburellistaTargetId === victim.id;
+          const protectedByLaurieddri = violinista && state.players.some(p => !p.alive) && laurieddriVisitId === victim.id;
+          const protectedBySacristanuTabacchina = sacristanu && sacristanu.alive && !nightDeaths.some(d => d.id === sacristanu.id) && victim.isTabacchina && victim.id !== 'tarantata';
+          const immuneSacristanu = victim.roleId === 'sacristanu';
 
           if (protectedByTamburellista) {
-            tamburellista.tamburellistaSaves += 1;
-            dawnMessages.push(`Nessuna vittima dal morso: Lu Tamburellista ha protetto il bersaglio!`);
-            addChronicle(`[Notte ${state.cycle}] Lu Tamburellista (${tamburellista.name}) salva ${victim.name} dal morso delle Tarantole!`);
+            if (victim.isTabacchina) {
+              tamburellista.tamburellistaSaves += 1;
+              tamburellista.abilityPoints += 2;
+              victim.tabacchinaSavedCanInspect = true;
+              addChronicle(`[Notte ${state.cycle}] Il Tamburellista (${tamburellista.name}) salva ${victim.name} (+2 pt al Tamburellista; la Tabacchina potrà indagare un laurieddru)!`);
+            } else {
+              addChronicle(`[Notte ${state.cycle}] Il Tamburellista (${tamburellista.name}) salva ${victim.name} dal morso delle Tarantole!`);
+            }
           } else if (protectedByCard) {
-            dawnMessages.push(`Nessuna vittima dal morso: il bersaglio era protetto da una Carta Azione!`);
             addChronicle(`[Notte ${state.cycle}] ${victim.name} si salva dal morso grazie a una Carta Difesa!`);
-          } else if (victim.roleId === 'tarantata' && !victim.tarantataTransformed) {
+          } else if (protectedByLaurieddri) {
+            addChronicle(`[Notte ${state.cycle}] I laurieddri guidati dal Violinista visitano ${victim.name} e annullano l'attacco delle Tarantole!`);
+          } else if (immuneSacristanu) {
+            addChronicle(`[Notte ${state.cycle}] Lu Sacristanu (${victim.name}) è immune al morso delle Tarantole!`);
+          } else if (protectedBySacristanuTabacchina) {
+            addChronicle(`[Notte ${state.cycle}] Finché Lu Sacristanu è in vita, la Tabacchina ${victim.name} non può essere uccisa di notte!`);
+          } else if (state.cycle === 1 && victim.roleId === 'tarantata' && !victim.tarantataTransformed) {
             victim.tarantataTransformed = true;
-            victim.faction = 'Tarantole';
+            victim.faction = 'Lycosa Tarantula';
             victim.soul = 'Dannata';
-            dawnMessages.push(`La notte trascorre senza morti... ma La Tarantata è stata morsa e si è risvegliata Tarantola!`);
-            addChronicle(`[Notte ${state.cycle}] La Tarantata (${victim.name}) viene morsa e si trasforma in Tarantola!`);
-          } else if (victim.roleId === 'tabacchina' && !victim.tabacchinaUsed) {
-            victim.tabacchinaUsed = true;
-            dawnMessages.push(`Una Tabacchina ha resistito al primo morso della Tarantola!`);
-            addChronicle(`[Notte ${state.cycle}] La Tabacchina (${victim.name}) sopravvive al suo primo morso!`);
+            addChronicle(`[Notte 1] La Tarantata (${victim.name}) viene morsa al 1° turno e si trasforma in Lycosa Tarantula!`);
           } else {
-            nightDeaths.push({ id: victim.id, reason: 'morso dalle Tarantole nella notte' });
-            const killer = activeTarantulas[0];
-            if (killer) killer.tarantolaKills += 1;
+            nightDeaths.push({ id: victim.id, reason: 'pizzicato dalle Tarantole nella notte' });
           }
         }
       }
@@ -1932,8 +1930,7 @@
         const p = getPlayer(d.id);
         if (p && p.alive) {
           eliminatePlayer(p.id, d.reason);
-          dawnMessages.push(`${p.name} è stato trovato morto all'alba (${d.reason})!`);
-          // Check permanent bond
+          dawnMessages.push(`${p.name} è stato eliminato nella notte (${d.reason})!`);
           state.deathBonds.forEach(bond => {
             const partnerId = bond.aId === p.id ? bond.bId : (bond.bId === p.id ? bond.aId : null);
             if (partnerId) {
@@ -1948,10 +1945,9 @@
       });
 
       if (dawnMessages.length === 0) {
-        dawnMessages.push('Spunta l’alba su Monteruga: nessuno è morto stanotte!');
+        dawnMessages.push('Monteruga si risveglia senza vittime nella notte!');
       }
 
-      // Reset single-night protections
       state.nightProtections = [];
 
       if (checkVictoryConditions()) {
@@ -1960,7 +1956,6 @@
         return;
       }
 
-      // Advance to next cycle Indagine
       state.cycle += 1;
       state.phase = 'indagine';
       resetTimer();
@@ -1969,18 +1964,18 @@
       showToast(dawnMessages.join(' '), 'info');
     }
 
-    // ==================== VICTORY & SCORING ====================
+    // ==================== VICTORY & SCORING (REGOLAMENTO v7) ====================
     function checkVictoryConditions() {
       const alive = state.players.filter(p => p.alive);
-      const activeTarantulas = alive.filter(p => p.faction === 'Tarantole' && !p.blessed);
-      const nonTarantulas = alive.filter(p => p.faction !== 'Tarantole' || p.blessed);
+      const activeTarantulas = alive.filter(p => p.faction === 'Lycosa Tarantula');
+      const paesaniAlive = alive.filter(p => p.faction === 'Paesani');
 
       if (activeTarantulas.length === 0) {
-        finalizeGame('Contadini', 'Tutte le Tarantole sono state sconfitte o purificate! Vincono i Contadini di Monteruga.');
+        finalizeGame('Paesani', 'Tutte le Tarantole sono state eliminate! Vincono i Paesani di Monteruga.');
         return true;
       }
-      if (activeTarantulas.length >= nonTarantulas.length) {
-        finalizeGame('Tarantole', 'Le Tarantole hanno raggiunto o superato il numero dei Contadini! Vincono le Tarantole.');
+      if (activeTarantulas.length >= paesaniAlive.length) {
+        finalizeGame('Lycosa Tarantula', 'Le Tarantole hanno raggiunto o superato il numero dei Paesani ancora in gioco! Vincono le Tarantole.');
         return true;
       }
       return false;
@@ -1989,40 +1984,53 @@
     function finalizeGame(winningFaction, description) {
       state.screen = 'gameover';
 
-      // Compute individual ability & soulmate points
-      state.players.forEach(p => {
-        const wonFaction = (winningFaction === 'Tarantole' && p.faction === 'Tarantole' && !p.blessed) ||
-                           (winningFaction === 'Contadini' && (p.faction === 'Contadini' || p.blessed));
-        p.factionPoints = wonFaction ? 3 : 0;
+      const deadTarantulasCount = state.players.filter(p => !p.alive && p.faction === 'Lycosa Tarantula').length;
+      const mbriacuneAliveWin = winningFaction === 'Paesani' && state.players.some(p => p.roleId === 'mbriacune' && p.alive);
 
-        // Role-specific ability points
-        if (p.roleId === 'massaro') {
-          p.abilityPoints += Math.max(0, p.massaroRight - p.massaroWrong);
-        } else if (p.roleId === 'pizzicata') {
-          p.abilityPoints += p.pizzicataHits;
-        } else if (p.roleId === 'tamburellista') {
-          p.abilityPoints += p.tamburellistaSaves * 2;
-        } else if (p.roleId === 'violinista') {
-          p.abilityPoints += p.violinistaChecks;
-        } else if (p.faction === 'Tarantole') {
-          p.abilityPoints += p.tarantolaKills;
+      state.players.forEach(p => {
+        // 1. Punti Fazione: +2 se vince ed è vivo, +1 se vince ed è laurieddru
+        if (p.faction === winningFaction) {
+          p.factionPoints = p.alive ? 2 : 1;
+        } else {
+          p.factionPoints = 0;
         }
 
-        // Anima Gemella bonus
-        if (p.roleId === 'anima_gemella') {
-          const leftSeat = (p.seat - 1 + state.players.length) % state.players.length;
-          const rightSeat = (p.seat + 1) % state.players.length;
-          const leftP = state.players[leftSeat];
-          const rightP = state.players[rightSeat];
-          let bonus = 0;
-          if (leftP && leftP.faction === p.faction) bonus += 1;
-          if (rightP && rightP.faction === p.faction) bonus += 1;
-          p.soulmatePoints = bonus;
+        // 3. Punti Individuali di Ruolo
+        if (p.roleId === 'tabacchina_rita') {
+          p.abilityPoints += deadTarantulasCount;
+        }
+        if (p.roleId === 'massaru' && p.alive) {
+          p.abilityPoints += 1;
+        }
+        if (p.roleId === 'tarantata' && p.tarantataTransformed && winningFaction === 'Lycosa Tarantula') {
+          p.abilityPoints += 1;
+        }
+        if (p.roleId === 'mbriacune' && p.alive && winningFaction === 'Paesani') {
+          p.abilityPoints += 2;
+        }
+        if (mbriacuneAliveWin && p.faction === 'Lycosa Tarantula') {
+          p.abilityPoints -= 1;
+        }
+        if (p.roleId === 'violinista' && p.alive) {
+          p.abilityPoints += 1;
+        }
+        if (p.roleId === 'tarantola_segreta' && !p.secretTarantulaRevealed) {
+          p.abilityPoints -= 1;
+        }
+        if (p.roleId === 'sacristanu' && p.alive) {
+          p.abilityPoints += 3;
+        }
+
+        // 4. Punto Anima Gemella: +1 se sia il giocatore sia la sua Anima Gemella sono presenti e vivi a fine partita
+        p.soulmatePoints = 0;
+        if (p.alive && p.soulmateRoleId) {
+          const partner = state.players.find(other => other.roleId === p.soulmateRoleId && other.alive);
+          if (partner) {
+            p.soulmatePoints = 1;
+          }
         }
 
         p.totalPoints = p.factionPoints + p.ballotPoints + p.abilityPoints + p.soulmatePoints;
-
-        // Update campaign cumulative score
         state.campaignScores[p.name] = (state.campaignScores[p.name] || 0) + p.totalPoints;
       });
 
@@ -2170,14 +2178,13 @@
       // Roster & Hand counts
       const rosterEl = document.getElementById('sidebar-roster');
       rosterEl.innerHTML = state.players.map(p => {
-        const isTar = p.faction === 'Tarantole' && !p.blessed;
+        const isTar = p.faction === 'Lycosa Tarantula';
         return `
           <div class="p-2.5 rounded-xl border ${p.alive ? 'bg-[#191311] border-stone-800' : 'bg-stone-950/60 border-stone-900 opacity-65'} flex items-center justify-between gap-2">
             <div class="min-w-0">
               <div class="flex items-center gap-1.5">
                 <span class="text-xs font-bold ${p.alive ? 'text-stone-100' : 'line-through text-stone-400'} truncate">${escapeHtml(p.name)}</span>
                 ${!p.alive ? '<span class="text-[10px] px-1.5 py-0.2 rounded bg-red-950 text-red-300">Laurieddru</span>' : ''}
-                ${p.blessed ? '<span class="text-[10px] px-1.5 py-0.2 rounded bg-sky-950 text-sky-300">Benedetto</span>' : ''}
               </div>
               <p class="text-[11px] ${isTar ? 'text-red-400' : 'text-amber-400/90'} truncate">${escapeHtml(p.roleName)} • ${p.soul}</p>
             </div>
