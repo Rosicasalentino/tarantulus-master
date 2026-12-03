@@ -450,7 +450,7 @@
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-3">
-              <div id="campaign-cumulative-box" class="text-xs text-amber-200"></div>
+              <div id="campaign-cumulative-box" class="w-full mb-3"></div>
               <div class="flex gap-3">
                 <button id="btn-next-campaign-game" onclick="startNextCampaignGame()"
                   class="hidden px-5 py-2.5 rounded-xl font-bold text-xs bg-amber-700 hover:bg-amber-600 text-white shadow transition">
@@ -2286,16 +2286,49 @@
 
       const nextBtn = document.getElementById('btn-next-campaign-game');
       const cumBox = document.getElementById('campaign-cumulative-box');
-      if (state.mode !== 'single' && state.campaignGameNumber < 3) {
-        nextBtn.classList.remove('hidden');
-        const ranking = Object.entries(state.campaignScores)
-          .sort((a, b) => b[1] - a[1])
-          .map(([n, pts]) => `${n}: ${pts} pt`)
-          .join(' • ');
-        cumBox.textContent = `Classifica Campagna (dopo Gara ${state.campaignGameNumber}/3): ${ranking}`;
+      if (state.mode !== 'single') {
+        const isFinalGame = state.campaignGameNumber >= 3;
+        if (isFinalGame) {
+          nextBtn.classList.add('hidden');
+        } else {
+          nextBtn.classList.remove('hidden');
+        }
+        const sortedCampaign = Object.entries(state.campaignScores).sort((a, b) => b[1] - a[1]);
+        const maxPts = sortedCampaign.length > 0 ? sortedCampaign[0][1] : 0;
+        const rowsHtml = sortedCampaign.map(([n, pts], idx) => {
+          const isLeader = pts === maxPts && maxPts > 0;
+          return `
+            <tr class="${isLeader && isFinalGame ? 'bg-amber-950/50 text-amber-200 font-bold' : 'text-stone-200'}">
+              <td class="py-2 px-3 font-mono">${idx + 1}°</td>
+              <td class="py-2 px-3">${escapeHtml(n)} ${isLeader && isFinalGame ? '🏆 Vincitore Campagna' : ''}</td>
+              <td class="py-2 px-3 text-right font-mono font-bold text-amber-300">${pts} pt</td>
+            </tr>
+          `;
+        }).join('');
+
+        cumBox.innerHTML = `
+          <div class="p-4 rounded-xl bg-[#181210] border ${isFinalGame ? 'border-amber-500/70' : 'border-amber-900/50'}">
+            <div class="flex items-center justify-between mb-2">
+              <h4 class="font-display text-sm font-bold text-amber-300 uppercase tracking-wider">
+                ${isFinalGame ? '🏆 Classifica Finale Complessiva (3 Partite)' : `Classifica Complessiva Campagna (Gara ${state.campaignGameNumber}/3)`}
+              </h4>
+              <span class="text-[11px] text-stone-400">Somma punti accumulati</span>
+            </div>
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="text-stone-400 border-b border-stone-800">
+                  <th class="py-1.5 px-3 w-12">Pos.</th>
+                  <th class="py-1.5 px-3">Giocatore</th>
+                  <th class="py-1.5 px-3 text-right">Punti Totali</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-stone-800/60">${rowsHtml}</tbody>
+            </table>
+          </div>
+        `;
       } else {
         nextBtn.classList.add('hidden');
-        cumBox.textContent = '';
+        cumBox.innerHTML = '';
       }
     }
 
