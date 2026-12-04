@@ -1295,14 +1295,18 @@
 
       badge.textContent = `Voti espressi: ${totalVotes} / ${totalVoters} votanti`;
 
-      if (totalVotes > totalVoters) {
+      if (totalVotes !== totalVoters) {
         badge.className = 'px-3 py-1 rounded-xl text-xs font-bold bg-[#4a1410] text-[#f5ebd6] border border-[#b8443b]';
-        errText.textContent = `Errore votazione: sono stati inseriti ${totalVotes} voti, ma i votanti totali (vivi + laurieddri) sono ${totalVoters}. Ogni giocatore può votare al massimo una volta: correggi i voti per proseguire.`;
+        if (totalVotes > totalVoters) {
+          errText.textContent = `Errore votazione: sono stati inseriti ${totalVotes} voti, ma i votanti totali (vivi + laurieddri) sono ${totalVoters}. Ogni giocatore vota una sola volta (nessuna astensione): inserisci esattamente ${totalVoters} voti per proseguire.`;
+        } else {
+          errText.textContent = `Votazione incompleta: sono stati inseriti ${totalVotes} voti su ${totalVoters} votanti totali (vivi + laurieddri). Non è prevista astensione: inserisci esattamente ${totalVoters} voti per proseguire.`;
+        }
         errBox.classList.remove('hidden');
         btn.disabled = true;
         return false;
       } else {
-        badge.className = 'px-3 py-1 rounded-xl text-xs font-bold bg-[#0b171d] text-[#d9b982] border border-[#354c54]';
+        badge.className = 'px-3 py-1 rounded-xl text-xs font-bold bg-[#13352f] text-[#f5ebd6] border border-[#59a896]';
         errBox.classList.add('hidden');
         btn.disabled = false;
         return true;
@@ -1641,19 +1645,23 @@
       const candB = getPlayer(state.ballot.candB);
       const votersNames = eligibleVoters.map(p => p.name).join(', ') || 'Nessuno';
       if (hint) {
-        hint.innerHTML = `Votano ad occhi chiusi <strong>solo i ${eligibleVotersCount} giocatori vivi aventi diritto</strong> (${escapeHtml(votersNames)}). Esclusi dal voto i due candidati al Ballottaggio (${candA ? escapeHtml(candA.name) : ''} e ${candB ? escapeHtml(candB.name) : ''}) e i <em>laurieddri</em>.`;
+        hint.innerHTML = `Votano ad occhi chiusi <strong>solo i ${eligibleVotersCount} giocatori vivi aventi diritto</strong> (${escapeHtml(votersNames)}). Esclusi dal voto i due candidati al Ballottaggio (${candA ? escapeHtml(candA.name) : ''} e ${candB ? escapeHtml(candB.name) : ''}) e i <em>laurieddri</em>. Non è prevista astensione.`;
       }
 
       badge.textContent = `Voti espressi: ${total} / ${eligibleVotersCount} votanti`;
 
-      if (total > eligibleVotersCount) {
+      if (total !== eligibleVotersCount) {
         badge.className = 'px-3 py-1 rounded-xl text-xs font-bold bg-[#4a1410] text-[#f5ebd6] border border-[#b8443b]';
-        errText.textContent = `Errore votazione: il totale dei voti (${total}) supera il numero dei giocatori vivi aventi diritto al voto (${eligibleVotersCount}, esclusi i due candidati al Ballottaggio e i laurieddri). Ogni votante può votare al massimo una volta: correggi i voti per proseguire.`;
+        if (total > eligibleVotersCount) {
+          errText.textContent = `Errore votazione: il totale dei voti (${total}) supera il numero dei giocatori vivi aventi diritto al voto (${eligibleVotersCount}, esclusi i due candidati al Ballottaggio e i laurieddri). Ogni votante esprime 1 voto (nessuna astensione): inserisci esattamente ${eligibleVotersCount} voti per proseguire.`;
+        } else {
+          errText.textContent = `Votazione incompleta: sono stati inseriti ${total} voti su ${eligibleVotersCount} votanti vivi aventi diritto (esclusi i due candidati e i laurieddri). Non è prevista astensione: inserisci esattamente ${eligibleVotersCount} voti per proseguire.`;
+        }
         errBox.classList.remove('hidden');
         btn.disabled = true;
         return false;
       } else {
-        badge.className = 'px-3 py-1 rounded-xl text-xs font-bold bg-[#0b171d] text-[#d9b982] border border-[#354c54]';
+        badge.className = 'px-3 py-1 rounded-xl text-xs font-bold bg-[#13352f] text-[#f5ebd6] border border-[#59a896]';
         errBox.classList.add('hidden');
         btn.disabled = false;
         return true;
