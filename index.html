@@ -1991,6 +1991,7 @@
       }
 
       const activeTarantulas = state.players.filter(p => p.faction === 'Lycosa Tarantula' && p.alive);
+      const level = state.level;
       const segretaHasUnrevealed = !!(level >= 3 && segreta && !segreta.secretTarantulaRevealed && activeTarantulas.length > 0);
       const segretaInTwoTargets = segretaHasUnrevealed &&
         (tarantulaTargetId === segreta.id || (tarantulaTarget2Id && tarantulaTarget2Id === segreta.id));
