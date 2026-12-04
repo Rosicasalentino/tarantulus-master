@@ -576,7 +576,7 @@
       <div class="p-4 sm:p-5 border-b border-[#2e444c] flex items-center justify-between">
         <div>
           <h3 class="font-display text-2xl font-bold text-[#efe3cc]">Archivio Ufficiale – Mazzo da 80 Carte Azione</h3>
-          <p class="text-xs text-[#b8ab96]">26 tipologie uniche: 24 Difesa • 16 Attacco (Pizzica) • 40 Indagine</p>
+          <p class="text-xs text-[#b8ab96]">26 tipologie uniche: 12 Difendi • 8 Pizzica • 60 Indagine</p>
         </div>
         <button onclick="toggleDeckModal(false)" class="px-3 py-1.5 rounded-xl bg-[#efe3cc] hover:bg-[#e1d0b0] text-[#1f1814] text-xs font-bold">Chiudi ✕</button>
       </div>
@@ -629,42 +629,42 @@
     const ACTION_CARDS = [
       // DIFESA (#01 - #06)
       {
-        id: '01', type: 'Difesa', copies: 4,
+        id: '01', type: 'Difesa', copies: 2,
         title: '#01 Il Tamburello di Nociglia',
         verse: 'E lu tamburellu meu è de Nucija / Na mo jata ci lu canta e ci lu pija',
         targetType: 'alive_any',
         desc: 'Proteggi un giocatore vivo (anche te stesso) dal morso delle Tarantole nella notte successiva.'
       },
       {
-        id: '02', type: 'Difesa', copies: 4,
+        id: '02', type: 'Difesa', copies: 2,
         title: '#02 La Uzzeddha (Vino)',
         verse: 'La sanità te l’omu è la uzzeddha',
         targetType: 'self',
         desc: 'Se vieni eliminato in questo Ballottaggio, guadagni +3 punti extra a fine partita.'
       },
       {
-        id: '03', type: 'Difesa', copies: 4,
+        id: '03', type: 'Difesa', copies: 2,
         title: '#03 Ferie dai Campi',
         verse: 'E lu sule calau calau mena patrunu ca me ne vau',
         targetType: 'self',
         desc: 'Nella notte successiva a questo Ballottaggio sei immune dal morso delle Tarantole.'
       },
       {
-        id: '04', type: 'Difesa', copies: 4,
+        id: '04', type: 'Difesa', copies: 2,
         title: '#04 Grazia di San Paolo',
         verse: 'e Santu Paulu miu te le Galatina, famme la grazia a mie fammela ‘mprima',
         targetType: 'opponent',
         desc: 'Il Ballottaggio è annullato: nessuno esce, tu 0 pt, l’avversario prende +1 pt ed entrambi ripescate 1 carta.'
       },
       {
-        id: '05', type: 'Difesa', copies: 4,
+        id: '05', type: 'Difesa', copies: 2,
         title: '#05 Una Vita in Più',
         verse: 'Fimmene fimmene ca sciati allu tabaccu, ne sciati doi e nde turnati quattru',
         targetType: 'self',
         desc: 'Se perdi questo Ballottaggio resti vivo (0 pt) e il tuo avversario resta in gioco e prende +1 pt.'
       },
       {
-        id: '06', type: 'Difesa', copies: 4,
+        id: '06', type: 'Difesa', copies: 2,
         title: '#06 A Raccogliere Zanguni',
         verse: 'La mamma m’ha mandatu a li zanguni, m’ha dittu ca stasera ammore miu sò maccarruni',
         targetType: 'attacker',
@@ -673,28 +673,28 @@
 
       // ATTACCO / PIZZICA (#07 - #10)
       {
-        id: '07', type: 'Attacco', copies: 4,
+        id: '07', type: 'Attacco', copies: 2,
         title: '#07 La Tua Nina',
         verse: 'Na iddha se chiama Nina e tene l’occhi / Ca ci la guardi tie te ne nnamori',
         targetType: 'alive_non_ballot',
         desc: 'Indica un vivo fuori dal Ballottaggio come Nina: se muori al Ballottaggio muore con te; se sopravvivi +1 pt a entrambi.'
       },
       {
-        id: '08', type: 'Attacco', copies: 4,
+        id: '08', type: 'Attacco', copies: 2,
         title: '#08 Dipendenti Fino alla Morte',
         verse: 'E damme la manu e stringimela forte / e fino alla morte e nu me bandunare',
         targetType: 'alive_other',
         desc: 'Legame permanente fino a fine partita: se uno dei due muore durante una Fase Tarantismo, anche l’altro muore.'
       },
       {
-        id: '09', type: 'Attacco', copies: 4,
+        id: '09', type: 'Attacco', copies: 2,
         title: '#09 Persi la Voce',
         verse: 'Nu pozzu chiù cantare, persi la voce, l’ho persa ieri sera alla fornace',
         targetType: 'alive_non_ballot',
         desc: 'Mandi un altro giocatore vivo al Ballottaggio al posto tuo. Se il sostituto vince, ottiene +3 punti in totale.'
       },
       {
-        id: '10', type: 'Attacco', copies: 4,
+        id: '10', type: 'Attacco', copies: 2,
         title: '#10 La Figura de lu Pezzente',
         verse: 'Se te la piji senza niente fai la figura de lu pezzente',
         targetType: 'opponent',
@@ -702,23 +702,23 @@
       },
 
       // INDAGINE (#11 - #26)
-      { id: '11', type: 'Indagine', copies: 2, title: '#11 Voci dall’Aldilà – Fazzoletto', verse: 'A una a una le sentia cantare pariane lu ruciu te lu mare', targetType: 'dead', desc: 'Chiedi a un laurieddru se in vita possedeva un fazzoletto (può rispondere Sì/No).' },
-      { id: '12', type: 'Indagine', copies: 2, title: '#12 Voci dall’Aldilà – Bottiglia', verse: 'A una a una le sentia cantare pariane lu ruciu te lu mare', targetType: 'dead', desc: 'Chiedi a un laurieddru se in vita possedeva una bottiglia (può rispondere Sì/No).' },
-      { id: '13', type: 'Indagine', copies: 2, title: '#13 Voci dall’Aldilà – Crocifisso', verse: 'A una a una le sentia cantare pariane lu ruciu te lu mare', targetType: 'dead', desc: 'Chiedi a un laurieddru se in vita possedeva un crocifisso (può rispondere Sì/No).' },
+      { id: '11', type: 'Indagine', copies: 3, title: '#11 Voci dall’Aldilà – Fazzoletto', verse: 'A una a una le sentia cantare pariane lu ruciu te lu mare', targetType: 'dead', desc: 'Chiedi a un laurieddru se in vita possedeva un fazzoletto (può rispondere Sì/No).' },
+      { id: '12', type: 'Indagine', copies: 3, title: '#12 Voci dall’Aldilà – Bottiglia', verse: 'A una a una le sentia cantare pariane lu ruciu te lu mare', targetType: 'dead', desc: 'Chiedi a un laurieddru se in vita possedeva una bottiglia (può rispondere Sì/No).' },
+      { id: '13', type: 'Indagine', copies: 6, title: '#13 Voci dall’Aldilà – Crocifisso', verse: 'A una a una le sentia cantare pariane lu ruciu te lu mare', targetType: 'dead', desc: 'Chiedi a un laurieddru se in vita possedeva un crocifisso (può rispondere Sì/No).' },
       { id: '14', type: 'Indagine', copies: 2, title: '#14 Voci dall’Aldilà – Libro', verse: 'A una a una le sentia cantare pariane lu ruciu te lu mare', targetType: 'dead', desc: 'Chiedi a un laurieddru se in vita possedeva un libro (può rispondere Sì/No).' },
       { id: '15', type: 'Indagine', copies: 2, title: '#15 Voci dall’Aldilà – Copricapo', verse: 'A una a una le sentia cantare pariane lu ruciu te lu mare', targetType: 'dead', desc: 'Chiedi a un laurieddru se in vita possedeva un copricapo (può rispondere Sì/No).' },
       { id: '16', type: 'Indagine', copies: 2, title: '#16 Voci dall’Aldilà – Foglia', verse: 'A una a una le sentia cantare pariane lu ruciu te lu mare', targetType: 'dead', desc: 'Chiedi a un laurieddru se in vita possedeva una foglia (può rispondere Sì/No).' },
       { id: '17', type: 'Indagine', copies: 2, title: '#17 Voci dall’Aldilà – Strumento Musicale', verse: 'A una a una le sentia cantare pariane lu ruciu te lu mare', targetType: 'dead', desc: 'Chiedi a un laurieddru se in vita possedeva uno strumento musicale (può rispondere Sì/No).' },
 
-      { id: '18', type: 'Indagine', copies: 3, title: '#18 Oggetto Nascosto – Fazzoletto', verse: 'Mentre ca la uardai la tinni mente / Comu n’aceddhru ni spariu te nanti', targetType: 'alive_other', desc: 'Chiedi a un giocatore vivo se possiede un fazzoletto (risponde Sì o No).' },
-      { id: '19', type: 'Indagine', copies: 3, title: '#19 Oggetto Nascosto – Foglia', verse: 'Mentre ca la uardai la tinni mente / Comu n’aceddhru ni spariu te nanti', targetType: 'alive_other', desc: 'Chiedi a un giocatore vivo se possiede una foglia (risponde Sì o No).' },
-      { id: '20', type: 'Indagine', copies: 3, title: '#20 Oggetto Nascosto – Strumento Musicale', verse: 'Mentre ca la uardai la tinni mente / Comu n’aceddhru ni spariu te nanti', targetType: 'alive_other', desc: 'Chiedi a un giocatore vivo se possiede uno strumento musicale (risponde Sì o No).' },
-      { id: '21', type: 'Indagine', copies: 3, title: '#21 Oggetto Nascosto – Libro', verse: 'Mentre ca la uardai la tinni mente / Comu n’aceddhru ni spariu te nanti', targetType: 'alive_other', desc: 'Chiedi a un giocatore vivo se possiede un libro (risponde Sì o No).' },
-      { id: '22', type: 'Indagine', copies: 3, title: '#22 Oggetto Nascosto – Crocifisso', verse: 'Mentre ca la uardai la tinni mente / Comu n’aceddhru ni spariu te nanti', targetType: 'alive_other', desc: 'Chiedi a un giocatore vivo se possiede un crocifisso (risponde Sì o No).' },
-      { id: '23', type: 'Indagine', copies: 3, title: '#23 Oggetto Nascosto – Copricapo', verse: 'Mentre ca la uardai la tinni mente / Comu n’aceddhru ni spariu te nanti', targetType: 'alive_other', desc: 'Chiedi a un giocatore vivo se possiede un copricapo (risponde Sì o No).' },
-      { id: '24', type: 'Indagine', copies: 3, title: '#24 Oggetto Nascosto – Bottiglia', verse: 'Mentre ca la uardai la tinni mente / Comu n’aceddhru ni spariu te nanti', targetType: 'alive_other', desc: 'Chiedi a un giocatore vivo se possiede una bottiglia (risponde Sì o No).' },
-      { id: '25', type: 'Indagine', copies: 3, title: '#25 Il Colore del Fazzoletto', verse: 'Te l’ura ca te vitti te ‘mmirai nu segnu fici a menzu, l’occhi toi', targetType: 'alive_other', desc: 'Chiedi a un giocatore vivo il colore del fazzoletto sulla sua carta (o "Non ho un fazzoletto").' },
-      { id: '26', type: 'Indagine', copies: 2, title: '#26 Lettera Stracciata (Reazione)', verse: 'E la lèttera ca me tèsti jèu l’àggiu fàtta pèzzi pèzzi', targetType: 'alive_other', desc: 'Reazione in Fase Indagine: annulla e scarta la Carta Indagine appena giocata contro di te.' }
+      { id: '18', type: 'Indagine', copies: 4, title: '#18 Oggetto Nascosto – Fazzoletto', verse: 'Mentre ca la uardai la tinni mente / Comu n’aceddhru ni spariu te nanti', targetType: 'alive_other', desc: 'Chiedi a un giocatore vivo se possiede un fazzoletto (risponde Sì o No).' },
+      { id: '19', type: 'Indagine', copies: 4, title: '#19 Oggetto Nascosto – Foglia', verse: 'Mentre ca la uardai la tinni mente / Comu n’aceddhru ni spariu te nanti', targetType: 'alive_other', desc: 'Chiedi a un giocatore vivo se possiede una foglia (risponde Sì o No).' },
+      { id: '20', type: 'Indagine', copies: 4, title: '#20 Oggetto Nascosto – Strumento Musicale', verse: 'Mentre ca la uardai la tinni mente / Comu n’aceddhru ni spariu te nanti', targetType: 'alive_other', desc: 'Chiedi a un giocatore vivo se possiede uno strumento musicale (risponde Sì o No).' },
+      { id: '21', type: 'Indagine', copies: 4, title: '#21 Oggetto Nascosto – Libro', verse: 'Mentre ca la uardai la tinni mente / Comu n’aceddhru ni spariu te nanti', targetType: 'alive_other', desc: 'Chiedi a un giocatore vivo se possiede un libro (risponde Sì o No).' },
+      { id: '22', type: 'Indagine', copies: 4, title: '#22 Oggetto Nascosto – Crocifisso', verse: 'Mentre ca la uardai la tinni mente / Comu n’aceddhru ni spariu te nanti', targetType: 'alive_other', desc: 'Chiedi a un giocatore vivo se possiede un crocifisso (risponde Sì o No).' },
+      { id: '23', type: 'Indagine', copies: 4, title: '#23 Oggetto Nascosto – Copricapo', verse: 'Mentre ca la uardai la tinni mente / Comu n’aceddhru ni spariu te nanti', targetType: 'alive_other', desc: 'Chiedi a un giocatore vivo se possiede un copricapo (risponde Sì o No).' },
+      { id: '24', type: 'Indagine', copies: 4, title: '#24 Oggetto Nascosto – Bottiglia', verse: 'Mentre ca la uardai la tinni mente / Comu n’aceddhru ni spariu te nanti', targetType: 'alive_other', desc: 'Chiedi a un giocatore vivo se possiede una bottiglia (risponde Sì o No).' },
+      { id: '25', type: 'Indagine', copies: 4, title: '#25 Il Colore del Fazzoletto', verse: 'Te l’ura ca te vitti te ‘mmirai nu segnu fici a menzu, l’occhi toi', targetType: 'alive_other', desc: 'Chiedi a un giocatore vivo il colore del fazzoletto sulla sua carta (o "Non ho un fazzoletto").' },
+      { id: '26', type: 'Indagine', copies: 8, title: '#26 Lettera Stracciata (Reazione)', verse: 'E la lèttera ca me tèsti jèu l’àggiu fàtta pèzzi pèzzi', targetType: 'alive_other', desc: 'Reazione in Fase Indagine: annulla e scarta la Carta Indagine appena giocata contro di te.' }
     ];
 
     const STORAGE_KEY = 'tarantulus_master_state_v7';
