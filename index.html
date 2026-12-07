@@ -584,6 +584,23 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL: ANNUNCIO DEL BALLOTTAGGIO ==================== -->
+  <div id="modal-ballot" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="card-panel rounded-2xl max-w-xl w-full p-5 sm:p-6 shadow-2xl border-2 border-[#8e231c]">
+      <div class="parchment-note rounded-xl px-4 py-3 mb-4">
+        <span class="text-[11px] font-bold uppercase tracking-widest text-[#8e231c]">⚖️ Esito del Ballottaggio • Ciclo <span id="ballot-modal-cycle">2</span></span>
+        <h3 class="font-display text-2xl sm:text-3xl font-bold text-[#1f1814] leading-tight mt-0.5">Annuncio del Ballottaggio</h3>
+      </div>
+      <div id="ballot-modal-messages" class="space-y-2.5 text-sm sm:text-base text-[#f5ebd6] mb-6 leading-relaxed"></div>
+      <div class="flex justify-end">
+        <button type="button" onclick="closeBallotModal()"
+          class="w-full sm:w-auto px-6 py-3 rounded-xl font-display font-bold text-lg tracking-wider bg-[#8e231c] hover:bg-[#a62b23] text-[#f5ebd6] shadow-lg border-2 border-[#efe3cc]/80 transition">
+          PROSEGUI CON LA FASE TARANTISMO →
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== MODAL: ANNUNCIO DELL'ALBA ==================== -->
   <div id="modal-dawn" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="card-panel rounded-2xl max-w-xl w-full p-5 sm:p-6 shadow-2xl border-2 border-[#d9b982]">
@@ -852,6 +869,27 @@
         el.classList.add('opacity-0');
         setTimeout(() => el.remove(), 300);
       }, 3800);
+    }
+
+    function openBallotModal(messages, cycleNum) {
+      const modal = document.getElementById('modal-ballot');
+      const cycleEl = document.getElementById('ballot-modal-cycle');
+      const listEl = document.getElementById('ballot-modal-messages');
+      if (!modal || !listEl) return;
+      if (cycleEl) cycleEl.textContent = String(cycleNum);
+      listEl.innerHTML = messages.map(m => {
+        const isDeath = m.includes('eliminato') || m.includes('muore') || m.includes('trascinata');
+        const boxCls = isDeath
+          ? 'p-3.5 rounded-xl bg-[#3b1210] border border-[#c44b41] text-[#f5ebd6] font-semibold'
+          : 'p-3.5 rounded-xl bg-[#0b171d] border border-[#3c5660] text-[#f5ebd6]';
+        return `<div class="${boxCls}">${escapeHtml(m)}</div>`;
+      }).join('');
+      modal.classList.remove('hidden');
+    }
+
+    function closeBallotModal() {
+      const modal = document.getElementById('modal-ballot');
+      if (modal) modal.classList.add('hidden');
     }
 
     function openDawnModal(messages, nextCycle) {
@@ -1715,13 +1753,18 @@
 
       pushUndoSnapshot();
 
+      const ballotNotices = [];
+
       if (vA === vB) {
         if (typeof candA.handBeforeBallot === 'number') candA.handCount = candA.handBeforeBallot;
         if (typeof candB.handBeforeBallot === 'number') candB.handCount = candB.handBeforeBallot;
-        addChronicle(`Ballottaggio terminato in parità (${vA} - ${vB}): sia ${candA.name} sia ${candB.name} restano in gioco (0 pt) e ripristinano la mano precedente.`);
+        const tieMsg = `Ballottaggio terminato in parità (${vA} - ${vB}): sia ${candA.name} sia ${candB.name} restano in gioco (0 pt).`;
+        addChronicle(tieMsg);
+        ballotNotices.push(tieMsg);
         state.phase = 'tarantismo';
         saveState();
         renderAll();
+        openBallotModal(ballotNotices, state.cycle);
         return;
       }
 
@@ -1736,9 +1779,13 @@
       if (!forfeitedWin) {
         const pts = state.ballot.replacedBoost[winner.id] || 1;
         winner.ballotPoints += pts;
-        addChronicle(`Ballottaggio vinto da ${winner.name} (+${pts} pt; mano ripristinata).`);
+        const winMsg = `${winner.name} sopravvive al Ballottaggio (+${pts} pt).`;
+        addChronicle(winMsg);
+        ballotNotices.push(winMsg);
       } else {
-        addChronicle(`Ballottaggio vinto da ${winner.name} (0 pt per effetto #10 La Figura de lu Pezzente; mano ripristinata).`);
+        const winMsg = `${winner.name} sopravvive al Ballottaggio (0 pt per effetto #10 La Figura de lu Pezzente).`;
+        addChronicle(winMsg);
+        ballotNotices.push(winMsg);
       }
 
       state.ballot.ninaLinks.forEach(link => {
@@ -1746,25 +1793,34 @@
           const nina = getPlayer(link.ninaId);
           if (nina && nina.alive) {
             nina.abilityPoints += 1;
-            addChronicle(`Effetto #07 Nina: ${nina.name} sopravvive con ${winner.name} e guadagna +1 pt!`);
+            const ninaWinMsg = `Effetto #07 Nina: ${nina.name} si salva con ${winner.name} e guadagna +1 pt!`;
+            addChronicle(ninaWinMsg);
+            ballotNotices.push(ninaWinMsg);
           }
         }
       });
 
       if (state.ballot.uzzeddhaIds.includes(loser.id)) {
         loser.abilityPoints += 3;
-        addChronicle(`Effetto #02 La Uzzeddha: ${loser.name} guadagna +3 punti extra prima dell'esito!`);
+        const uzzMsg = `Effetto #02 La Uzzeddha: ${loser.name} guadagna +3 punti extra!`;
+        addChronicle(uzzMsg);
+        ballotNotices.push(uzzMsg);
       }
 
       if (state.ballot.extraLifeIds.includes(loser.id)) {
-        addChronicle(`Effetto #05 Una Vita in Più: ${loser.name} perde il Ballottaggio (${vA}-${vB}) ma resta VIVO (0 pt)!`);
+        const lifeMsg = `Effetto #05 Una Vita in Più: ${loser.name} perde il Ballottaggio (${vA}-${vB}) ma resta VIVO (0 pt)!`;
+        addChronicle(lifeMsg);
+        ballotNotices.push(lifeMsg);
       } else {
-        eliminatePlayer(loser.id, `eliminato al Ballottaggio (${vA} - ${vB})`);
+        const elimReason = `eliminato al Ballottaggio (${vA} - ${vB})`;
+        eliminatePlayer(loser.id, elimReason);
+        ballotNotices.push(`${loser.name} (${loser.roleName}) è stato eliminato al Ballottaggio (${vA} - ${vB}) e diventa un laurieddru.`);
         state.ballot.ninaLinks.forEach(link => {
           if (link.ownerId === loser.id) {
             const nina = getPlayer(link.ninaId);
             if (nina && nina.alive) {
               eliminatePlayer(nina.id, `trascinata nel destino di ${loser.name} (#07 La Tua Nina)`);
+              ballotNotices.push(`${nina.name} (${nina.roleName}) muore insieme a ${loser.name} (#07 La Tua Nina) e diventa un laurieddru.`);
             }
           }
         });
@@ -1779,6 +1835,9 @@
       state.phase = 'tarantismo';
       saveState();
       renderAll();
+      if (ballotNotices.length > 0) {
+        openBallotModal(ballotNotices, state.cycle);
+      }
     }
 
     // ==================== TARANTISMO (FIXED NIGHT SCRIPT - REGOLAMENTO v7) ====================
@@ -1811,6 +1870,7 @@
           script: `«Apra gli occhi lu Sacristanu di Galatina e mi indichi chi desidera benedire. Sacristanu, chiuda gli occhi.»`,
           controlHtml: `
             <label class="block text-xs font-semibold text-[#d9b982] mb-1">Persona benedetta (diversa ogni turno, non se stesso; se benedice una Tarantola muore; finché vivo né lui né le Tabacchine - esclusa La Tarantata - muoiono di notte):</label>
+            ${sacCanAct ? `<p class="text-[11px] text-[#f2cf8d] mb-1.5">✋ <strong>Pizzica / tocca</strong> discretamente la persona scelta da Lu Sacristanu per la benedizione.</p>` : ''}`
             <select id="night-sacristanu-target" ${!sacCanAct ? 'disabled' : ''} class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6] disabled:opacity-40 disabled:cursor-not-allowed">
               <option value="">${!sacCanAct ? '-- Ruolo assente o laurieddru (nessuna azione) --' : '-- Nessuna benedizione --'}</option>
               ${sacCanAct ? sacTargets.map(p => `<option value="${p.id}">${escapeHtml(p.name)} (${p.roleName})</option>`).join('') : ''}
@@ -1830,6 +1890,7 @@
           script: `«Aprano gli occhi i laurieddri. Se il Violinista è in vita, alzi la mano mantenendo gli occhi chiusi. Laurieddri, solo se il violinista è in vita, scegliete concordemente una persona da visitare. Laurieddri, chiudete gli occhi.»`,
           controlHtml: `
             <label class="block text-xs font-semibold text-[#d9b982] mb-1">Giocatore vivo visitato dai Laurieddri (annulla l'attacco delle Tarantole su di lui):</label>
+            ${canLaurieddriAct ? `<p class="text-[11px] text-[#f2cf8d] mb-1.5">✋ <strong>Pizzica / tocca</strong> discretamente il giocatore vivo visitato dai Laurieddri (e tocca il Violinista se alza la mano).</p>` : ''}`
             <select id="night-laurieddri-visit" ${!canLaurieddriAct ? 'disabled' : ''} class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6] disabled:opacity-40 disabled:cursor-not-allowed">
               <option value="">${!canLaurieddriAct ? '-- Ruolo assente/laurieddru o nessun laurieddru (nessuna azione) --' : '-- Nessuna visita --'}</option>
               ${canLaurieddriAct ? alivePlayers.map(p => `<option value="${p.id}">${escapeHtml(p.name)}</option>`).join('') : ''}
@@ -1861,6 +1922,7 @@
             : 'Nessuna Tarantola nota attiva o nessun bersaglio pizzicabile (recita e attendi 5 sec)',
           script: `«Aprano gli occhi le Tarantole e riconoscetevi. Tarantole, farò cenno di sì se la Tarantola Segreta è ancora in vita. In questo caso indicate due giocatori distinti ancora in gioco da pizzicare; se non è in vita indicatemi solo una persona da pizzicare. Tarantole, chiudete gli occhi.»`,
           controlHtml: `
+            ${canTarBite ? `<p class="text-[11px] text-[#f2cf8d] mb-1.5">✋ <strong>Pizzica / tocca</strong> discretamente ${canPickTwo ? 'i due giocatori distinti indicati dalle Tarantole' : 'il giocatore indicato dalle Tarantole'}.</p>` : ''}
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <div>
                 <label class="block text-xs font-semibold text-[#d9b982] mb-1">1° giocatore indicato da pizzicare (escluse le Tarantole; Lu Sacristanu e le Tabacchine - esclusa La Tarantata - non muoiono finché il Sacristanu è vivo):</label>
@@ -1899,6 +1961,7 @@
         } else {
           segretaControl = `
             <label class="block text-xs font-semibold text-[#d9b982] mb-1">Scelta della Tarantola Segreta tra i due nomi indicati dalle Tarantole:</label>
+            <p class="text-[11px] text-[#f2cf8d] mb-1.5">✋ <strong>Pizzica / tocca</strong> discretamente il bersaglio scelto dalla Tarantola Segreta (e al 1° ciclo tocca le altre Tarantole perché alzino la mano ad occhi chiusi).</p>
             <select id="night-segreta-choice" class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6]">
               <option value="">-- Seleziona uno dei due nomi indicati --</option>
             </select>
@@ -1928,6 +1991,7 @@
           script: `«Aprano gli occhi le Tarantole. Riconoscetevi e indicate un cittadino da pizzicare. Tarantole, chiudete gli occhi.»`,
           controlHtml: `
             <label class="block text-xs font-semibold text-[#d9b982] mb-1">Cittadino scelto da pizzicare (escluse le Tarantole; +2/+1 pt al 1° turno se Tamburellista):</label>
+            ${canTarAct ? `<p class="text-[11px] text-[#f2cf8d] mb-1.5">✋ <strong>Pizzica / tocca</strong> discretamente il giocatore indicato dalle Tarantole.</p>` : ''}`
             <select id="night-tarantula-target" ${!canTarBite ? 'disabled' : ''} class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6] disabled:opacity-40 disabled:cursor-not-allowed">
               <option value="">${!canTarBite ? '-- Ruolo assente o laurieddru (nessuna azione) --' : '-- Seleziona vittima --'}</option>
               ${canTarBite ? biteableTargets.map(p => `<option value="${p.id}">${escapeHtml(p.name)} (${p.roleName})</option>`).join('') : ''}
@@ -1947,6 +2011,7 @@
         script: `«Apra gli occhi il Tamburellista e mi indichi a chi vuole suonare la sua pizzica questa sera. Tamburellista, chiuda gli occhi.»`,
         controlHtml: `
           <label class="block text-xs font-semibold text-[#d9b982] mb-1">Giocatore protetto (non può proteggere se stesso; +2 pt se salva una Tabacchina):</label>
+          ${tambCanAct ? `<p class="text-[11px] text-[#f2cf8d] mb-1.5">✋ <strong>Pizzica / tocca</strong> discretamente il giocatore protetto dal Tamburellista.</p>` : ''}`
           <select id="night-tamburellista-target" ${!tambCanAct ? 'disabled' : ''} class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6] disabled:opacity-40 disabled:cursor-not-allowed">
             <option value="">${!tambCanAct ? '-- Ruolo assente o laurieddru (nessuna azione) --' : '-- Nessuno --'}</option>
             ${tambCanAct ? tambTargets.map(p => `<option value="${p.id}">${escapeHtml(p.name)} (${p.roleName})</option>`).join('') : ''}
@@ -1965,6 +2030,7 @@
         script: `«Apra gli occhi la Macara e mi indichi di quale giocatore vuole conoscere l'anima. Macara, chiuda gli occhi.»`,
         controlHtml: `
           <label class="block text-xs font-semibold text-[#d9b982] mb-1">Giocatore indagato dalla Macara (mostra Pura o Dannata):</label>
+          ${macCanAct ? `<p class="text-[11px] text-[#f2cf8d] mb-1.5">✋ <strong>Pizzica / tocca</strong> discretamente il giocatore indagato dalla Macara (e fai cenno Pura/Dannata alla Macara).</p>` : ''}`
           <select id="night-macara-target" ${!macCanAct ? 'disabled' : ''} class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6] disabled:opacity-40 disabled:cursor-not-allowed">
             <option value="">${!macCanAct ? '-- Ruolo assente o laurieddru (nessuna azione) --' : '-- Nessuno --'}</option>
             ${macCanAct ? macTargets.map(p => `<option value="${p.id}">${escapeHtml(p.name)} → Anima ${p.soul}</option>`).join('') : ''}
@@ -1983,6 +2049,7 @@
         script: `«Ogni Tabacchina che è stata salvata dal Tamburellista in una fase Tarantismo precedente e che è ancora in vita, apra gli occhi e mi indichi un laurieddru di cui vuole conoscere la fazione. Ogni Tabacchina può utilizzare questa possibilità una volta in questa fase. Tabacchina, chiuda gli occhi.»`,
         controlHtml: canTabInspect ? `
           <label class="block text-xs font-semibold text-[#d9b982] mb-1">Laurieddru controllato dalla Tabacchina salvata:</label>
+          <p class="text-[11px] text-[#f2cf8d] mb-1.5">✋ <strong>Pizzica / tocca</strong> discretamente il laurieddru indicato e mostra silenziosamente la fazione alla Tabacchina.</p>`
           <select id="night-tabacchina-inspect" class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6]">
             <option value="">-- Nessuna indagine --</option>
             ${deadPlayers.map(p => `<option value="${p.id}">${escapeHtml(p.name)} → Fazione: ${p.faction}</option>`).join('')}
