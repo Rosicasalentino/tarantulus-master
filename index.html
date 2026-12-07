@@ -1834,37 +1834,83 @@
         });
       }
 
-      const activeTarantulas = state.players.filter(p => p.faction === 'Lycosa Tarantula' && p.alive);
+      const segretaPlayer = state.players.find(p => p.roleId === 'tarantola_segreta');
+      const segretaAlive = !!(segretaPlayer && segretaPlayer.alive);
+      const segretaUnrevealed = !!(segretaAlive && !segretaPlayer.secretTarantulaRevealed);
+      // Le Tarantole note (esclusa la Tarantola Segreta non ancora scoperta) svolgono il morso notturno
+      const activeTarantulas = state.players.filter(p =>
+        p.faction === 'Lycosa Tarantula' &&
+        p.alive &&
+        (p.roleId !== 'tarantola_segreta' || p.secretTarantulaRevealed)
+      );
       const hasActiveTarantulas = activeTarantulas.length > 0;
-      const segreta = state.players.find(p => p.roleId === 'tarantola_segreta' && p.alive);
-      const segretaUnrevealed = !!(hasActiveTarantulas && segreta && !segreta.secretTarantulaRevealed);
 
       if (level >= 3) {
+        const canPickTwo = hasActiveTarantulas && segretaUnrevealed;
         blocks.push({
-          title: '3. Le Tarantole & Tarantola Segreta',
+          title: '3. Le Tarantole (Morso Notturno)',
           active: hasActiveTarantulas,
           statusText: hasActiveTarantulas
             ? `Attive: ${activeTarantulas.map(t => `${t.name} (${t.roleName})`).join(', ')}`
-            : 'Tutte le Tarantole eliminate (recita e attendi 5 sec)',
-          script: `«Aprano gli occhi le Tarantole e riconoscetevi. Tarantole, farò cenno di sì se la Tarantola Segreta è ancora in vita. In questo caso indicate due giocatori distinti ancora in gioco da pizzicare; se non è in vita indicatemi solo una persona da pizzicare. Tarantole, chiudete gli occhi.»<br><br>«Apra gli occhi la Tarantola Segreta. Le altre Tarantole alzino la mano mantenendo gli occhi chiusi. Abbassino le mani. Ora alzino la mano i due giocatori indicati dalle Tarantole. Tarantola Segreta, indica chi dei due vuoi mordere. Tutti chiudano gli occhi.»`,
+            : 'Nessuna Tarantola nota attiva (recita e attendi 5 sec)',
+          script: `«Aprano gli occhi le Tarantole e riconoscetevi. Tarantole, farò cenno di sì se la Tarantola Segreta è ancora in vita. In questo caso indicate due giocatori distinti ancora in gioco da pizzicare; se non è in vita indicatemi solo una persona da pizzicare. Tarantole, chiudete gli occhi.»`,
           controlHtml: `
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <div>
-                <label class="block text-xs font-semibold text-[#d9b982] mb-1">Bersaglio scelto da pizzicare (Lu Sacristanu e le Tabacchine - esclusa La Tarantata - non muoiono finché il Sacristanu è vivo):</label>
-                <select id="night-tarantula-target" ${!hasActiveTarantulas ? 'disabled' : ''} class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6] disabled:opacity-40 disabled:cursor-not-allowed">
-                  <option value="">${!hasActiveTarantulas ? '-- Ruolo assente o laurieddru (nessuna azione) --' : '-- Nessuna vittima --'}</option>
+                <label class="block text-xs font-semibold text-[#d9b982] mb-1">1° giocatore indicato da pizzicare (Lu Sacristanu e le Tabacchine - esclusa La Tarantata - non muoiono finché il Sacristanu è vivo):</label>
+                <select id="night-tarantula-target" onchange="syncSegretaChoiceOptions()" ${!hasActiveTarantulas ? 'disabled' : ''} class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6] disabled:opacity-40 disabled:cursor-not-allowed">
+                  <option value="">${!hasActiveTarantulas ? '-- Ruolo assente o laurieddru (nessuna azione) --' : '-- Seleziona 1° giocatore --'}</option>
                   ${hasActiveTarantulas ? alivePlayers.map(p => `<option value="${p.id}">${escapeHtml(p.name)} (${p.roleName})</option>`).join('') : ''}
                 </select>
               </div>
               <div>
-                <label class="block text-xs font-semibold text-[#d9b982] mb-1">2° giocatore indicato (solo se Tarantola Segreta non scoperta):</label>
-                <select id="night-tarantula-target-2" ${!segretaUnrevealed ? 'disabled' : ''} class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6] disabled:opacity-40 disabled:cursor-not-allowed">
-                  <option value="">${!segretaUnrevealed ? '-- Tarantola Segreta assente/scoperta (nessuna azione) --' : '-- Nessun 2° bersaglio --'}</option>
-                  ${segretaUnrevealed ? alivePlayers.map(p => `<option value="${p.id}">${escapeHtml(p.name)} (${p.roleName})</option>`).join('') : ''}
+                <label class="block text-xs font-semibold text-[#d9b982] mb-1">2° giocatore indicato (solo se Tarantola Segreta viva e non ancora scoperta):</label>
+                <select id="night-tarantula-target-2" onchange="syncSegretaChoiceOptions()" ${!canPickTwo ? 'disabled' : ''} class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6] disabled:opacity-40 disabled:cursor-not-allowed">
+                  <option value="">${!canPickTwo ? '-- Non richiesto (Tarantola Segreta assente/scoperta/laurieddru) --' : '-- Seleziona 2° giocatore distinto --'}</option>
+                  ${canPickTwo ? alivePlayers.map(p => `<option value="${p.id}">${escapeHtml(p.name)} (${p.roleName})</option>`).join('') : ''}
                 </select>
               </div>
             </div>
           `
+        });
+
+        const segretaFirstTimeReveal = segretaAlive && !segretaPlayer.secretTarantulaRevealed && state.cycle === 1;
+        const segretaCanChoose = segretaAlive && !segretaPlayer.secretTarantulaRevealed && hasActiveTarantulas;
+        let segretaScript = '';
+        if (segretaFirstTimeReveal) {
+          segretaScript = `«Apra gli occhi la Tarantola Segreta. Le altre Tarantole alzino la mano mantenendo gli occhi chiusi. Abbassino le mani. Ora alzino la mano i due giocatori indicati dalle Tarantole. Tarantola Segreta, indica chi dei due vuoi mordere. Tutti chiudano gli occhi.»`;
+        } else {
+          segretaScript = `«Apra gli occhi la Tarantola Segreta. Ora alzino la mano i due giocatori indicati dalle Tarantole. Tarantola Segreta, indica chi dei due vuoi mordere. Tutti chiudano gli occhi.»`;
+        }
+
+        let segretaControl = '';
+        if (!segretaAlive) {
+          segretaControl = `<select id="night-segreta-choice" disabled class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6] disabled:opacity-40 disabled:cursor-not-allowed"><option value="">-- Ruolo assente o laurieddru (nessuna azione) --</option></select>`;
+        } else if (segretaPlayer.secretTarantulaRevealed) {
+          segretaControl = `<p class="text-xs text-[#9cb0b8]">La Tarantola Segreta è già stata scoperta e si sveglia insieme alle altre Tarantole.</p>`;
+        } else if (!hasActiveTarantulas) {
+          segretaControl = `<p class="text-xs text-[#9cb0b8]">Nessuna Tarantola nota attiva in questa fase: nessuna scelta disponibile.</p>`;
+        } else {
+          segretaControl = `
+            <label class="block text-xs font-semibold text-[#d9b982] mb-1">Scelta della Tarantola Segreta tra i due nomi indicati dalle Tarantole (se sceglie se stessa, nessuno muore stanotte e dalla prossima notte si sveglia con le Tarantole):</label>
+            <select id="night-segreta-choice" class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6]">
+              <option value="">-- Seleziona uno dei due nomi indicati --</option>
+            </select>
+          `;
+        }
+
+        blocks.push({
+          title: '3b. Tarantola Segreta (Scelta Bersaglio)',
+          active: segretaCanChoose,
+          statusText: !segretaAlive
+            ? 'Ruolo assente o laurieddru (recita e attendi 5 sec)'
+            : (segretaPlayer.secretTarantulaRevealed
+                ? `Già scoperta (${segretaPlayer.name} agisce con le Tarantole)`
+                : (hasActiveTarantulas
+                    ? `Attiva: ${segretaPlayer.name}${segretaFirstTimeReveal ? ' • 1° ciclo: Tarantole alzano la mano ad occhi chiusi' : ''}`
+                    : `Attiva: ${segretaPlayer.name} (nessun bersaglio indicato)`)),
+          script: segretaScript,
+          controlHtml: segretaControl
         });
       } else {
         const tarTargets = hasActiveTarantulas
@@ -1984,17 +2030,41 @@
       `).join('');
     }
 
+    function syncSegretaChoiceOptions() {
+      const selChoice = document.getElementById('night-segreta-choice');
+      if (!selChoice || selChoice.disabled) return;
+      const t1Id = document.getElementById('night-tarantula-target')?.value || '';
+      const t2Id = document.getElementById('night-tarantula-target-2')?.value || '';
+      const prevVal = selChoice.value;
+
+      const ids = [t1Id, t2Id].filter((v, idx, arr) => v && arr.indexOf(v) === idx);
+      let htmlOpts = `<option value="">-- Seleziona uno dei due nomi indicati --</option>`;
+      ids.forEach(pid => {
+        const p = getPlayer(pid);
+        if (p) {
+          htmlOpts += `<option value="${p.id}" ${prevVal === p.id ? 'selected' : ''}>${escapeHtml(p.name)} (${p.roleName})</option>`;
+        }
+      });
+      selChoice.innerHTML = htmlOpts;
+    }
+
     function validateTarantismoInputs() {
       const level = state.level;
       const alivePlayers = state.players.filter(p => p.alive);
       const deadPlayers = state.players.filter(p => !p.alive);
-      const activeTarantulas = state.players.filter(p => p.faction === 'Lycosa Tarantula' && p.alive);
-      const hasActiveTarantulas = activeTarantulas.length > 0;
       const segreta = state.players.find(p => p.roleId === 'tarantola_segreta' && p.alive);
-      const segretaUnrevealed = !!(hasActiveTarantulas && segreta && !segreta.secretTarantulaRevealed);
+      const segretaUnrevealed = !!(segreta && !segreta.secretTarantulaRevealed);
+      const activeTarantulas = state.players.filter(p =>
+        p.faction === 'Lycosa Tarantula' &&
+        p.alive &&
+        (p.roleId !== 'tarantola_segreta' || p.secretTarantulaRevealed)
+      );
+      const hasActiveTarantulas = activeTarantulas.length > 0;
 
       const tarantulaTargetId = document.getElementById('night-tarantula-target')?.value || '';
       const tarantulaTarget2Id = document.getElementById('night-tarantula-target-2')?.value || '';
+      const segretaChoiceId = document.getElementById('night-segreta-choice')?.value || '';
+      const segretaChoiceId = document.getElementById('night-segreta-choice')?.value || '';
       const tamburellistaTargetId = document.getElementById('night-tamburellista-target')?.value || '';
       const macaraTargetId = document.getElementById('night-macara-target')?.value || '';
       const sacristanuTargetId = document.getElementById('night-sacristanu-target')?.value || '';
@@ -2032,13 +2102,20 @@
       const missing = [];
       if (hasActiveTarantulas) {
         if (!tarantulaTargetId) {
-          missing.push('seleziona il bersaglio da pizzicare per le Tarantole');
+          missing.push('seleziona il 1° giocatore indicato da pizzicare per le Tarantole');
         }
         if (level >= 3 && segretaUnrevealed) {
           if (!tarantulaTarget2Id) {
             missing.push('seleziona il 2° giocatore indicato dalle Tarantole (Tarantola Segreta non ancora scoperta)');
           } else if (tarantulaTargetId === tarantulaTarget2Id) {
             return { ok: false, message: 'Errore Tarantole: i due giocatori indicati devono essere sempre distinti (non puoi selezionare lo stesso giocatore due volte).' };
+          }
+          if (tarantulaTargetId && tarantulaTarget2Id && tarantulaTargetId !== tarantulaTarget2Id) {
+            if (!segretaChoiceId) {
+              missing.push('seleziona la scelta della Tarantola Segreta tra i due giocatori indicati');
+            } else if (segretaChoiceId !== tarantulaTargetId && segretaChoiceId !== tarantulaTarget2Id) {
+              return { ok: false, message: 'Errore Tarantola Segreta: la scelta deve essere uno dei due giocatori indicati dalle Tarantole.' };
+            }
           }
         }
       }
@@ -2059,7 +2136,7 @@
       }
 
       if (missing.length > 0) {
-        const anyChosen = !!(tarantulaTargetId || tarantulaTarget2Id || tamburellistaTargetId || macaraTargetId || sacristanuTargetId || laurieddriVisitId || tabacchinaInspectId || mesciaCanAct);
+        const anyChosen = !!(tarantulaTargetId || tarantulaTarget2Id || segretaChoiceId || tamburellistaTargetId || macaraTargetId || sacristanuTargetId || laurieddriVisitId || tabacchinaInspectId || mesciaCanAct);
         if (!anyChosen) {
           return { ok: false, message: 'Inserimento incompleto: non hai ancora compilato le azioni della Fase Tarantismo (' + missing.join('; ') + ').' };
         }
@@ -2124,20 +2201,26 @@
         }
       }
 
-      const activeTarantulas = state.players.filter(p => p.faction === 'Lycosa Tarantula' && p.alive);
+      const activeTarantulas = state.players.filter(p =>
+        p.faction === 'Lycosa Tarantula' &&
+        p.alive &&
+        (p.roleId !== 'tarantola_segreta' || p.secretTarantulaRevealed)
+      );
       const level = state.level;
       const segretaHasUnrevealed = !!(level >= 3 && segreta && !segreta.secretTarantulaRevealed && activeTarantulas.length > 0);
-      const segretaInTwoTargets = segretaHasUnrevealed &&
-        (tarantulaTargetId === segreta.id || (tarantulaTarget2Id && tarantulaTarget2Id === segreta.id));
+      const effectiveSegretaPick = segretaHasUnrevealed
+        ? (segretaChoiceId || tarantulaTargetId)
+        : tarantulaTargetId;
+      const segretaPickedSelf = !!(segretaHasUnrevealed && effectiveSegretaPick === segreta.id);
 
-      if (segretaInTwoTargets) {
+      if (segretaPickedSelf) {
         segreta.secretTarantulaRevealed = true;
-        dawnMessages.push('La Tarantola Segreta è stata indicata tra i due bersagli: nessuno viene morso stanotte e dalla prossima notte si sveglierà con le Tarantole!');
-        addChronicle(`[Notte ${state.cycle}] La Tarantola Segreta (${segreta.name}) viene riconosciuta dalle Tarantole: nessun attacco stanotte.`);
-      } else if (tarantulaTargetId && activeTarantulas.length > 0) {
-        let chosenTargetId = tarantulaTargetId;
+        dawnMessages.push('La Tarantola Segreta è stata indicata e scelta: nessuno viene morso stanotte e dalla prossima notte si sveglierà con le Tarantole!');
+        addChronicle(`[Notte ${state.cycle}] La Tarantola Segreta (${segreta.name}) viene pizzicata/scelta: nessun morto stanotte e da ora gioca con le Tarantole.`);
+      } else if (effectiveSegretaPick && activeTarantulas.length > 0) {
+        let chosenTargetId = effectiveSegretaPick;
         if (segretaHasUnrevealed && tarantulaTarget2Id && tarantulaTarget2Id !== tarantulaTargetId) {
-          addChronicle(`[Notte ${state.cycle}] Tarantole indicano due bersagli (${getPlayer(tarantulaTargetId)?.name || tarantulaTargetId} e ${getPlayer(tarantulaTarget2Id)?.name || tarantulaTarget2Id}); la Tarantola Segreta sceglie ${getPlayer(chosenTargetId)?.name || chosenTargetId}.`);
+          addChronicle(`[Notte ${state.cycle}] Tarantole indicano ${getPlayer(tarantulaTargetId)?.name || tarantulaTargetId} e ${getPlayer(tarantulaTarget2Id)?.name || tarantulaTarget2Id}; la Tarantola Segreta sceglie ${getPlayer(chosenTargetId)?.name || chosenTargetId}.`);
         }
         const victim = getPlayer(chosenTargetId);
         if (victim && victim.alive) {
