@@ -2056,9 +2056,9 @@
         const segretaCanChoose = segretaAlive && !segretaPlayer.secretTarantulaRevealed && canTarBite;
         let segretaScript = '';
         if (segretaFirstTimeReveal) {
-          segretaScript = `«Apra gli occhi la Tarantola Segreta. Le altre Tarantole alzino la mano mantenendo gli occhi chiusi. Abbassino le mani. Ora alzino la mano i due giocatori indicati dalle Tarantole. Tarantola Segreta, indica chi dei due vuoi mordere. Tutti chiudano gli occhi.»`;
+          segretaScript = `«Apra gli occhi la Tarantola Segreta. Le altre Tarantole alzino la mano mantenendo gli occhi chiusi. Abbassino le mani. Ora alzino la mano i due giocatori indicati dalle Tarantole. Se tra i due c'è la Tarantola Segreta, non sceglie nessuno ma capisce che dalla prossima notte si sveglierà con le Tarantole; altrimenti indica chi dei due vuoi mordere. Tutti chiudano gli occhi.»`;
         } else {
-          segretaScript = `«Apra gli occhi la Tarantola Segreta. Ora alzino la mano i due giocatori indicati dalle Tarantole. Tarantola Segreta, indica chi dei due vuoi mordere. Tutti chiudano gli occhi.»`;
+          segretaScript = `«Apra gli occhi la Tarantola Segreta. Ora alzino la mano i due giocatori indicati dalle Tarantole. Se tra i due c'è la Tarantola Segreta, non sceglie nessuno ma capisce che dalla prossima notte si sveglierà con le Tarantole; altrimenti indica chi dei due vuoi mordere. Tutti chiudano gli occhi.»`;
         }
 
         let segretaControl = '';
@@ -2070,11 +2070,16 @@
           segretaControl = `<p class="text-xs text-[#9cb0b8]">Nessuna Tarantola nota attiva o nessun bersaglio pizzicabile in questa fase: nessuna scelta disponibile.</p>`;
         } else {
           segretaControl = `
-            <label class="block text-xs font-semibold text-[#d9b982] mb-1">Scelta della Tarantola Segreta tra i due nomi indicati dalle Tarantole:</label>
-            <p class="text-[11px] text-[#f2cf8d] mb-1.5">✋ <strong>Pizzica / tocca</strong> discretamente il bersaglio scelto dalla Tarantola Segreta (e al 1° ciclo tocca le altre Tarantole perché alzino la mano ad occhi chiusi).</p>
-            <select id="night-segreta-choice" class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6]">
-              <option value="">-- Seleziona uno dei due nomi indicati --</option>
-            </select>
+            <div id="night-segreta-picked-banner" class="hidden p-3 rounded-xl bg-[#13352f] border border-[#59a896] text-xs text-[#f5ebd6] mb-2">
+              🕷️ <strong>La Tarantola Segreta è stata indicata tra i bersagli:</strong> non deve scegliere chi mordere né viene morso nessuno stanotte; dalla prossima notte si sveglierà insieme alle Tarantole.
+            </div>
+            <div id="night-segreta-choice-wrapper">
+              <label class="block text-xs font-semibold text-[#d9b982] mb-1">Scelta della Tarantola Segreta tra i due nomi indicati dalle Tarantole:</label>
+              <p class="text-[11px] text-[#f2cf8d] mb-1.5">✋ <strong>Pizzica / tocca</strong> discretamente il bersaglio scelto dalla Tarantola Segreta (e al 1° ciclo tocca le altre Tarantole perché alzino la mano ad occhi chiusi).</p>
+              <select id="night-segreta-choice" class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6]">
+                <option value="">-- Seleziona uno dei due nomi indicati --</option>
+              </select>
+            </div>
           `;
         }
 
@@ -2242,11 +2247,28 @@
 
     function syncSegretaChoiceOptions() {
       const selChoice = document.getElementById('night-segreta-choice');
+      const wrapperEl = document.getElementById('night-segreta-choice-wrapper');
+      const bannerEl = document.getElementById('night-segreta-picked-banner');
       if (!selChoice || selChoice.disabled) return;
+
       const t1Id = document.getElementById('night-tarantula-target')?.value || '';
       const t2Id = document.getElementById('night-tarantula-target-2')?.value || '';
-      const prevVal = selChoice.value;
+      const segreta = state.players.find(p => p.roleId === 'tarantola_segreta' && p.alive && !p.secretTarantulaRevealed);
+      const segretaIndicated = !!(segreta && (t1Id === segreta.id || t2Id === segreta.id));
 
+      if (segretaIndicated) {
+        selChoice.value = '';
+        selChoice.disabled = true;
+        if (wrapperEl) wrapperEl.classList.add('hidden');
+        if (bannerEl) bannerEl.classList.remove('hidden');
+        return;
+      }
+
+      selChoice.disabled = false;
+      if (wrapperEl) wrapperEl.classList.remove('hidden');
+      if (bannerEl) bannerEl.classList.add('hidden');
+
+      const prevVal = selChoice.value;
       const ids = [t1Id, t2Id].filter((v, idx, arr) => v && arr.indexOf(v) === idx);
       let htmlOpts = `<option value="">-- Seleziona uno dei due nomi indicati --</option>`;
       ids.forEach(pid => {
@@ -2329,7 +2351,8 @@
           } else if (tarantulaTargetId === tarantulaTarget2Id) {
             return { ok: false, message: 'Errore Tarantole: i due giocatori indicati devono essere sempre distinti (non puoi selezionare lo stesso giocatore due volte).' };
           }
-          if (tarantulaTargetId && tarantulaTarget2Id && tarantulaTargetId !== tarantulaTarget2Id) {
+          const segretaIsIndicated = !!(segreta && (tarantulaTargetId === segreta.id || tarantulaTarget2Id === segreta.id));
+          if (!segretaIsIndicated && tarantulaTargetId && tarantulaTarget2Id && tarantulaTargetId !== tarantulaTarget2Id) {
             if (!segretaChoiceId) {
               missing.push('seleziona la scelta della Tarantola Segreta tra i due giocatori indicati');
             } else if (segretaChoiceId !== tarantulaTargetId && segretaChoiceId !== tarantulaTarget2Id) {
@@ -2428,10 +2451,10 @@
       );
       const level = state.level;
       const segretaHasUnrevealed = !!(level >= 3 && segreta && !segreta.secretTarantulaRevealed && activeTarantulas.length > 0);
+      const segretaPickedSelf = !!(segretaHasUnrevealed && (tarantulaTargetId === segreta.id || tarantulaTarget2Id === segreta.id));
       const effectiveSegretaPick = segretaHasUnrevealed
-        ? (segretaChoiceId || tarantulaTargetId)
+        ? (segretaPickedSelf ? '' : (segretaChoiceId || tarantulaTargetId))
         : tarantulaTargetId;
-      const segretaPickedSelf = !!(segretaHasUnrevealed && effectiveSegretaPick === segreta.id);
 
       if (segretaPickedSelf) {
         segreta.secretTarantulaRevealed = true;
