@@ -584,6 +584,24 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL: ANNUNCIO FINE INDAGINE ==================== -->
+  <div id="modal-indagine" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="card-panel rounded-2xl max-w-xl w-full p-5 sm:p-6 shadow-2xl border-2 border-[#d9b982]">
+      <div class="parchment-note rounded-xl px-4 py-3 mb-4">
+        <span class="text-[11px] font-bold uppercase tracking-widest text-[#8e231c]">🔍 Fine Fase Indagine • Ciclo <span id="indagine-modal-cycle">2</span></span>
+        <h3 class="font-display text-2xl sm:text-3xl font-bold text-[#1f1814] leading-tight mt-0.5">Dichiarazione Candidati & Passaggio Fase</h3>
+      </div>
+      <div id="indagine-modal-headline" class="p-4 rounded-xl border-2 mb-4 text-center"></div>
+      <div id="indagine-modal-messages" class="space-y-2.5 text-sm sm:text-base text-[#f5ebd6] mb-6 leading-relaxed"></div>
+      <div class="flex justify-end">
+        <button id="indagine-modal-confirm-btn" type="button" onclick="closeIndagineModal()"
+          class="w-full sm:w-auto px-6 py-3 rounded-xl font-display font-bold text-lg tracking-wider bg-[#8e231c] hover:bg-[#a62b23] text-[#f5ebd6] shadow-lg border-2 border-[#efe3cc]/80 transition">
+          CONFERMA E PROSEGUI →
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== MODAL: ANNUNCIO DEL BALLOTTAGGIO ==================== -->
   <div id="modal-ballot" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="card-panel rounded-2xl max-w-xl w-full p-5 sm:p-6 shadow-2xl border-2 border-[#d9b982]">
@@ -870,6 +888,37 @@
         el.classList.add('opacity-0');
         setTimeout(() => el.remove(), 300);
       }, 3800);
+    }
+
+    function openIndagineModal(messages, cycleNum, verdictInfo, btnLabel) {
+      const modal = document.getElementById('modal-indagine');
+      const cycleEl = document.getElementById('indagine-modal-cycle');
+      const headEl = document.getElementById('indagine-modal-headline');
+      const listEl = document.getElementById('indagine-modal-messages');
+      const btnEl = document.getElementById('indagine-modal-confirm-btn');
+      if (!modal || !listEl) return;
+      if (cycleEl) cycleEl.textContent = String(cycleNum);
+      if (btnEl && btnLabel) btnEl.textContent = btnLabel;
+
+      if (headEl && verdictInfo) {
+        if (verdictInfo.isSkipped) {
+          headEl.className = 'p-4 rounded-xl border-2 mb-4 text-center bg-[#282214] border-[#d9b982] text-[#f5ebd6]';
+          headEl.innerHTML = `<div class="text-xs font-bold uppercase tracking-widest text-[#e2c285] mb-1">Esito Indagine</div><div class="font-display text-2xl sm:text-3xl font-bold text-[#efe3cc]">⚡ BALLOTTAGGIO SALTATO</div><div class="text-xs text-[#d6c9b2] mt-1">${escapeHtml(verdictInfo.subtitle || '')}</div>`;
+        } else {
+          headEl.className = 'p-4 rounded-xl border-2 mb-4 text-center bg-[#102933] border-[#69a6ba] text-[#f5ebd6]';
+          headEl.innerHTML = `<div class="text-xs font-bold uppercase tracking-widest text-[#9ad0db] mb-1">Candidati al Ballottaggio</div><div class="font-display text-2xl sm:text-3xl font-bold text-[#f5ebd6]">⚖️ ${escapeHtml(verdictInfo.candALabel || '')} & ${escapeHtml(verdictInfo.candBLabel || '')}</div><div class="text-xs text-[#cbbda4] mt-1">${escapeHtml(verdictInfo.subtitle || '')}</div>`;
+        }
+      }
+
+      listEl.innerHTML = (messages || []).map(m =>
+        `<div class="p-3.5 rounded-xl bg-[#0b171d] border border-[#3c5660] text-[#f5ebd6]">${escapeHtml(m)}</div>`
+      ).join('');
+      modal.classList.remove('hidden');
+    }
+
+    function closeIndagineModal() {
+      const modal = document.getElementById('modal-indagine');
+      if (modal) modal.classList.add('hidden');
     }
 
     function openBallotModal(messages, cycleNum, verdictInfo) {
@@ -1425,9 +1474,16 @@
         if (vFirst === vSecond || tiedAtSecond.length > 1) {
           pushUndoSnapshot();
           state.phase = 'tarantismo';
-          addChronicle('Nomina Ballottaggio saltata per parità senza alcun laurieddru eliminato. Si passa al Tarantismo.');
+          const skipMsg = 'Nomina Ballottaggio saltata per parità senza alcun laurieddru eliminato. Si passa al Tarantismo.';
+          addChronicle(skipMsg);
           saveState();
           renderAll();
+          openIndagineModal(
+            ['Nessun candidato ammesso al Ballottaggio per parità in assenza di laurieddri eliminati.'],
+            state.cycle,
+            { isSkipped: true, subtitle: 'Si passa direttamente alla Fase Tarantismo.' },
+            'CONFERMA E PASSA AL TARANTISMO →'
+          );
           return;
         }
       }
@@ -1444,9 +1500,27 @@
         replacedBoost: {}
       };
       state.phase = 'ballottaggio';
-      addChronicle(`Candidati al Ballottaggio (Ciclo ${state.cycle}): ${sorted[0].name} e ${sorted[1].name}.`);
+      const cA = sorted[0];
+      const cB = sorted[1];
+      const vACount = voteMap[cA.id] || 0;
+      const vBCount = voteMap[cB.id] || 0;
+      addChronicle(`Candidati al Ballottaggio (Ciclo ${state.cycle}): ${cA.name} e ${cB.name}.`);
       saveState();
       renderAll();
+      openIndagineModal(
+        [
+          `I due candidati più votati che accedono al Ballottaggio sono ${cA.name} (${vACount} voti) e ${cB.name} (${vBCount} voti).`,
+          'I due candidati possono ora preparare le arringhe e giocare eventuali carte Pizzica o Difendi.'
+        ],
+        state.cycle,
+        {
+          isSkipped: false,
+          candALabel: cA.name,
+          candBLabel: cB.name,
+          subtitle: `Voti ottenuti: ${cA.name} (${vACount}) • ${cB.name} (${vBCount})`
+        },
+        'CONFERMA E PASSA AL BALLOTTAGGIO →'
+      );
     }
 
     function skipFirstBallottaggio() {
@@ -1455,6 +1529,15 @@
       addChronicle('Fine Fase Indagine (Ciclo 1): Ballottaggio saltato. Inizia la Fase Tarantismo.');
       saveState();
       renderAll();
+      openIndagineModal(
+        [
+          'Nel 1° Ciclo di gioco la Fase Ballottaggio non si svolge.',
+          'Monteruga chiude gli occhi e passa direttamente alla prima Fase Tarantismo.'
+        ],
+        state.cycle,
+        { isSkipped: true, subtitle: '1° Ciclo • Passaggio diretto alla Fase Tarantismo' },
+        'CONFERMA E PASSA AL TARANTISMO →'
+      );
     }
 
     // ==================== BALLOTTAGGIO PHASE & VOTE VALIDATION ====================
