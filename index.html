@@ -584,6 +584,23 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL: ANNUNCIO DELL'ALBA ==================== -->
+  <div id="modal-dawn" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="card-panel rounded-2xl max-w-xl w-full p-5 sm:p-6 shadow-2xl border-2 border-[#d9b982]">
+      <div class="parchment-note rounded-xl px-4 py-3 mb-4">
+        <span class="text-[11px] font-bold uppercase tracking-widest text-[#8e231c]">☀️ Risveglio a Monteruga • Ciclo <span id="dawn-modal-cycle">2</span></span>
+        <h3 class="font-display text-2xl sm:text-3xl font-bold text-[#1f1814] leading-tight mt-0.5">Annuncio dell'Alba</h3>
+      </div>
+      <div id="dawn-modal-messages" class="space-y-2.5 text-sm sm:text-base text-[#f5ebd6] mb-6 leading-relaxed"></div>
+      <div class="flex justify-end">
+        <button type="button" onclick="closeDawnModal()"
+          class="w-full sm:w-auto px-6 py-3 rounded-xl font-display font-bold text-lg tracking-wider bg-[#8e231c] hover:bg-[#a62b23] text-[#f5ebd6] shadow-lg border-2 border-[#efe3cc]/80 transition">
+          PROSEGUI CON LA FASE INDAGINE →
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== MODAL: CUSTOM CONFIRMATION ==================== -->
   <div id="modal-confirm" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="card-panel rounded-2xl max-w-md w-full p-5 shadow-2xl border-[#8e231c]">
@@ -761,6 +778,7 @@
     let undoStack = [];
     let timerSeconds = 300;
     let timerInterval = null;
+    let lastRenderedViewKey = null;
 
     // ==================== PERSISTENCE & UNDO ====================
     function saveState() {
@@ -834,6 +852,23 @@
         el.classList.add('opacity-0');
         setTimeout(() => el.remove(), 300);
       }, 3800);
+    }
+
+    function openDawnModal(messages, nextCycle) {
+      const modal = document.getElementById('modal-dawn');
+      const cycleEl = document.getElementById('dawn-modal-cycle');
+      const listEl = document.getElementById('dawn-modal-messages');
+      if (!modal || !listEl) return;
+      if (cycleEl) cycleEl.textContent = String(nextCycle);
+      listEl.innerHTML = messages.map(m =>
+        `<div class="p-3.5 rounded-xl bg-[#0b171d] border border-[#3c5660] text-[#f5ebd6]">${escapeHtml(m)}</div>`
+      ).join('');
+      modal.classList.remove('hidden');
+    }
+
+    function closeDawnModal() {
+      const modal = document.getElementById('modal-dawn');
+      if (modal) modal.classList.add('hidden');
     }
 
     function openConfirmModal(title, message, onConfirm) {
@@ -2090,7 +2125,7 @@
       resetTimer();
       saveState();
       renderAll();
-      showToast(dawnMessages.join(' '), 'info');
+      openDawnModal(dawnMessages, state.cycle);
     }
 
     // ==================== VICTORY & SCORING (REGOLAMENTO v7) ====================
@@ -2303,6 +2338,12 @@
         pTar.classList.remove('hidden');
         renderTarantismoPhase();
       }
+
+      const viewKey = `${state.screen}|${state.phase}|${state.cycle}|${state.level}|${state.campaignGameNumber}`;
+      if (lastRenderedViewKey !== null && lastRenderedViewKey !== viewKey) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      lastRenderedViewKey = viewKey;
 
       renderSidebar();
       updateUndoUI();
