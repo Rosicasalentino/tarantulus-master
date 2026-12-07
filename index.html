@@ -1948,7 +1948,11 @@
 
     // ==================== TARANTISMO (FIXED NIGHT SCRIPT - REGOLAMENTO v7) ====================
     function getTarantulaBiteablePlayers(alivePlayers) {
-      return alivePlayers.filter(p => p.faction !== 'Lycosa Tarantula');
+      // Le Tarantole indicano tra i giocatori vivi non appartenenti alle Tarantole note;
+      // se la Tarantola Segreta è viva e non ancora scoperta, può essere indicata come bersaglio
+      return alivePlayers.filter(
+        p => p.faction !== 'Lycosa Tarantula' || (p.roleId === 'tarantola_segreta' && !p.secretTarantulaRevealed)
+      );
     }
 
     function renderTarantismoPhase() {
@@ -2309,17 +2313,19 @@
       const missing = [];
       if (canTarBite) {
         const t1Obj = getPlayer(tarantulaTargetId);
+        const t1IsUnrevealedSegreta = !!(t1Obj && t1Obj.roleId === 'tarantola_segreta' && !t1Obj.secretTarantulaRevealed);
         if (!tarantulaTargetId) {
           missing.push('seleziona il 1° giocatore indicato da pizzicare per le Tarantole');
-        } else if (t1Obj && t1Obj.faction === 'Lycosa Tarantula') {
-          return { ok: false, message: 'Errore Tarantole: non puoi selezionare una Tarantola come bersaglio da pizzicare.' };
+        } else if (t1Obj && t1Obj.faction === 'Lycosa Tarantula' && !t1IsUnrevealedSegreta) {
+          return { ok: false, message: 'Errore Tarantole: non puoi selezionare una Tarantola nota come bersaglio da pizzicare.' };
         }
         if (level >= 3 && segretaUnrevealed && biteableTargets.length >= 2) {
           const t2Obj = getPlayer(tarantulaTarget2Id);
+          const t2IsUnrevealedSegreta = !!(t2Obj && t2Obj.roleId === 'tarantola_segreta' && !t2Obj.secretTarantulaRevealed);
           if (!tarantulaTarget2Id) {
             missing.push('seleziona il 2° giocatore indicato dalle Tarantole (Tarantola Segreta non ancora scoperta)');
-          } else if (t2Obj && t2Obj.faction === 'Lycosa Tarantula') {
-            return { ok: false, message: 'Errore Tarantole: non puoi selezionare una Tarantola come bersaglio da pizzicare.' };
+          } else if (t2Obj && t2Obj.faction === 'Lycosa Tarantula' && !t2IsUnrevealedSegreta) {
+            return { ok: false, message: 'Errore Tarantole: non puoi selezionare una Tarantola nota come bersaglio da pizzicare.' };
           } else if (tarantulaTargetId === tarantulaTarget2Id) {
             return { ok: false, message: 'Errore Tarantole: i due giocatori indicati devono essere sempre distinti (non puoi selezionare lo stesso giocatore due volte).' };
           }
