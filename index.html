@@ -2420,6 +2420,16 @@
         finalizeGame('Paesani', 'Tutte le Tarantole sono state eliminate! Vincono i Paesani di Monteruga.');
         return true;
       }
+
+      // Se l'unica Tarantola viva è una Tarantola Segreta non ancora scoperta, non può agire né far scattare la vittoria delle Tarantole
+      const knownTarantulasAlive = activeTarantulas.filter(
+        p => p.roleId !== 'tarantola_segreta' || p.secretTarantulaRevealed
+      );
+      if (knownTarantulasAlive.length === 0 && paesaniAlive.length > 0) {
+        finalizeGame('Paesani', 'Non restano Tarantole note in grado di agire (l'unica Tarantola Segreta viva non è stata scoperta)! Vincono i Paesani di Monteruga.');
+        return true;
+      }
+
       if (activeTarantulas.length >= paesaniAlive.length) {
         finalizeGame('Lycosa Tarantula', 'Le Tarantole hanno raggiunto o superato il numero dei Paesani ancora in gioco! Vincono le Tarantole.');
         return true;
