@@ -1984,7 +1984,98 @@
       `).join('');
     }
 
+    function validateTarantismoInputs() {
+      const level = state.level;
+      const alivePlayers = state.players.filter(p => p.alive);
+      const deadPlayers = state.players.filter(p => !p.alive);
+      const activeTarantulas = state.players.filter(p => p.faction === 'Lycosa Tarantula' && p.alive);
+      const hasActiveTarantulas = activeTarantulas.length > 0;
+      const segreta = state.players.find(p => p.roleId === 'tarantola_segreta' && p.alive);
+      const segretaUnrevealed = !!(hasActiveTarantulas && segreta && !segreta.secretTarantulaRevealed);
+
+      const tarantulaTargetId = document.getElementById('night-tarantula-target')?.value || '';
+      const tarantulaTarget2Id = document.getElementById('night-tarantula-target-2')?.value || '';
+      const tamburellistaTargetId = document.getElementById('night-tamburellista-target')?.value || '';
+      const macaraTargetId = document.getElementById('night-macara-target')?.value || '';
+      const sacristanuTargetId = document.getElementById('night-sacristanu-target')?.value || '';
+      const laurieddriVisitId = document.getElementById('night-laurieddri-visit')?.value || '';
+      const tabacchinaInspectId = document.getElementById('night-tabacchina-inspect')?.value || '';
+
+      const sacristanu = state.players.find(p => p.roleId === 'sacristanu');
+      const sacAlive = !!(sacristanu && sacristanu.alive);
+      const alreadyBlessed = sacristanu ? sacristanu.sacristanuBlessedIds : [];
+      const sacTargets = sacAlive
+        ? alivePlayers.filter(p => p.id !== sacristanu.id && !alreadyBlessed.includes(p.id))
+        : [];
+      const sacCanAct = sacAlive && sacTargets.length > 0;
+
+      const violinista = state.players.find(p => p.roleId === 'violinista');
+      const violAlive = !!(violinista && violinista.alive);
+      const canLaurieddriAct = violAlive && deadPlayers.length > 0;
+
+      const tamburellista = state.players.find(p => p.roleId === 'tamburellista');
+      const tambAlive = !!(tamburellista && tamburellista.alive);
+      const tambTargets = tambAlive ? alivePlayers.filter(p => p.id !== tamburellista.id) : [];
+      const tambCanAct = tambAlive && tambTargets.length > 0;
+
+      const macara = state.players.find(p => p.roleId === 'macara');
+      const macAlive = !!(macara && macara.alive);
+      const macTargets = macAlive ? alivePlayers.filter(p => p.id !== macara.id) : [];
+      const macCanAct = macAlive && macTargets.length > 0;
+
+      const savedTabacchine = state.players.filter(p => p.alive && p.isTabacchina && p.tabacchinaSavedCanInspect);
+      const canTabInspect = savedTabacchine.length > 0 && deadPlayers.length > 0;
+      const mescia = state.players.find(p => p.roleId === 'mescia');
+      const massaru = state.players.find(p => p.roleId === 'massaru');
+      const mesciaCanAct = !!(level >= 2 && mescia && mescia.alive && massaru && massaru.alive && state.cycle === 1);
+
+      const missing = [];
+      if (hasActiveTarantulas) {
+        if (!tarantulaTargetId) {
+          missing.push('seleziona il bersaglio da pizzicare per le Tarantole');
+        }
+        if (level >= 3 && segretaUnrevealed) {
+          if (!tarantulaTarget2Id) {
+            missing.push('seleziona il 2° giocatore indicato dalle Tarantole (Tarantola Segreta non ancora scoperta)');
+          } else if (tarantulaTargetId === tarantulaTarget2Id) {
+            return { ok: false, message: 'Errore Tarantole: i due giocatori indicati devono essere sempre distinti (non puoi selezionare lo stesso giocatore due volte).' };
+          }
+        }
+      }
+      if (level >= 3 && sacCanAct && !sacristanuTargetId) {
+        missing.push('seleziona la persona benedetta da Lu Sacristanu');
+      }
+      if (level >= 3 && canLaurieddriAct && !laurieddriVisitId) {
+        missing.push('seleziona il giocatore visitato dai Laurieddri e dal Violinista');
+      }
+      if (tambCanAct && !tamburellistaTargetId) {
+        missing.push('seleziona il giocatore protetto dal Tamburellista');
+      }
+      if (macCanAct && !macaraTargetId) {
+        missing.push('seleziona il giocatore indagato dalla Macara');
+      }
+      if (canTabInspect && !tabacchinaInspectId) {
+        missing.push('seleziona il laurieddru controllato dalla Tabacchina salvata');
+      }
+
+      if (missing.length > 0) {
+        const anyChosen = !!(tarantulaTargetId || tarantulaTarget2Id || tamburellistaTargetId || macaraTargetId || sacristanuTargetId || laurieddriVisitId || tabacchinaInspectId || mesciaCanAct);
+        if (!anyChosen) {
+          return { ok: false, message: 'Inserimento incompleto: non hai ancora compilato le azioni della Fase Tarantismo (' + missing.join('; ') + ').' };
+        }
+        return { ok: false, message: 'Inserimento incompleto nella Fase Tarantismo: ' + missing.join('; ') + '.' };
+      }
+
+      return { ok: true, message: '' };
+    }
+
     function resolveTarantismo() {
+      const check = validateTarantismoInputs();
+      if (!check.ok) {
+        showToast(check.message, 'error');
+        return;
+      }
+
       pushUndoSnapshot();
 
       const tarantulaTargetId = document.getElementById('night-tarantula-target')?.value || '';
