@@ -586,16 +586,17 @@
 
   <!-- ==================== MODAL: ANNUNCIO DEL BALLOTTAGGIO ==================== -->
   <div id="modal-ballot" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="card-panel rounded-2xl max-w-xl w-full p-5 sm:p-6 shadow-2xl border-2 border-[#8e231c]">
+    <div class="card-panel rounded-2xl max-w-xl w-full p-5 sm:p-6 shadow-2xl border-2 border-[#d9b982]">
       <div class="parchment-note rounded-xl px-4 py-3 mb-4">
-        <span class="text-[11px] font-bold uppercase tracking-widest text-[#8e231c]">⚖️ Esito del Ballottaggio • Ciclo <span id="ballot-modal-cycle">2</span></span>
-        <h3 class="font-display text-2xl sm:text-3xl font-bold text-[#1f1814] leading-tight mt-0.5">Annuncio del Ballottaggio</h3>
+        <span class="text-[11px] font-bold uppercase tracking-widest text-[#8e231c]">⚖️ Fine Fase Ballottaggio • Ciclo <span id="ballot-modal-cycle">2</span></span>
+        <h3 class="font-display text-2xl sm:text-3xl font-bold text-[#1f1814] leading-tight mt-0.5">Dichiarazione Esito Ballottaggio</h3>
       </div>
+      <div id="ballot-modal-headline" class="p-4 rounded-xl border-2 mb-4 text-center"></div>
       <div id="ballot-modal-messages" class="space-y-2.5 text-sm sm:text-base text-[#f5ebd6] mb-6 leading-relaxed"></div>
       <div class="flex justify-end">
         <button type="button" onclick="closeBallotModal()"
           class="w-full sm:w-auto px-6 py-3 rounded-xl font-display font-bold text-lg tracking-wider bg-[#8e231c] hover:bg-[#a62b23] text-[#f5ebd6] shadow-lg border-2 border-[#efe3cc]/80 transition">
-          PROSEGUI CON LA FASE TARANTISMO →
+          CONFERMA ESITO E PASSA AL TARANTISMO →
         </button>
       </div>
     </div>
@@ -871,12 +872,24 @@
       }, 3800);
     }
 
-    function openBallotModal(messages, cycleNum) {
+    function openBallotModal(messages, cycleNum, verdictInfo) {
       const modal = document.getElementById('modal-ballot');
       const cycleEl = document.getElementById('ballot-modal-cycle');
+      const headEl = document.getElementById('ballot-modal-headline');
       const listEl = document.getElementById('ballot-modal-messages');
       if (!modal || !listEl) return;
       if (cycleEl) cycleEl.textContent = String(cycleNum);
+
+      if (headEl && verdictInfo) {
+        if (verdictInfo.isTie) {
+          headEl.className = 'p-4 rounded-xl border-2 mb-4 text-center bg-[#282214] border-[#d9b982] text-[#f5ebd6]';
+          headEl.innerHTML = `<div class="text-xs font-bold uppercase tracking-widest text-[#e2c285] mb-1">Esito Ufficiale</div><div class="font-display text-2xl sm:text-3xl font-bold text-[#efe3cc]">🤝 PAREGGIO NEL BALLOTTAGGIO</div><div class="text-xs text-[#d6c9b2] mt-1">${escapeHtml(verdictInfo.subtitle || '')}</div>`;
+        } else {
+          headEl.className = 'p-4 rounded-xl border-2 mb-4 text-center bg-[#123029] border-[#59a896] text-[#f5ebd6]';
+          headEl.innerHTML = `<div class="text-xs font-bold uppercase tracking-widest text-[#7fd1ae] mb-1">Esito Ufficiale</div><div class="font-display text-2xl sm:text-3xl font-bold text-[#f5ebd6]">🏆 VINCITORE: ${escapeHtml(verdictInfo.winnerName || '')}</div><div class="text-xs text-[#cbbda4] mt-1">${escapeHtml(verdictInfo.subtitle || '')}</div>`;
+        }
+      }
+
       listEl.innerHTML = messages.map(m => {
         const isDeath = m.includes('eliminato') || m.includes('muore') || m.includes('trascinata');
         const boxCls = isDeath
@@ -1764,7 +1777,10 @@
         state.phase = 'tarantismo';
         saveState();
         renderAll();
-        openBallotModal(ballotNotices, state.cycle);
+        openBallotModal(ballotNotices, state.cycle, {
+          isTie: true,
+          subtitle: `Parità ${vA} - ${vB}: nessun eliminato, entrambi restano in gioco.`
+        });
         return;
       }
 
@@ -1836,7 +1852,14 @@
       saveState();
       renderAll();
       if (ballotNotices.length > 0) {
-        openBallotModal(ballotNotices, state.cycle);
+        const elimLabel = state.ballot.extraLifeIds.includes(loser.id)
+          ? `${loser.name} resta vivo (#05 Una Vita in Più)`
+          : `${loser.name} eliminato (${vA} - ${vB})`;
+        openBallotModal(ballotNotices, state.cycle, {
+          isTie: false,
+          winnerName: winner.name,
+          subtitle: elimLabel
+        });
       }
     }
 
