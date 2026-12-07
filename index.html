@@ -2155,35 +2155,35 @@
 
       const savedTabacchine = state.players.filter(p => p.alive && p.isTabacchina && p.tabacchinaSavedCanInspect);
       const canTabInspect = savedTabacchine.length > 0 && deadPlayers.length > 0;
-      blocks.push({
-        title: `${level >= 3 ? '6' : '4'}. Tabacchine Salvate dal Tamburellista`,
-        active: canTabInspect,
-        statusText: canTabInspect
-          ? `Abilitate stanotte: ${savedTabacchine.map(t => t.name).join(', ')}`
-          : 'Nessuna Tabacchina salvata o nessun laurieddru (recita e attendi 5 sec)',
-        script: `«Ogni Tabacchina che è stata salvata dal Tamburellista in una fase Tarantismo precedente e che è ancora in vita, apra gli occhi e mi indichi un laurieddru di cui vuole conoscere la fazione. Ogni Tabacchina può utilizzare questa possibilità una volta in questa fase. Tabacchina, chiuda gli occhi.»`,
-        controlHtml: canTabInspect ? `
-          <label class="block text-xs font-semibold text-[#d9b982] mb-1">Laurieddru controllato dalla Tabacchina salvata:</label>
-          <p class="text-[11px] text-[#f2cf8d] mb-1.5">✋ <strong>Pizzica / tocca</strong> discretamente il laurieddru indicato e mostra silenziosamente la fazione alla Tabacchina.</p>
-          <select id="night-tabacchina-inspect" class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6]">
-            <option value="">-- Nessuna indagine --</option>
-            ${deadPlayers.map(p => `<option value="${p.id}">${escapeHtml(p.name)} → Fazione: ${p.faction}</option>`).join('')}
-          </select>
-        ` : `<p class="text-xs text-[#9cb0b8]">Mostra silenziosamente la fazione del laurieddru indicato alla Tabacchina abilitata.</p>`
-      });
+      if (deadPlayers.length > 0) {
+        blocks.push({
+          title: `${level >= 3 ? '6' : '4'}. Tabacchine Salvate dal Tamburellista`,
+          active: canTabInspect,
+          statusText: canTabInspect
+            ? `Abilitate stanotte: ${savedTabacchine.map(t => t.name).join(', ')}`
+            : 'Nessuna Tabacchina salvata (recita e attendi 5 sec)',
+          script: `«Ogni Tabacchina che è stata salvata dal Tamburellista in una fase Tarantismo precedente e che è ancora in vita, apra gli occhi e mi indichi un laurieddru di cui vuole conoscere la fazione. Ogni Tabacchina può utilizzare questa possibilità una volta in questa fase. Tabacchina, chiuda gli occhi.»`,
+          controlHtml: canTabInspect ? `
+            <label class="block text-xs font-semibold text-[#d9b982] mb-1">Laurieddru controllato dalla Tabacchina salvata:</label>
+            <p class="text-[11px] text-[#f2cf8d] mb-1.5">✋ <strong>Pizzica / tocca</strong> discretamente il laurieddru indicato e mostra silenziosamente la fazione alla Tabacchina.</p>
+            <select id="night-tabacchina-inspect" class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6]">
+              <option value="">-- Nessuna indagine --</option>
+              ${deadPlayers.map(p => `<option value="${p.id}">${escapeHtml(p.name)} → Fazione: ${p.faction}</option>`).join('')}
+            </select>
+          ` : `<p class="text-xs text-[#9cb0b8]">Mostra silenziosamente la fazione del laurieddru indicato alla Tabacchina abilitata.</p>`
+        });
+      }
 
-      if (level >= 2) {
+      if (level >= 2 && state.cycle === 1) {
         const mescia = state.players.find(p => p.roleId === 'mescia');
         const massaru = state.players.find(p => p.roleId === 'massaru');
-        const mesciaCanAct = !!(mescia && mescia.alive && massaru && massaru.alive && state.cycle === 1);
+        const mesciaCanAct = !!(mescia && mescia.alive && massaru && massaru.alive);
         blocks.push({
           title: `${level >= 3 ? '7' : '5'}. Mescia – Dorina & Massaru – Don Mario`,
           active: mesciaCanAct,
           statusText: mesciaCanAct
             ? `1° Tarantismo: Mescia (${mescia.name}) riconosce Lu Massaru (${massaru.name})`
-            : (state.cycle === 1
-                ? 'Ruolo assente o laurieddru (recita e attendi 5 sec)'
-                : 'Riconoscimento già avvenuto al 1° Tarantismo (recita e attendi 5 sec)'),
+            : 'Ruolo assente o laurieddru (recita e attendi 5 sec)',
           script: `«Apra gli occhi la Mescia. Lu massaru alzi la mano mantenendo gli occhi chiusi. Mescia, chiuda gli occhi. Lu massaru abbassi la mano.»`,
           controlHtml: `<p class="text-xs text-[#9cb0b8]">La Mescia riconosce Lu Massaru; Lu Massaru non riconosce lei.</p>`
         });
