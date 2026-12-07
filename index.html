@@ -1870,7 +1870,7 @@
           script: `«Apra gli occhi lu Sacristanu di Galatina e mi indichi chi desidera benedire. Sacristanu, chiuda gli occhi.»`,
           controlHtml: `
             <label class="block text-xs font-semibold text-[#d9b982] mb-1">Persona benedetta (diversa ogni turno, non se stesso; se benedice una Tarantola muore; finché vivo né lui né le Tabacchine - esclusa La Tarantata - muoiono di notte):</label>
-            ${sacCanAct ? `<p class="text-[11px] text-[#f2cf8d] mb-1.5">✋ <strong>Pizzica / tocca</strong> discretamente la persona scelta da Lu Sacristanu per la benedizione.</p>` : ''}`
+            ${sacCanAct ? `<p class="text-[11px] text-[#f2cf8d] mb-1.5">✋ <strong>Pizzica / tocca</strong> discretamente la persona scelta da Lu Sacristanu per la benedizione.</p>` : ''}
             <select id="night-sacristanu-target" ${!sacCanAct ? 'disabled' : ''} class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6] disabled:opacity-40 disabled:cursor-not-allowed">
               <option value="">${!sacCanAct ? '-- Ruolo assente o laurieddru (nessuna azione) --' : '-- Nessuna benedizione --'}</option>
               ${sacCanAct ? sacTargets.map(p => `<option value="${p.id}">${escapeHtml(p.name)} (${p.roleName})</option>`).join('') : ''}
@@ -1890,7 +1890,7 @@
           script: `«Aprano gli occhi i laurieddri. Se il Violinista è in vita, alzi la mano mantenendo gli occhi chiusi. Laurieddri, solo se il violinista è in vita, scegliete concordemente una persona da visitare. Laurieddri, chiudete gli occhi.»`,
           controlHtml: `
             <label class="block text-xs font-semibold text-[#d9b982] mb-1">Giocatore vivo visitato dai Laurieddri (annulla l'attacco delle Tarantole su di lui):</label>
-            ${canLaurieddriAct ? `<p class="text-[11px] text-[#f2cf8d] mb-1.5">✋ <strong>Pizzica / tocca</strong> discretamente il giocatore vivo visitato dai Laurieddri (e tocca il Violinista se alza la mano).</p>` : ''}`
+            ${canLaurieddriAct ? `<p class="text-[11px] text-[#f2cf8d] mb-1.5">✋ <strong>Pizzica / tocca</strong> discretamente il giocatore vivo visitato dai Laurieddri (e tocca il Violinista se alza la mano).</p>` : ''}
             <select id="night-laurieddri-visit" ${!canLaurieddriAct ? 'disabled' : ''} class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6] disabled:opacity-40 disabled:cursor-not-allowed">
               <option value="">${!canLaurieddriAct ? '-- Ruolo assente/laurieddru o nessun laurieddru (nessuna azione) --' : '-- Nessuna visita --'}</option>
               ${canLaurieddriAct ? alivePlayers.map(p => `<option value="${p.id}">${escapeHtml(p.name)}</option>`).join('') : ''}
@@ -1991,7 +1991,7 @@
           script: `«Aprano gli occhi le Tarantole. Riconoscetevi e indicate un cittadino da pizzicare. Tarantole, chiudete gli occhi.»`,
           controlHtml: `
             <label class="block text-xs font-semibold text-[#d9b982] mb-1">Cittadino scelto da pizzicare (escluse le Tarantole; +2/+1 pt al 1° turno se Tamburellista):</label>
-            ${canTarAct ? `<p class="text-[11px] text-[#f2cf8d] mb-1.5">✋ <strong>Pizzica / tocca</strong> discretamente il giocatore indicato dalle Tarantole.</p>` : ''}`
+            ${canTarBite ? `<p class="text-[11px] text-[#f2cf8d] mb-1.5">✋ <strong>Pizzica / tocca</strong> discretamente il giocatore indicato dalle Tarantole.</p>` : ''}
             <select id="night-tarantula-target" ${!canTarBite ? 'disabled' : ''} class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6] disabled:opacity-40 disabled:cursor-not-allowed">
               <option value="">${!canTarBite ? '-- Ruolo assente o laurieddru (nessuna azione) --' : '-- Seleziona vittima --'}</option>
               ${canTarBite ? biteableTargets.map(p => `<option value="${p.id}">${escapeHtml(p.name)} (${p.roleName})</option>`).join('') : ''}
@@ -2011,7 +2011,7 @@
         script: `«Apra gli occhi il Tamburellista e mi indichi a chi vuole suonare la sua pizzica questa sera. Tamburellista, chiuda gli occhi.»`,
         controlHtml: `
           <label class="block text-xs font-semibold text-[#d9b982] mb-1">Giocatore protetto (non può proteggere se stesso; +2 pt se salva una Tabacchina):</label>
-          ${tambCanAct ? `<p class="text-[11px] text-[#f2cf8d] mb-1.5">✋ <strong>Pizzica / tocca</strong> discretamente il giocatore protetto dal Tamburellista.</p>` : ''}`
+          ${tambCanAct ? `<p class="text-[11px] text-[#f2cf8d] mb-1.5">✋ <strong>Pizzica / tocca</strong> discretamente il giocatore protetto dal Tamburellista.</p>` : ''}
           <select id="night-tamburellista-target" ${!tambCanAct ? 'disabled' : ''} class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6] disabled:opacity-40 disabled:cursor-not-allowed">
             <option value="">${!tambCanAct ? '-- Ruolo assente o laurieddru (nessuna azione) --' : '-- Nessuno --'}</option>
             ${tambCanAct ? tambTargets.map(p => `<option value="${p.id}">${escapeHtml(p.name)} (${p.roleName})</option>`).join('') : ''}
@@ -2030,7 +2030,7 @@
         script: `«Apra gli occhi la Macara e mi indichi di quale giocatore vuole conoscere l'anima. Macara, chiuda gli occhi.»`,
         controlHtml: `
           <label class="block text-xs font-semibold text-[#d9b982] mb-1">Giocatore indagato dalla Macara (mostra Pura o Dannata):</label>
-          ${macCanAct ? `<p class="text-[11px] text-[#f2cf8d] mb-1.5">✋ <strong>Pizzica / tocca</strong> discretamente il giocatore indagato dalla Macara (e fai cenno Pura/Dannata alla Macara).</p>` : ''}`
+          ${macCanAct ? `<p class="text-[11px] text-[#f2cf8d] mb-1.5">✋ <strong>Pizzica / tocca</strong> discretamente il giocatore indagato dalla Macara (e fai cenno Pura/Dannata alla Macara).</p>` : ''}
           <select id="night-macara-target" ${!macCanAct ? 'disabled' : ''} class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6] disabled:opacity-40 disabled:cursor-not-allowed">
             <option value="">${!macCanAct ? '-- Ruolo assente o laurieddru (nessuna azione) --' : '-- Nessuno --'}</option>
             ${macCanAct ? macTargets.map(p => `<option value="${p.id}">${escapeHtml(p.name)} → Anima ${p.soul}</option>`).join('') : ''}
@@ -2049,7 +2049,7 @@
         script: `«Ogni Tabacchina che è stata salvata dal Tamburellista in una fase Tarantismo precedente e che è ancora in vita, apra gli occhi e mi indichi un laurieddru di cui vuole conoscere la fazione. Ogni Tabacchina può utilizzare questa possibilità una volta in questa fase. Tabacchina, chiuda gli occhi.»`,
         controlHtml: canTabInspect ? `
           <label class="block text-xs font-semibold text-[#d9b982] mb-1">Laurieddru controllato dalla Tabacchina salvata:</label>
-          <p class="text-[11px] text-[#f2cf8d] mb-1.5">✋ <strong>Pizzica / tocca</strong> discretamente il laurieddru indicato e mostra silenziosamente la fazione alla Tabacchina.</p>`
+          <p class="text-[11px] text-[#f2cf8d] mb-1.5">✋ <strong>Pizzica / tocca</strong> discretamente il laurieddru indicato e mostra silenziosamente la fazione alla Tabacchina.</p>
           <select id="night-tabacchina-inspect" class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6]">
             <option value="">-- Nessuna indagine --</option>
             ${deadPlayers.map(p => `<option value="${p.id}">${escapeHtml(p.name)} → Fazione: ${p.faction}</option>`).join('')}
