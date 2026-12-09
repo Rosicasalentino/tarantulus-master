@@ -1995,12 +1995,12 @@
           title: '2. Laurieddri & Il Violinista – Totò (Visita Notturna)',
           active: canLaurieddriAct,
           statusText: canLaurieddriAct
-            ? `Violinista attivo: ${violinista.name} • Laurieddri: ${deadPlayers.length}`
-            : 'Violinista assente/eliminato o nessun laurieddru (recita e attendi 5 sec)',
-          script: `«Aprano gli occhi i laurieddri. Se il Violinista è in vita, alzi la mano mantenendo gli occhi chiusi. Laurieddri, solo se il violinista è in vita, scegliete concordemente una persona da visitare. Laurieddri, chiudete gli occhi.»`,
+            ? `Violinista in gioco (cenno di SÌ) • Laurieddri: ${deadPlayers.length}`
+            : 'Violinista non in gioco (cenno di NO) o nessun laurieddru (recita e attendi 5 sec)',
+          script: `«Aprano gli occhi i laurieddri. Farò cenno di sì se il Violinista è ancora in gioco, oppure di no se non è in gioco. Laurieddri, solo se il violinista è in gioco, scegliete concordemente una persona da visitare. Laurieddri, chiudete gli occhi.»`,
           controlHtml: `
             <label class="block text-xs font-semibold text-[#d9b982] mb-1">Giocatore vivo visitato dai Laurieddri (annulla l'attacco delle Tarantole su di lui):</label>
-            ${canLaurieddriAct ? `<p class="text-[11px] text-[#f2cf8d] mb-1.5">✋ <strong>Pizzica / tocca</strong> discretamente il giocatore vivo visitato dai Laurieddri (e tocca il Violinista se alza la mano).</p>` : ''}
+            ${canLaurieddriAct ? `<p class="text-[11px] text-[#f2cf8d] mb-1.5">👍 <strong>Cenno di SÌ</strong> (Violinista in gioco) e ✋ <strong>pizzica / tocca</strong> discretamente il giocatore vivo visitato dai Laurieddri.</p>` : `<p class="text-[11px] text-[#9cb0b8] mb-1.5">👎 <strong>Cenno di NO</strong> (Violinista assente o eliminato; non indicare chi è il Violinista).</p>`}
             <select id="night-laurieddri-visit" ${!canLaurieddriAct ? 'disabled' : ''} class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6] disabled:opacity-40 disabled:cursor-not-allowed">
               <option value="">${!canLaurieddriAct ? '-- Ruolo assente/laurieddru o nessun laurieddru (nessuna azione) --' : '-- Nessuna visita --'}</option>
               ${canLaurieddriAct ? alivePlayers.map(p => `<option value="${p.id}">${escapeHtml(p.name)}</option>`).join('') : ''}
