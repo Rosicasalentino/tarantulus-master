@@ -2529,6 +2529,13 @@
         dawnMessages.push('Monteruga si risveglia senza vittime nella notte!');
       }
 
+      const violinistaStillAlive = state.level >= 3 && state.players.some(p => p.roleId === 'violinista' && p.alive);
+      if (violinistaStillAlive) {
+        const sonataMsg = '🎻 Sonata funebre del Violinista: attraversa le strade di Monteruga. I vivi ascoltano, i morti ricordano.';
+        dawnMessages.push(sonataMsg);
+        addChronicle(`[Notte ${state.cycle}] ${sonataMsg}`);
+      }
+
       state.nightProtections = [];
 
       if (checkVictoryConditions()) {
