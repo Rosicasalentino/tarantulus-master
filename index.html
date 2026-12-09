@@ -479,6 +479,24 @@
 
         <!-- ==================== VIEW 3: GAME OVER / SCOREBOARD ==================== -->
         <div id="view-gameover" class="hidden space-y-5">
+          <div id="campaign-next-banner" class="hidden card-panel rounded-2xl p-4 sm:p-5 border-2 border-[#efe3cc] bg-gradient-to-r from-[#183834] to-[#11252e] flex flex-wrap items-center justify-between gap-4 shadow-xl">
+            <div class="space-y-1">
+              <span class="inline-block text-[11px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-lg bg-[#efe3cc] text-[#1f1814]">
+                🏕️ Campagna in Corso • Gara <span id="campaign-banner-done-num">1</span>/3 Completata
+              </span>
+              <h3 id="campaign-banner-title" class="font-display text-2xl sm:text-3xl font-bold text-[#f5ebd6] leading-tight">
+                Avvia Partita 2 della Campagna
+              </h3>
+              <p id="campaign-banner-desc" class="text-xs sm:text-sm text-[#cbbda4]">
+                Mantiene i punti cumulativi della campagna e passa al setup della gara successiva (senza azzerare la campagna).
+              </p>
+            </div>
+            <button id="btn-next-campaign-game" onclick="startNextCampaignGame()" type="button"
+              class="w-full sm:w-auto px-6 py-3 rounded-xl font-display font-bold text-lg tracking-wider bg-[#efe3cc] hover:bg-[#e1d0b0] text-[#1f1814] border-2 border-[#2a201a] shadow-lg transition">
+              AVVIA PARTITA CAMPAGNA →
+            </button>
+          </div>
+
           <div class="card-panel rounded-2xl p-6 border-[#d9b982]">
             <div class="parchment-note rounded-xl p-4 mb-6">
               <span class="text-xs font-bold uppercase tracking-widest text-[#8e231c]">Fine Partita</span>
@@ -506,14 +524,10 @@
 
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div id="campaign-cumulative-box" class="w-full mb-3"></div>
-              <div class="flex gap-3">
-                <button id="btn-next-campaign-game" onclick="startNextCampaignGame()"
-                  class="hidden px-5 py-2.5 rounded-xl font-bold text-xs bg-[#efe3cc] hover:bg-[#e1d0b0] text-[#1f1814] border border-[#2d221c] shadow transition">
-                  PROSSIMA PARTITA DELLA CAMPAGNA →
-                </button>
+              <div class="flex flex-wrap items-center gap-3">
                 <button onclick="confirmReset()"
-                  class="px-5 py-2.5 rounded-xl font-bold text-xs bg-[#182e38] hover:bg-[#223f4d] text-[#efe3cc] border border-[#3c5660] transition">
-                  Torna al Setup Iniziale
+                  class="px-5 py-2.5 rounded-xl text-xs font-semibold bg-[#5a1712] hover:bg-[#731e18] text-[#f5ebd6] border border-[#a83b32]/60 transition">
+                  ⚠️ Azzera e Riparte da Zero
                 </button>
               </div>
             </div>
@@ -2833,14 +2847,26 @@
         </tr>
       `).join('');
 
-      const nextBtn = document.getElementById('btn-next-campaign-game');
+      const bannerEl = document.getElementById('campaign-next-banner');
+      const bannerDoneEl = document.getElementById('campaign-banner-done-num');
+      const bannerTitleEl = document.getElementById('campaign-banner-title');
+      const bannerDescEl = document.getElementById('campaign-banner-desc');
       const cumBox = document.getElementById('campaign-cumulative-box');
       if (state.mode !== 'single') {
         const isFinalGame = state.campaignGameNumber >= 3;
-        if (isFinalGame) {
-          nextBtn.classList.add('hidden');
-        } else {
-          nextBtn.classList.remove('hidden');
+        if (bannerEl) {
+          if (isFinalGame) {
+            bannerEl.classList.add('hidden');
+          } else {
+            const nextGameNum = state.campaignGameNumber + 1;
+            const nextLevelPreview = state.mode === 'progressive' ? Math.min(3, nextGameNum) : state.level;
+            if (bannerDoneEl) bannerDoneEl.textContent = String(state.campaignGameNumber);
+            if (bannerTitleEl) bannerTitleEl.textContent = `Avvia Partita ${nextGameNum} su 3 della Campagna`;
+            if (bannerDescEl) {
+              bannerDescEl.textContent = `Prosegue la campagna conservando i punti cumulativi (prossima gara: Livello ${nextLevelPreview}).`;
+            }
+            bannerEl.classList.remove('hidden');
+          }
         }
         const sortedCampaign = Object.entries(state.campaignScores).sort((a, b) => b[1] - a[1]);
         const maxPts = sortedCampaign.length > 0 ? sortedCampaign[0][1] : 0;
