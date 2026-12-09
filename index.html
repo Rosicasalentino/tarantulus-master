@@ -1240,7 +1240,6 @@
           tarantataTransformed: false,
           secretTarantulaRevealed: false,
           sacristanuBlessedIds: [],
-          tabacchinaSavedCanInspect: false,
           ballotPoints: 0,
           abilityPoints: 0,
           soulmatePoints: 0,
@@ -2153,33 +2152,12 @@
         `
       });
 
-      const savedTabacchine = state.players.filter(p => p.alive && p.isTabacchina && p.tabacchinaSavedCanInspect);
-      const canTabInspect = savedTabacchine.length > 0 && deadPlayers.length > 0;
-      if (deadPlayers.length > 0) {
-        blocks.push({
-          title: `${level >= 3 ? '6' : '4'}. Tabacchine Salvate dal Tamburellista`,
-          active: canTabInspect,
-          statusText: canTabInspect
-            ? `Abilitate stanotte: ${savedTabacchine.map(t => t.name).join(', ')}`
-            : 'Nessuna Tabacchina salvata (recita e attendi 5 sec)',
-          script: `«Ogni Tabacchina che è stata salvata dal Tamburellista in una fase Tarantismo precedente e che è ancora in vita, apra gli occhi e mi indichi un laurieddru di cui vuole conoscere la fazione. Ogni Tabacchina può utilizzare questa possibilità una volta in questa fase. Tabacchina, chiuda gli occhi.»`,
-          controlHtml: canTabInspect ? `
-            <label class="block text-xs font-semibold text-[#d9b982] mb-1">Laurieddru controllato dalla Tabacchina salvata:</label>
-            <p class="text-[11px] text-[#f2cf8d] mb-1.5">✋ <strong>Pizzica / tocca</strong> discretamente il laurieddru indicato e mostra silenziosamente la fazione alla Tabacchina.</p>
-            <select id="night-tabacchina-inspect" class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6]">
-              <option value="">-- Nessuna indagine --</option>
-              ${deadPlayers.map(p => `<option value="${p.id}">${escapeHtml(p.name)} → Fazione: ${p.faction}</option>`).join('')}
-            </select>
-          ` : `<p class="text-xs text-[#9cb0b8]">Mostra silenziosamente la fazione del laurieddru indicato alla Tabacchina abilitata.</p>`
-        });
-      }
-
       if (level >= 2 && state.cycle === 1) {
         const mescia = state.players.find(p => p.roleId === 'mescia');
         const massaru = state.players.find(p => p.roleId === 'massaru');
         const mesciaCanAct = !!(mescia && mescia.alive && massaru && massaru.alive);
         blocks.push({
-          title: `${level >= 3 ? '7' : '5'}. Mescia – Dorina & Massaru – Don Mario`,
+          title: `${level >= 3 ? '6' : '5'}. Mescia – Dorina & Massaru – Don Mario`,
           active: mesciaCanAct,
           statusText: mesciaCanAct
             ? `1° Tarantismo: Mescia (${mescia.name}) riconosce Lu Massaru (${massaru.name})`
@@ -2302,7 +2280,6 @@
       const macaraTargetId = document.getElementById('night-macara-target')?.value || '';
       const sacristanuTargetId = document.getElementById('night-sacristanu-target')?.value || '';
       const laurieddriVisitId = document.getElementById('night-laurieddri-visit')?.value || '';
-      const tabacchinaInspectId = document.getElementById('night-tabacchina-inspect')?.value || '';
 
       const sacristanu = state.players.find(p => p.roleId === 'sacristanu');
       const sacAlive = !!(sacristanu && sacristanu.alive);
@@ -2326,8 +2303,6 @@
       const macTargets = macAlive ? alivePlayers.filter(p => p.id !== macara.id) : [];
       const macCanAct = macAlive && macTargets.length > 0;
 
-      const savedTabacchine = state.players.filter(p => p.alive && p.isTabacchina && p.tabacchinaSavedCanInspect);
-      const canTabInspect = savedTabacchine.length > 0 && deadPlayers.length > 0;
       const mescia = state.players.find(p => p.roleId === 'mescia');
       const massaru = state.players.find(p => p.roleId === 'massaru');
       const mesciaCanAct = !!(level >= 2 && mescia && mescia.alive && massaru && massaru.alive && state.cycle === 1);
@@ -2373,12 +2348,9 @@
       if (macCanAct && !macaraTargetId) {
         missing.push('seleziona il giocatore indagato dalla Macara');
       }
-      if (canTabInspect && !tabacchinaInspectId) {
-        missing.push('seleziona il laurieddru controllato dalla Tabacchina salvata');
-      }
 
       if (missing.length > 0) {
-        const anyChosen = !!(tarantulaTargetId || tarantulaTarget2Id || segretaChoiceId || tamburellistaTargetId || macaraTargetId || sacristanuTargetId || laurieddriVisitId || tabacchinaInspectId || mesciaCanAct);
+        const anyChosen = !!(tarantulaTargetId || tarantulaTarget2Id || segretaChoiceId || tamburellistaTargetId || macaraTargetId || sacristanuTargetId || laurieddriVisitId || mesciaCanAct);
         if (!anyChosen) {
           return { ok: false, message: 'Inserimento incompleto: non hai ancora compilato le azioni della Fase Tarantismo (' + missing.join('; ') + ').' };
         }
@@ -2404,7 +2376,6 @@
       const macaraTargetId = document.getElementById('night-macara-target')?.value || '';
       const sacristanuTargetId = document.getElementById('night-sacristanu-target')?.value || '';
       const laurieddriVisitId = document.getElementById('night-laurieddri-visit')?.value || '';
-      const tabacchinaInspectId = document.getElementById('night-tabacchina-inspect')?.value || '';
 
       const madre = state.players.find(p => p.roleId === 'tarantola_madre' && p.alive);
       const tarantoleBase = state.players.filter(p => p.roleId === 'tarantola' && p.alive);
@@ -2434,13 +2405,6 @@
         const mTarget = getPlayer(macaraTargetId);
         if (mTarget) {
           addChronicle(`[Notte ${state.cycle}] La Macara (${macara.name}) indaga ${mTarget.name} → Anima ${mTarget.soul}.`);
-        }
-      }
-
-      if (tabacchinaInspectId) {
-        const deadT = getPlayer(tabacchinaInspectId);
-        if (deadT) {
-          addChronicle(`[Notte ${state.cycle}] Una Tabacchina salvata interroga il laurieddru ${deadT.name} (Fazione: ${deadT.faction}).`);
         }
       }
 
@@ -2483,8 +2447,7 @@
             if (victim.isTabacchina) {
               tamburellista.tamburellistaSaves += 1;
               tamburellista.abilityPoints += 2;
-              victim.tabacchinaSavedCanInspect = true;
-              addChronicle(`[Notte ${state.cycle}] Il Tamburellista (${tamburellista.name}) salva ${victim.name} (+2 pt al Tamburellista; la Tabacchina potrà indagare un laurieddru)!`);
+              addChronicle(`[Notte ${state.cycle}] Il Tamburellista (${tamburellista.name}) salva ${victim.name} (+2 pt al Tamburellista)!`);
             } else {
               addChronicle(`[Notte ${state.cycle}] Il Tamburellista (${tamburellista.name}) salva ${victim.name} dal morso delle Tarantole!`);
             }
