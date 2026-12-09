@@ -1314,13 +1314,13 @@
       const alivePlayers = state.players.filter(p => p.alive);
 
       const actorSel = document.getElementById('ind-actor');
-      actorSel.innerHTML = alivePlayers.map(p =>
+      actorSel.innerHTML = `<option value="">-- Seleziona giocatore --</option>` + alivePlayers.map(p =>
         `<option value="${p.id}">${escapeHtml(p.name)} (${p.handCount} carte)</option>`
       ).join('');
 
       const indCards = ACTION_CARDS.filter(c => c.type === 'Indagine');
       const cardSel = document.getElementById('ind-card');
-      cardSel.innerHTML = indCards.map(c =>
+      cardSel.innerHTML = `<option value="">-- Seleziona carta Indagine --</option>` + indCards.map(c =>
         `<option value="${c.id}">${escapeHtml(c.title)}</option>`
       ).join('');
 
@@ -1355,21 +1355,26 @@
       const deadPlayers = state.players.filter(p => !p.alive);
       const alivePlayers = state.players.filter(p => p.alive);
 
-      if (card && card.targetType === 'dead') {
+      if (!card) {
+        targetSel.disabled = true;
+        targetSel.innerHTML = `<option value="">-- Seleziona prima una carta --</option>`;
+      } else if (card.targetType === 'dead') {
         if (deadPlayers.length === 0) {
           targetSel.disabled = true;
           targetSel.innerHTML = `<option value="">Nessun laurieddru presente</option>`;
         } else {
           targetSel.disabled = false;
-          targetSel.innerHTML = deadPlayers.map(p =>
+          targetSel.innerHTML = `<option value="">-- Seleziona bersaglio --</option>` + deadPlayers.map(p =>
             `<option value="${p.id}">${escapeHtml(p.name)} (Laurieddru – ${p.roleName})</option>`
           ).join('');
         }
       } else {
         targetSel.disabled = alivePlayers.length === 0;
-        targetSel.innerHTML = alivePlayers.map(p =>
-          `<option value="${p.id}">${escapeHtml(p.name)}</option>`
-        ).join('');
+        targetSel.innerHTML = alivePlayers.length === 0
+          ? `<option value="">Nessun giocatore vivo</option>`
+          : (`<option value="">-- Seleziona bersaglio --</option>` + alivePlayers.map(p =>
+              `<option value="${p.id}">${escapeHtml(p.name)}</option>`
+            ).join(''));
       }
     }
 
@@ -1384,7 +1389,10 @@
       const card = ACTION_CARDS.find(c => c.id === cardId);
       const target = getPlayer(targetId);
 
-      if (!actor || !card) return;
+      if (!actor || !card) {
+        showToast('Seleziona sia il giocatore sia la Carta Indagine.', 'error');
+        return;
+      }
       if (actor.handCount <= 0) {
         showToast(`${actor.name} non ha più Carte Azione in mano!`, 'error');
         return;
@@ -1596,7 +1604,7 @@
 
       const alivePlayers = state.players.filter(p => p.alive);
       const actorSel = document.getElementById('bal-actor');
-      actorSel.innerHTML = alivePlayers.map(p => {
+      actorSel.innerHTML = `<option value="">-- Seleziona giocatore --</option>` + alivePlayers.map(p => {
         const isCand = p.id === candA.id || p.id === candB.id;
         return `<option value="${p.id}">${escapeHtml(p.name)} ${isCand ? '[Candidato]' : '[Esterno]'} (${p.handCount} carte)</option>`;
       }).join('');
@@ -1617,8 +1625,15 @@
 
     function updateBallotCardOptions() {
       const actorId = document.getElementById('bal-actor').value;
-      const isCand = actorId === state.ballot.candA || actorId === state.ballot.candB;
       const cardSel = document.getElementById('bal-card');
+      if (!actorId) {
+        cardSel.disabled = true;
+        cardSel.innerHTML = `<option value="">-- Seleziona prima un giocatore --</option>`;
+        updateBallotTargetOptions();
+        return;
+      }
+      cardSel.disabled = false;
+      const isCand = actorId === state.ballot.candA || actorId === state.ballot.candB;
 
       const cards = ACTION_CARDS.filter(c => {
         if (c.type !== 'Attacco' && c.type !== 'Difesa') return false;
@@ -1626,7 +1641,7 @@
         return true;
       });
 
-      cardSel.innerHTML = cards.map(c =>
+      cardSel.innerHTML = `<option value="">-- Seleziona carta --</option>` + cards.map(c =>
         `<option value="${c.id}">[${c.type === 'Attacco' ? 'Pizzica' : 'Difendi'}] ${escapeHtml(c.title)}</option>`
       ).join('');
       updateBallotTargetOptions();
@@ -1662,7 +1677,7 @@
         targetSel.innerHTML = `<option value="">Nessun bersaglio disponibile</option>`;
       } else {
         targetSel.disabled = false;
-        targetSel.innerHTML = options.map(p =>
+        targetSel.innerHTML = `<option value="">-- Seleziona bersaglio --</option>` + options.map(p =>
           `<option value="${p.id}">${escapeHtml(p.name)}</option>`
         ).join('');
       }
@@ -1679,7 +1694,10 @@
       const card = ACTION_CARDS.find(c => c.id === cardId);
       const target = getPlayer(targetId);
 
-      if (!actor || !card) return;
+      if (!actor || !card) {
+        showToast('Seleziona sia il giocatore sia la carta da giocare.', 'error');
+        return;
+      }
       if (actor.handCount <= 0) {
         showToast(`${actor.name} non ha più Carte Azione in mano!`, 'error');
         return;
