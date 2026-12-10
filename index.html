@@ -944,8 +944,11 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (parsed && parsed.screen) {
+          if (parsed) {
             state = Object.assign(state, parsed);
+            // Apri sempre dalla schermata di configurazione iniziale quando si apre/ricarica il link
+            state.screen = 'setup';
+            state.phase = 'indagine';
             if (Array.isArray(state.setupDraft) && state.setupDraft.length < 7) {
               while (state.setupDraft.length < 7) {
                 state.setupDraft.push({
