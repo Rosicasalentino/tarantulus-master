@@ -257,7 +257,9 @@
           <!-- LOG CARTE INDAGINE -->
           <div class="card-panel rounded-2xl p-5">
             <h3 class="font-display text-xl font-bold text-[#efe3cc] mb-1">Registra Carta Indagine (#11 – #26)</h3>
-            <p class="text-xs text-[#b8ab96] mb-4">Traccia chi gioca la carta, verso quale bersaglio (vivo o laurieddru), eventuale annullamento con <em>Lettera Stracciata (#26)</em> e note sull'esito.</p>
+            <div id="ind-card-banner" class="p-3 rounded-xl bg-[#0b171d] border border-[#2c4048] text-xs text-[#8fa1a8] mb-4">
+              Nessuna carta Indagine selezionata.
+            </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
               <div>
@@ -362,9 +364,9 @@
           <!-- REGISTRA CARTE PIZZICA (ATTACCO) E DIFENDI (DIFESA) -->
           <div class="card-panel rounded-2xl p-5">
             <h3 class="font-display text-xl font-bold text-[#efe3cc] mb-1">Registra Carta Pizzica (Attacco) o Difendi (Difesa) (#01 – #10)</h3>
-            <p class="text-xs text-[#b8ab96] mb-4">
-              Durante il Ballottaggio i candidati possono giocare carte Attacco o Difesa (e gli esterni bersagliati possono reagire con <em>#06 A Raccogliere Zanguni</em>). Punti, sostituzioni e legami vengono applicati automaticamente.
-            </p>
+            <div id="bal-card-banner" class="p-3 rounded-xl bg-[#0b171d] border border-[#2c4048] text-xs text-[#8fa1a8] mb-4">
+              Nessuna carta Pizzica o Difendi selezionata.
+            </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
               <div>
@@ -1348,6 +1350,34 @@
       }
     }
 
+    function syncIndagineCardBanner() {
+      const banner = document.getElementById('ind-card-banner');
+      if (!banner) return;
+      const cardId = document.getElementById('ind-card')?.value || '';
+      const card = ACTION_CARDS.find(c => c.id === cardId);
+      if (!card) {
+        banner.className = 'p-3 rounded-xl bg-[#0b171d] border border-[#2c4048] text-xs text-[#8fa1a8] mb-4';
+        banner.textContent = 'Nessuna carta Indagine selezionata.';
+        return;
+      }
+      banner.className = 'parchment-note p-3 rounded-xl text-xs mb-4';
+      banner.innerHTML = `<strong>${escapeHtml(card.title)}</strong> — ${escapeHtml(card.desc)}`;
+    }
+
+    function syncBallotCardBanner() {
+      const banner = document.getElementById('bal-card-banner');
+      if (!banner) return;
+      const cardId = document.getElementById('bal-card')?.value || '';
+      const card = ACTION_CARDS.find(c => c.id === cardId);
+      if (!card) {
+        banner.className = 'p-3 rounded-xl bg-[#0b171d] border border-[#2c4048] text-xs text-[#8fa1a8] mb-4';
+        banner.textContent = 'Nessuna carta Pizzica o Difendi selezionata.';
+        return;
+      }
+      banner.className = 'parchment-note p-3 rounded-xl text-xs mb-4';
+      banner.innerHTML = `<strong>${escapeHtml(card.title)}</strong> — ${escapeHtml(card.desc)}`;
+    }
+
     function updateIndagineTargetOptions() {
       const cardId = document.getElementById('ind-card').value;
       const card = ACTION_CARDS.find(c => c.id === cardId);
@@ -1355,6 +1385,7 @@
       const deadPlayers = state.players.filter(p => !p.alive);
       const alivePlayers = state.players.filter(p => p.alive);
 
+      syncIndagineCardBanner();
       if (!card) {
         targetSel.disabled = true;
         targetSel.innerHTML = `<option value="">-- Seleziona prima una carta --</option>`;
@@ -1655,6 +1686,7 @@
       const alivePlayers = state.players.filter(p => p.alive);
       const opponentId = actorId === state.ballot.candA ? state.ballot.candB : state.ballot.candA;
 
+      syncBallotCardBanner();
       let options = [];
       if (!card) return;
 
@@ -1901,6 +1933,9 @@
       const loser = vA > vB ? candA : candB;
       const winner = vA > vB ? candB : candA;
 
+      const winnerPlayedCards = typeof winner.handBeforeBallot === 'number'
+        ? Math.max(0, winner.handBeforeBallot - winner.handCount)
+        : 0;
       if (typeof winner.handBeforeBallot === 'number') {
         winner.handCount = winner.handBeforeBallot;
       }
@@ -1909,11 +1944,11 @@
       if (!forfeitedWin) {
         const pts = state.ballot.replacedBoost[winner.id] || 1;
         winner.ballotPoints += pts;
-        const winMsg = `${winner.name} sopravvive al Ballottaggio (+${pts} pt).`;
+        const winMsg = `${winner.name} sopravvive al Ballottaggio (+${pts} pt) e ripesca ${winnerPlayedCards} ${winnerPlayedCards === 1 ? 'carta' : 'carte'} (quante ne ha giocate durante il Ballottaggio).`;
         addChronicle(winMsg);
         ballotNotices.push(winMsg);
       } else {
-        const winMsg = `${winner.name} sopravvive al Ballottaggio (0 pt per effetto #10 La Figura de lu Pezzente).`;
+        const winMsg = `${winner.name} sopravvive al Ballottaggio (0 pt per effetto #10 La Figura de lu Pezzente) e ripesca ${winnerPlayedCards} ${winnerPlayedCards === 1 ? 'carta' : 'carte'} (quante ne ha giocate durante il Ballottaggio).`;
         addChronicle(winMsg);
         ballotNotices.push(winMsg);
       }
@@ -1944,7 +1979,10 @@
       } else {
         const elimReason = `eliminato al Ballottaggio (${vA} - ${vB})`;
         eliminatePlayer(loser.id, elimReason);
-        ballotNotices.push(`${loser.name} (${loser.roleName}) è stato eliminato al Ballottaggio (${vA} - ${vB}) e diventa un laurieddru.`);
+        loser.handCount = 0;
+        const loseCardsMsg = `${loser.name} (${loser.roleName}) è stato eliminato al Ballottaggio (${vA} - ${vB}), diventa un laurieddru e lascia le proprie carte in fondo al mazzo.`;
+        addChronicle(loseCardsMsg);
+        ballotNotices.push(loseCardsMsg);
         state.ballot.ninaLinks.forEach(link => {
           if (link.ownerId === loser.id) {
             const nina = getPlayer(link.ninaId);
@@ -2530,6 +2568,15 @@
         dawnMessages.push(sonataMsg);
         addChronicle(`[Notte ${state.cycle}] ${sonataMsg}`);
       }
+
+      state.players.forEach(p => {
+        if (p.alive) {
+          p.handCount = Math.min(3, (p.handCount || 0) + 1);
+        }
+      });
+      const drawReminderMsg = '🃏 Distribuzione Carte (Fine Fase Tarantismo): distribuisci 1 carta a testa ai giocatori ancora in gara; ogni giocatore può scegliere se sostituire una carta in mano con una del mazzo oppure scartarla.';
+      dawnMessages.push(drawReminderMsg);
+      addChronicle(`[Notte ${state.cycle}] ${drawReminderMsg}`);
 
       state.nightProtections = [];
 
