@@ -874,13 +874,13 @@
       chronicle: [],
       logFilter: 'ALL',
       setupDraft: [
-        { name: 'Giocatore 1', roleId: 'tarantola_madre' },
-        { name: 'Giocatore 2', roleId: 'tamburellista' },
-        { name: 'Giocatore 3', roleId: 'macara' },
-        { name: 'Giocatore 4', roleId: 'tabacchina_gina' },
-        { name: 'Giocatore 5', roleId: 'tabacchina_nina' },
-        { name: 'Giocatore 6', roleId: 'marito_nzinu' },
-        { name: 'Giocatore 7', roleId: 'tabacchina_carmela' }
+        { name: 'Giocatore 1', roleId: '' },
+        { name: 'Giocatore 2', roleId: '' },
+        { name: 'Giocatore 3', roleId: '' },
+        { name: 'Giocatore 4', roleId: '' },
+        { name: 'Giocatore 5', roleId: '' },
+        { name: 'Giocatore 6', roleId: '' },
+        { name: 'Giocatore 7', roleId: '' }
       ]
     };
 
@@ -942,7 +942,7 @@
               while (state.setupDraft.length < 7) {
                 state.setupDraft.push({
                   name: `Giocatore ${state.setupDraft.length + 1}`,
-                  roleId: 'tabacchina_carmela'
+                  roleId: ''
                 });
               }
             }
@@ -1083,6 +1083,10 @@
           state.deathBonds = [];
           state.campaignGameNumber = 1;
           state.campaignScores = {};
+          state.master = { name: '', roleName: 'Master – Lu Cantastorie', points: 2 };
+          if (Array.isArray(state.setupDraft)) {
+            state.setupDraft.forEach(p => { p.roleId = ''; });
+          }
           saveState();
           renderAll();
         }
@@ -1132,8 +1136,8 @@
     function syncMasterSelectionWithParticipants() {
       ensureMasterState();
       const names = getParticipantNames();
-      if (!names.includes(state.master.name)) {
-        state.master.name = names[0] || '';
+      if (state.master.name && !names.includes(state.master.name)) {
+        state.master.name = '';
       }
     }
 
@@ -1190,7 +1194,7 @@
       const names = getParticipantNames();
       if (!sel) return;
 
-      sel.innerHTML = names.map(n =>
+      sel.innerHTML = `<option value="" ${!state.master.name ? 'selected' : ''}></option>` + names.map(n =>
         `<option value="${escapeHtml(n)}" ${state.master.name === n ? 'selected' : ''}>${escapeHtml(n)}</option>`
       ).join('');
       if (badge) {
@@ -1252,7 +1256,7 @@
       const fallback = ROLES_CATALOG.find(r => r.level <= level && r.faction === 'Paesani' && !used.has(r.id)) || { id: 'marito_nzinu' };
       state.setupDraft.push({
         name: `Giocatore ${state.setupDraft.length + 1}`,
-        roleId: fallback.id
+        roleId: ''
       });
       saveState();
       renderSetupView();
@@ -1373,13 +1377,13 @@
       container.innerHTML = '';
 
       activePlayers.forEach((p, idx) => {
-        if (!availableRoles.some(r => r.id === p.roleId)) {
-          p.roleId = 'marito_nzinu';
+        if (p.roleId && !availableRoles.some(r => r.id === p.roleId)) {
+          p.roleId = '';
         }
         const row = document.createElement('div');
         row.className = 'bg-[#0b171d] border border-[#2f454d] rounded-xl p-3 flex items-center justify-between gap-2.5';
 
-        const optionsHtml = availableRoles.map(r =>
+        const optionsHtml = `<option value="" ${!p.roleId ? 'selected' : ''}></option>` + availableRoles.map(r =>
           `<option value="${r.id}" ${p.roleId === r.id ? 'selected' : ''}>${r.name} (Liv.${r.level} • ${r.soul})</option>`
         ).join('');
 
@@ -2968,6 +2972,12 @@
       state.campaignGameNumber += 1;
       if (state.mode === 'progressive') {
         state.level = Math.min(3, state.campaignGameNumber);
+      }
+      if (state.master) {
+        state.master.name = '';
+      }
+      if (Array.isArray(state.setupDraft)) {
+        state.setupDraft.forEach(p => { p.roleId = ''; });
       }
       state.screen = 'setup';
       saveState();
