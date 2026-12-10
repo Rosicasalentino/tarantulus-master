@@ -1,4 +1,4 @@
-!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="it">
 <head>
   <meta charset="UTF-8" />
@@ -1518,6 +1518,10 @@
         return getClockwiseDistanceFromLastDead(a.seat) - getClockwiseDistanceFromLastDead(b.seat);
       });
 
+      const lastDeadPlayer = state.lastDeadIndex >= 0
+        ? state.players.find(p => p.seat === state.lastDeadIndex)
+        : null;
+
       // Se non ci sono ancora laurieddri eliminati e c'è parità sui voti tra i candidati di testa, salta il Ballottaggio
       if (state.lastDeadIndex < 0 && sorted.length >= 2) {
         const vFirst = voteMap[sorted[0].id] || 0;
@@ -1556,14 +1560,27 @@
       const cB = sorted[1];
       const vACount = voteMap[cA.id] || 0;
       const vBCount = voteMap[cB.id] || 0;
-      addChronicle(`Candidati al Ballottaggio (Ciclo ${state.cycle}): ${cA.name} e ${cB.name}.`);
+      const hasTieBreak = sorted.length >= 2 && (
+        vACount === vBCount ||
+        (sorted.length >= 3 && (voteMap[sorted[2].id] || 0) === vBCount)
+      );
+      const tieBreakDetail = (hasTieBreak && lastDeadPlayer)
+        ? ` Spareggio in senso orario a partire dal posto successivo all'ultimo laurieddru (${lastDeadPlayer.name}, posto #${lastDeadPlayer.seat + 1}).`
+        : '';
+
+      addChronicle(`Candidati al Ballottaggio (Ciclo ${state.cycle}): ${cA.name} e ${cB.name}.${tieBreakDetail}`);
       saveState();
       renderAll();
+      const modalMsgs = [
+        `I due candidati più votati che accedono al Ballottaggio sono ${cA.name} (${vACount} voti) e ${cB.name} (${vBCount} voti).`
+      ];
+      if (tieBreakDetail) {
+        modalMsgs.push(`⚖️ Spareggio applicato in senso orario partendo dalla sinistra di ${lastDeadPlayer.name} (posto #${lastDeadPlayer.seat + 1}).`);
+      }
+      modalMsgs.push('I due candidati possono ora preparare le arringhe e giocare eventuali carte Pizzica o Difendi.');
+
       openIndagineModal(
-        [
-          `I due candidati più votati che accedono al Ballottaggio sono ${cA.name} (${vACount} voti) e ${cB.name} (${vBCount} voti).`,
-          'I due candidati possono ora preparare le arringhe e giocare eventuali carte Pizzica o Difendi.'
-        ],
+        modalMsgs,
         state.cycle,
         {
           isSkipped: false,
