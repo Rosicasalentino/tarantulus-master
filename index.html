@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+!DOCTYPE html>
 <html lang="it">
 <head>
   <meta charset="UTF-8" />
@@ -2543,14 +2543,14 @@
         const p = getPlayer(d.id);
         if (p && p.alive) {
           eliminatePlayer(p.id, d.reason);
-          dawnMessages.push(`${p.name} è stato eliminato nella notte (${d.reason})!`);
+          dawnMessages.push(`${p.name} è stato eliminato nella notte!`);
           state.deathBonds.forEach(bond => {
             const partnerId = bond.aId === p.id ? bond.bId : (bond.bId === p.id ? bond.aId : null);
             if (partnerId) {
               const partner = getPlayer(partnerId);
               if (partner && partner.alive) {
                 eliminatePlayer(partner.id, `legato fino alla morte a ${p.name} (#08)`);
-                dawnMessages.push(`${partner.name} muore insieme a ${p.name} (#08 Dipendenti Fino alla Morte)!`);
+                dawnMessages.push(`${partner.name} muore insieme a ${p.name}!`);
               }
             }
           });
