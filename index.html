@@ -142,6 +142,12 @@
 
     <!-- ==================== VIEW 1: SETUP ==================== -->
     <section id="view-setup" class="space-y-6">
+    <!-- BANNER ILLUSTRATO DI MONTERUGA -->
+    <div id="setup-hero-banner" class="card-panel rounded-2xl overflow-hidden border-[#3c5660] shadow-xl mb-6">
+      <img src="" alt="Illustrazione di Monteruga – Tarantulus"
+        class="w-full max-h-64 sm:max-h-80 object-cover object-bottom block" />
+    </div>
+
       <div class="card-panel rounded-2xl p-5 sm:p-6">
         <div class="parchment-note rounded-xl px-4 py-3 mb-5 flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -2983,7 +2989,7 @@
           </div>
         `;
       } else {
-        nextBtn.classList.add('hidden');
+        if (bannerEl) bannerEl.classList.add('hidden');
         cumBox.innerHTML = '';
       }
     }
