@@ -146,11 +146,12 @@
         <div class="parchment-note rounded-xl px-4 py-3 mb-5 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="font-display text-2xl font-bold text-[#1f1814] leading-tight">1. Configurazione Partita & Campagna</h2>
-            <p class="text-xs sm:text-sm text-[#4a3d35]">Inserisci da 6 a 12 giocatori in ordine orario attorno al tavolo, scegli il livello dei ruoli e la modalità di gioco.</p>
+            <p class="text-xs sm:text-sm text-[#4a3d35]">Segui i passaggi in ordine: prima i nomi dei partecipanti, poi <em>Lu Cantastorie</em> (Master), infine l'assegnazione dei ruoli senza duplicati.</p>
           </div>
-          <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-[#1f1814] text-[#efe3cc]">Monteruga</span>
+          <span id="setup-campaign-step-pill" class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-[#1f1814] text-[#efe3cc]">Monteruga</span>
         </div>
 
+        <!-- CAMPAIGN / LEVEL / QUOTA SETTINGS -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
           <div class="bg-[#0b171d] p-4 rounded-xl border border-[#2f454d]">
             <label class="block text-xs font-bold uppercase tracking-wider text-[#d9b982] mb-2">Modalità Partita</label>
@@ -182,65 +183,74 @@
           </div>
         </div>
 
-        <!-- MASTER (LU CANTASTORIE) -->
-        <div class="bg-[#0b171d] border border-[#3c5660] rounded-xl p-4 mb-6">
+        <!-- PASSO 1: NOMI DEI GIOCATORI -->
+        <div id="setup-step-names" class="bg-[#0b171d] border border-[#2f454d] rounded-xl p-4 mb-6">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div>
-              <span class="text-[11px] font-bold uppercase tracking-wider text-[#d9b982]">Conduzione del Gioco</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#d9b982]">Passo 1</span>
+              <h3 class="font-display text-xl font-bold text-[#efe3cc]">Nomi dei Partecipanti (6 – 12)</h3>
+              <p id="setup-names-campaign-note" class="hidden text-[11px] text-[#7fd1ae] mt-0.5">Campagna attiva: i nomi dei partecipanti sono già salvati dalla 1ª partita. Puoi procedere direttamente a <em>Lu Cantastorie</em> e ai ruoli.</p>
+            </div>
+            <button onclick="addPlayerRow()" id="btn-add-player" type="button"
+              class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#1d4d44] hover:bg-[#256156] text-[#f5ebd6] border border-[#4c8579]/60 transition">
+              + Aggiungi Giocatore
+            </button>
+          </div>
+          <div id="setup-names-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </div>
+
+        <!-- PASSO 2: ESTRAI O DECIDI LU CANTASTORIE (MASTER) -->
+        <div id="setup-step-master" class="bg-[#0b171d] border border-[#3c5660] rounded-xl p-4 mb-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#d9b982]">Passo 2 • Conduzione del Gioco</span>
               <h3 class="font-display text-xl font-bold text-[#efe3cc]">Master – Lu Cantastorie</h3>
             </div>
             <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#efe3cc] text-[#1f1814] border border-[#2d221c]">
               +2 pt in classifica a fine partita
             </span>
           </div>
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-            <div class="flex-1">
-              <label for="setup-master-name" class="block text-xs font-semibold text-[#cbbda4] mb-1">Nome del Master (Lu Cantastorie)</label>
-              <input type="text" id="setup-master-name" value="Lu Cantastorie"
-                oninput="updateMasterName(this.value)"
-                placeholder="Inserisci o estrai il nome del Master..."
-                class="w-full bg-[#13252e] border border-[#3c5660] rounded-xl px-3 py-2 text-sm text-[#f5ebd6] focus:outline-none focus:border-[#d9b982]" />
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+            <div class="sm:col-span-6">
+              <label for="setup-master-select" class="block text-xs font-semibold text-[#cbbda4] mb-1">Scegli o visualizza Lu Cantastorie (tra i partecipanti)</label>
+              <select id="setup-master-select" onchange="selectMasterFromDropdown(this.value)"
+                class="w-full bg-[#13252e] border border-[#3c5660] rounded-xl px-3 py-2 text-sm text-[#f5ebd6] focus:outline-none focus:border-[#d9b982]">
+              </select>
             </div>
-            <div class="flex flex-wrap items-end gap-2 sm:pt-5">
-              <button onclick="pickMasterFromPlayers()" type="button"
-                class="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#182e38] hover:bg-[#22404e] text-[#efe3cc] border border-[#45606a] transition">
-                👤 Scegli da Giocatori
-              </button>
+            <div class="sm:col-span-6 flex flex-wrap items-center gap-2">
               <button onclick="drawRandomMaster()" type="button"
-                class="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#efe3cc] hover:bg-[#e1d0b0] text-[#1f1814] border border-[#2d221c] transition shadow">
-                🎲 Estrai Master
+                class="px-4 py-2 rounded-xl text-xs font-bold bg-[#efe3cc] hover:bg-[#e1d0b0] text-[#1f1814] border border-[#2d221c] transition shadow">
+                🎲 Estrai Lu Cantastorie
+              </button>
+              <span id="setup-master-chosen-badge" class="text-xs font-semibold text-[#7fd1ae]"></span>
+            </div>
+          </div>
+          <p id="setup-master-hint" class="mt-2 text-[11px] text-[#cbbda4]">Il partecipante scelto come <em>Lu Cantastorie</em> conduce la partita, non riceve un ruolo tra i giocatori in gara e ottiene +2 pt a fine partita.</p>
+        </div>
+
+        <!-- PASSO 3: RUOLI DEI RESTANTI GIOCATORI -->
+        <div id="setup-step-roles" class="mb-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#d9b982]">Passo 3</span>
+              <h3 class="font-display text-lg font-bold tracking-wide text-[#efe3cc]">Ruoli dei Restanti Giocatori in Ordine Orario</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="randomizeRoles()" type="button"
+                class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#efe3cc] hover:bg-[#e1d0b0] text-[#1f1814] border border-[#2d221c] transition shadow">
+                🎲 Estrai Ruoli Casuali
               </button>
             </div>
           </div>
-          <div id="setup-master-picker-row" class="hidden mt-3 pt-3 border-t border-[#243840] flex flex-wrap items-center gap-2">
-            <label for="setup-master-select" class="text-xs text-[#cbbda4]">Seleziona dalla lista giocatori:</label>
-            <select id="setup-master-select" onchange="selectMasterFromDropdown(this.value)"
-              class="bg-[#13252e] border border-[#3c5660] rounded-xl px-3 py-1.5 text-xs text-[#f5ebd6] focus:outline-none focus:border-[#d9b982]">
-            </select>
-          </div>
-        </div>
 
-        <!-- PLAYERS LIST & ROLES -->
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <h3 class="font-display text-lg font-bold tracking-wide text-[#efe3cc]">Giocatori in Ordine Orario (6 – 12)</h3>
-          <div class="flex flex-wrap gap-2">
-            <button onclick="randomizeRoles()" type="button"
-              class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#efe3cc] hover:bg-[#e1d0b0] text-[#1f1814] border border-[#2d221c] transition shadow">
-              🎲 Estrai Ruoli Casuali
-            </button>
-            <button onclick="addPlayerRow()" id="btn-add-player"
-              class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#1d4d44] hover:bg-[#256156] text-[#f5ebd6] border border-[#4c8579]/60 transition">
-              + Aggiungi Giocatore
-            </button>
-          </div>
+          <div id="setup-players-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
         </div>
-
-        <div id="setup-players-list" class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6"></div>
 
         <div id="setup-validation-msg" class="hidden mb-4 p-3.5 rounded-xl bg-[#4a1410] border border-[#b8443b] text-[#f5ebd6] text-sm"></div>
 
         <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[#2d434b]">
-          <p class="text-xs text-[#cbbda4]">Ogni giocatore riceve <strong class="text-[#f5ebd6]">3 Carte Azione</strong> coperte all'inizio della partita.</p>
+          <p class="text-xs text-[#cbbda4]">Ogni giocatore in gara riceve <strong class="text-[#f5ebd6]">3 Carte Azione</strong> coperte; <em>Lu Cantastorie</em> ottiene <strong class="text-[#7fd1ae]">+2 pt</strong> in classifica.</p>
           <button onclick="startGame()"
             class="w-full sm:w-auto px-7 py-3 rounded-xl font-display font-bold text-lg tracking-wider bg-[#8e231c] hover:bg-[#a62b23] text-[#f5ebd6] shadow-lg border-2 border-[#efe3cc]/80 transition">
             AVVIA PARTITA →
@@ -614,14 +624,6 @@
     </section>
   </main>
 
-  <!-- BANNER ILLUSTRATO DI MONTERUGA (IN FONDO ALLA PAGINA) -->
-  <div id="bottom-hero-banner" class="max-w-7xl w-full mx-auto px-3 sm:px-6 pt-2 pb-5">
-    <div class="card-panel rounded-2xl overflow-hidden border-[#3c5660] shadow-xl">
-      <img src="photo_5825597553746055294_w.jpg" alt="Illustrazione di Monteruga – Tarantulus"
-        class="w-full h-auto object-contain block" />
-    </div>
-  </div>
-
   <!-- FOOTER FIRMA ROSICASALENTINO -->
   <footer class="mt-auto border-t border-[#283c44] bg-[#081116]/90 py-3 px-4">
     <div class="max-w-7xl mx-auto flex items-center justify-center gap-2.5 text-xs text-[#b8ab96]">
@@ -846,7 +848,7 @@
       campaignGameNumber: 1,
       campaignScores: {}, // { playerName: totalPoints }
       master: {
-        name: 'Lu Cantastorie',
+        name: '',
         roleName: 'Master – Lu Cantastorie',
         points: 2
       },
@@ -1099,68 +1101,135 @@
       state.mode = document.getElementById('setup-mode').value;
       syncProgressiveLevelLock();
       saveState();
-      renderRoleAssignments();
+      renderSetupView();
     }
 
     function ensureMasterState() {
       if (!state.master) {
-        state.master = { name: 'Lu Cantastorie', roleName: 'Master – Lu Cantastorie', points: 2 };
+        state.master = { name: '', roleName: 'Master – Lu Cantastorie', points: 2 };
       }
       if (typeof state.master.points !== 'number') {
         state.master.points = 2;
       }
     }
 
-    function updateMasterName(val) {
-      ensureMasterState();
-      state.master.name = val;
-      saveState();
+    function getParticipantNames() {
+      return state.setupDraft.map((p, idx) => (p.name || '').trim() || `Giocatore ${idx + 1}`);
     }
 
-    function pickMasterFromPlayers() {
-      const pickerRow = document.getElementById('setup-master-picker-row');
+    function syncMasterSelectionWithParticipants() {
+      ensureMasterState();
+      const names = getParticipantNames();
+      if (!names.includes(state.master.name)) {
+        state.master.name = names[0] || '';
+      }
+    }
+
+    function getActiveGamePlayersDraft() {
+      syncMasterSelectionWithParticipants();
+      const masterName = state.master.name;
+      return state.setupDraft.filter(p => (p.name || '').trim() !== masterName);
+    }
+
+    function renderNamesList() {
+      const isCampaignAfterGame1 = state.mode !== 'single' && (state.campaignGameNumber || 1) > 1;
+      const listEl = document.getElementById('setup-names-list');
+      const addBtn = document.getElementById('btn-add-player');
+      const campNote = document.getElementById('setup-names-campaign-note');
+      if (!listEl) return;
+
+      const count = state.setupDraft.length;
+      if (addBtn) {
+        addBtn.disabled = count >= 12 || isCampaignAfterGame1;
+        addBtn.classList.toggle('hidden', isCampaignAfterGame1);
+      }
+      if (campNote) {
+        campNote.classList.toggle('hidden', !isCampaignAfterGame1);
+      }
+
+      listEl.innerHTML = state.setupDraft.map((p, idx) => `
+        <div class="bg-[#11222a] border border-[#2f454d] rounded-xl p-2.5 flex items-center gap-2.5">
+          <span class="w-6 h-6 rounded-full bg-[#efe3cc] text-[#1f1814] border border-[#2d221c] text-xs font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
+          <input type="text" value="${escapeHtml(p.name)}" ${isCampaignAfterGame1 ? 'disabled' : ''}
+            oninput="handlePlayerNameEdit(${idx}, this.value)"
+            class="flex-1 bg-[#0b171d] border border-[#3c5660] rounded-lg px-3 py-1.5 text-sm text-[#f5ebd6] disabled:opacity-70 focus:outline-none focus:border-[#d9b982]" />
+          ${(!isCampaignAfterGame1 && count > 6) ? `<button type="button" onclick="removePlayerRow(${idx})" class="text-[#e37b73] hover:text-[#f5ebd6] text-xs px-1.5" title="Rimuovi">✕</button>` : ''}
+        </div>
+      `).join('');
+    }
+
+    function handlePlayerNameEdit(idx, val) {
+      ensureMasterState();
+      const prevName = (state.setupDraft[idx].name || '').trim();
+      state.setupDraft[idx].name = val;
+      if (state.master.name === prevName) {
+        state.master.name = val.trim();
+      }
+      saveState();
+      renderMasterControl();
+      renderRoleAssignments();
+    }
+
+    function renderMasterControl() {
+      ensureMasterState();
+      syncMasterSelectionWithParticipants();
       const sel = document.getElementById('setup-master-select');
-      if (!pickerRow || !sel) return;
-      const names = state.setupDraft.map((p, idx) => (p.name || '').trim() || `Giocatore ${idx + 1}`);
-      sel.innerHTML = `<option value="">-- Seleziona un nome --</option>` + names.map(n =>
-        `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`
+      const badge = document.getElementById('setup-master-chosen-badge');
+      const names = getParticipantNames();
+      if (!sel) return;
+
+      sel.innerHTML = names.map(n =>
+        `<option value="${escapeHtml(n)}" ${state.master.name === n ? 'selected' : ''}>${escapeHtml(n)}</option>`
       ).join('');
-      pickerRow.classList.toggle('hidden');
+      if (badge) {
+        badge.textContent = state.master.name ? `Cantastorie attuale: ${state.master.name}` : '';
+      }
     }
 
     function selectMasterFromDropdown(val) {
       if (!val) return;
       ensureMasterState();
       state.master.name = val;
-      const inp = document.getElementById('setup-master-name');
-      if (inp) inp.value = val;
       saveState();
-      showToast(`Master (Lu Cantastorie) assegnato a ${val}.`, 'success');
+      renderMasterControl();
+      renderRoleAssignments();
+      showToast(`Lu Cantastorie (Master): ${val}.`, 'info');
     }
 
     function drawRandomMaster() {
       ensureMasterState();
-      const candidateNames = state.setupDraft
-        .map((p, idx) => (p.name || '').trim() || `Giocatore ${idx + 1}`)
-        .filter(Boolean);
-      const pool = candidateNames.length > 0
-        ? candidateNames
-        : ['Lu Cantastorie', 'Don Carmelo', 'Zia Concetta', 'Mastro Ciccio'];
+      const names = getParticipantNames();
+      if (names.length === 0) return;
+
+      let pool = names;
+      if (names.length > 1 && state.master.name) {
+        const others = names.filter(n => n !== state.master.name);
+        if (others.length > 0) pool = others;
+      }
+
       const chosen = pool[Math.floor(Math.random() * pool.length)];
       state.master.name = chosen;
-      const inp = document.getElementById('setup-master-name');
-      if (inp) inp.value = chosen;
       saveState();
-      showToast(`Estratto Master (Lu Cantastorie): ${chosen}!`, 'success');
+      renderMasterControl();
+      renderRoleAssignments();
+      showToast(`Estratto Lu Cantastorie: ${chosen}!`, 'success');
     }
 
     function renderSetupView() {
       ensureMasterState();
-      document.getElementById('setup-mode').value = state.mode;
+      const modeSel = document.getElementById('setup-mode');
+      const modeVal = modeSel ? modeSel.value : state.mode;
+      if (modeSel) modeSel.value = state.mode;
       document.getElementById('setup-level').value = String(state.level);
-      const masterInp = document.getElementById('setup-master-name');
-      if (masterInp) masterInp.value = state.master.name || 'Lu Cantastorie';
+      const campStepPill = document.getElementById('setup-campaign-step-pill');
+      if (campStepPill) {
+        campStepPill.textContent = (modeVal !== 'single' || state.mode !== 'single')
+          ? `Campagna • Gara ${state.campaignGameNumber || 1}/3`
+          : 'Monteruga';
+      }
       syncProgressiveLevelLock();
+      renderNamesList();
+      renderMasterControl();
       renderRoleAssignments();
     }
 
@@ -1174,19 +1243,28 @@
         roleId: fallback.id
       });
       saveState();
-      renderRoleAssignments();
+      renderSetupView();
     }
 
     function removePlayerRow(idx) {
       if (state.setupDraft.length <= 6) return;
+      const removedName = (state.setupDraft[idx].name || '').trim();
       state.setupDraft.splice(idx, 1);
+      if (state.master && state.master.name === removedName) {
+        state.master.name = '';
+      }
       saveState();
-      renderRoleAssignments();
+      renderSetupView();
     }
 
     function randomizeRoles() {
       const level = parseInt(document.getElementById('setup-level').value, 10) || 1;
-      const count = state.setupDraft.length;
+      const activePlayers = getActiveGamePlayersDraft();
+      const count = activePlayers.length;
+      if (count < 5) {
+        showToast('Servono almeno 5 giocatori in gara oltre a Lu Cantastorie.', 'error');
+        return;
+      }
       const expectedTarantulas = Math.floor(count / 4);
 
       const tarantulaPool = ['tarantola_madre'];
@@ -1218,13 +1296,13 @@
       const finalDeck = [...tarantulaPool, ...paesaniPool];
       shuffleArray(finalDeck);
 
-      state.setupDraft.forEach((p, idx) => {
+      activePlayers.forEach((p, idx) => {
         p.roleId = finalDeck[idx];
       });
 
       saveState();
       renderRoleAssignments();
-      showToast(`Ruoli sorteggiati casualmente per ${count} giocatori (Livello ${level})!`, 'success');
+      showToast(`Ruoli sorteggiati casualmente per ${count} giocatori in gara (escluso Lu Cantastorie)!`, 'success');
     }
 
     function shuffleArray(arr) {
@@ -1237,41 +1315,51 @@
     function renderRoleAssignments() {
       const level = parseInt(document.getElementById('setup-level').value, 10) || 1;
       state.level = level;
-      const count = state.setupDraft.length;
+      const activePlayers = getActiveGamePlayersDraft();
+      const count = activePlayers.length;
       const expectedTarantulas = Math.floor(count / 4);
 
       document.getElementById('tarantula-quota-badge').textContent =
-        `${count} giocatori → ${expectedTarantulas} Tarantol${expectedTarantulas === 1 ? 'a' : 'e'} (inclusa Tarantola Madre) + Tamburellista + ≥1 Tabacchina`;
-      document.getElementById('btn-add-player').disabled = count >= 12;
+        `${count} giocatori in gara (escluso Cantastorie) → ${expectedTarantulas} Tarantol${expectedTarantulas === 1 ? 'a' : 'e'} (inclusa Tarantola Madre) + Tamburellista + ≥1 Tabacchina`;
+      const addBtn = document.getElementById('btn-add-player');
+      const isCampaignAfterGame1 = state.mode !== 'single' && (state.campaignGameNumber || 1) > 1;
+      if (addBtn) addBtn.disabled = state.setupDraft.length >= 12 || isCampaignAfterGame1;
 
       const availableRoles = ROLES_CATALOG.filter(r => r.level <= level);
       const container = document.getElementById('setup-players-list');
       container.innerHTML = '';
 
-      state.setupDraft.forEach((p, idx) => {
+      activePlayers.forEach((p, idx) => {
         if (!availableRoles.some(r => r.id === p.roleId)) {
           p.roleId = 'marito_nzinu';
         }
         const row = document.createElement('div');
-        row.className = 'bg-[#0b171d] border border-[#2f454d] rounded-xl p-3 flex items-center gap-2.5';
+        row.className = 'bg-[#0b171d] border border-[#2f454d] rounded-xl p-3 flex items-center justify-between gap-2.5';
 
         const optionsHtml = availableRoles.map(r =>
           `<option value="${r.id}" ${p.roleId === r.id ? 'selected' : ''}>${r.name} (Liv.${r.level} • ${r.soul})</option>`
         ).join('');
 
         row.innerHTML = `
-          <span class="w-6 h-6 rounded-full bg-[#efe3cc] text-[#1f1814] border border-[#2d221c] text-xs font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
-          <input type="text" value="${escapeHtml(p.name)}"
-            oninput="state.setupDraft[${idx}].name = this.value; saveState();"
-            class="w-1/2 bg-[#13252e] border border-[#3c5660] rounded-lg px-2.5 py-1.5 text-sm text-[#f5ebd6] focus:outline-none focus:border-[#d9b982]" />
-          <select onchange="state.setupDraft[${idx}].roleId = this.value; saveState();"
+          <div class="flex items-center gap-2 min-w-0 w-1/2">
+            <span class="w-6 h-6 rounded-full bg-[#efe3cc] text-[#1f1814] border border-[#2d221c] text-xs font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
+            <span class="text-sm font-bold text-[#f5ebd6] truncate">${escapeHtml((p.name || '').trim() || `Giocatore ${idx + 1}`)}</span>
+          </div>
+          <select onchange="setActivePlayerRole('${escapeHtml((p.name || '').trim())}', this.value)"
             class="w-1/2 bg-[#13252e] border border-[#3c5660] rounded-lg px-2 py-1.5 text-xs text-[#efe3cc] focus:outline-none focus:border-[#d9b982]">
             ${optionsHtml}
           </select>
-          ${count > 6 ? `<button onclick="removePlayerRow(${idx})" class="text-[#e37b73] hover:text-[#f5ebd6] text-xs px-1.5" title="Rimuovi">✕</button>` : ''}
         `;
         container.appendChild(row);
       });
+    }
+
+    function setActivePlayerRole(playerName, roleId) {
+      const target = state.setupDraft.find(p => (p.name || '').trim() === playerName);
+      if (target) {
+        target.roleId = roleId;
+        saveState();
+      }
     }
 
     function startGame() {
@@ -1284,24 +1372,39 @@
       const errBox = document.getElementById('setup-validation-msg');
       errBox.classList.add('hidden');
 
-      const names = state.setupDraft.map(p => p.name.trim());
-      if (names.some(n => !n)) {
-        errBox.textContent = 'Inserisci un nome valido per tutti i giocatori.';
+      const allNames = state.setupDraft.map(p => (p.name || '').trim());
+      if (allNames.some(n => !n)) {
+        errBox.textContent = 'Inserisci un nome valido per tutti i partecipanti.';
         errBox.classList.remove('hidden');
         return;
       }
-      if (new Set(names.map(n => n.toLowerCase())).size !== names.length) {
-        errBox.textContent = 'I nomi dei giocatori devono essere tutti diversi.';
+      if (new Set(allNames.map(n => n.toLowerCase())).size !== allNames.length) {
+        errBox.textContent = 'I nomi dei partecipanti devono essere tutti diversi: non puoi inserire o estrarre due volte lo stesso giocatore.';
         errBox.classList.remove('hidden');
         return;
       }
 
-      const assignedRoles = state.setupDraft.map(p => ROLES_CATALOG.find(r => r.id === p.roleId));
+      ensureMasterState();
+      const masterName = (state.master.name || '').trim();
+      if (!masterName || !allNames.includes(masterName)) {
+        errBox.textContent = 'Scegli o estrai Lu Cantastorie tra i partecipanti inseriti.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      const activeDrafts = state.setupDraft.filter(p => (p.name || '').trim() !== masterName);
+      if (activeDrafts.length < 5) {
+        errBox.textContent = 'Servono almeno 5 giocatori in gara oltre a Lu Cantastorie.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      const assignedRoles = activeDrafts.map(p => ROLES_CATALOG.find(r => r.id === p.roleId));
       const expectedTarantulas = Math.floor(assignedRoles.length / 4);
       const actualTarantulas = assignedRoles.filter(r => r.faction === 'Lycosa Tarantula').length;
 
       if (actualTarantulas !== expectedTarantulas) {
-        errBox.textContent = `Con ${assignedRoles.length} giocatori devono esserci esattamente ${expectedTarantulas} Tarantole (attualmente selezionate: ${actualTarantulas}).`;
+        errBox.textContent = `Con ${assignedRoles.length} giocatori in gara devono esserci esattamente ${expectedTarantulas} Tarantole (attualmente selezionate: ${actualTarantulas}).`;
         errBox.classList.remove('hidden');
         return;
       }
@@ -1345,7 +1448,7 @@
       state.chronicle = [];
       state.ballot = { candA: null, candB: null, ninaLinks: [], uzzeddhaIds: [], extraLifeIds: [], pezzenteInfo: null, replacedBoost: {} };
 
-      state.players = state.setupDraft.map((p, idx) => {
+      state.players = activeDrafts.map((p, idx) => {
         const r = ROLES_CATALOG.find(item => item.id === p.roleId);
         return {
           id: 'p_' + idx,
@@ -1369,15 +1472,9 @@
         };
       });
 
-      ensureMasterState();
-      const masterInp = document.getElementById('setup-master-name');
-      if (masterInp && masterInp.value.trim()) {
-        state.master.name = masterInp.value.trim();
-      } else if (!state.master.name || !state.master.name.trim()) {
-        state.master.name = 'Lu Cantastorie';
-      }
+      state.master.name = masterName;
       state.master.points = 2;
-      addChronicle(`Master (Lu Cantastorie): ${state.master.name} (+2 pt in classifica a fine partita). Partita avviata (Livello ${level}, ${state.players.length} giocatori). Tutti ricevono 3 Carte Azione.`);
+      addChronicle(`Lu Cantastorie (Master): ${state.master.name} (+2 pt in classifica a fine partita). Partita avviata (Livello ${level}, ${state.players.length} giocatori in gara). Tutti ricevono 3 Carte Azione.`);
       state.screen = 'game';
       resetTimer();
       saveState();
