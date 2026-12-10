@@ -165,20 +165,23 @@
           <div class="bg-[#0b171d] p-4 rounded-xl border border-[#2f454d]">
             <label class="block text-xs font-bold uppercase tracking-wider text-[#d9b982] mb-2">Livello Ruoli Attivo</label>
             <select id="setup-level" onchange="renderRoleAssignments()" class="w-full bg-[#13252e] border border-[#3c5660] rounded-xl px-3 py-2.5 text-sm text-[#f5ebd6] disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus:border-[#d9b982]">
-              <option value="1">Livello 1 – Piazza del paese (Tarantole, Tamburellista, Macara, Tabacchine, Mariti)</option>
-              <option value="2">Livello 2 – Fabbrica del tabacco (+ Massaru, Mescia, La Piccinna, La Tarantata)</option>
-              <option value="3">Livello 3 – Chiesa di Sant'Antonio Abate (+ Lu Mbriacune, Il Violinista, Tarantola Segreta, Lu Sacristanu)</option>
+              <option value="1">Livello 1 – Piazza del paese</option>
+              <option value="2">Livello 2 – Fabbrica del tabacco</option>
+              <option value="3">Livello 3 – Chiesa di Sant'Antonio Abate</option>
             </select>
             <p id="setup-level-lock-hint" class="hidden mt-1.5 text-[11px] text-[#e2c285]">Bloccato automaticamente dalla Campagna Crescente (Livello 1 → 2 → 3).</p>
           </div>
 
-          <div class="bg-[#0b171d] p-4 rounded-xl border border-[#2f454d] flex flex-col justify-between">
+          <div class="bg-[#0b171d] p-4 rounded-xl border border-[#2f454d] flex flex-col justify-between space-y-2.5">
             <div>
-              <span class="block text-xs font-bold uppercase tracking-wider text-[#d9b982] mb-1">Composizione Obbligatoria</span>
-              <p id="tarantula-quota-info" class="text-xs text-[#cbbda4]">Sempre 1 Tarantola Madre, 1 Tamburellista, almeno 1 Tabacchina; 1 Tarantola ogni 4 giocatori (inclusa Madre).</p>
+              <span class="block text-xs font-bold uppercase tracking-wider text-[#d9b982] mb-1">Composizione</span>
+              <div id="composition-mandatory-info" class="text-xs text-[#f5ebd6] space-y-1">
+                <p><strong class="text-[#e2c285]">Obbligatori:</strong> 1 Tarantola Madre, 1 Tamburellista – Uccio, almeno 1 Tabacchina; 1 Tarantola ogni 4 giocatori in gara (inclusa Madre).</p>
+              </div>
+              <div id="composition-remaining-info" class="mt-2 pt-2 border-t border-[#22343c] text-xs text-[#cbbda4] space-y-1"></div>
             </div>
-            <div id="tarantula-quota-badge" class="mt-2 inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-[#efe3cc] text-[#1f1814] border border-[#2d221c] w-fit">
-              6 giocatori → 1 Tarantola
+            <div id="tarantula-quota-badge" class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-[#efe3cc] text-[#1f1814] border border-[#2d221c] w-fit">
+              5 giocatori in gara → 1 Tarantola
             </div>
           </div>
         </div>
@@ -1321,6 +1324,37 @@
 
       document.getElementById('tarantula-quota-badge').textContent =
         `${count} giocatori in gara (escluso Cantastorie) → ${expectedTarantulas} Tarantol${expectedTarantulas === 1 ? 'a' : 'e'} (inclusa Tarantola Madre) + Tamburellista + ≥1 Tabacchina`;
+
+      const mandEl = document.getElementById('composition-mandatory-info');
+      const remEl = document.getElementById('composition-remaining-info');
+      if (mandEl) {
+        const extraTar = Math.max(0, expectedTarantulas - 1);
+        const tarDetail = extraTar > 0
+          ? `1 Tarantola Madre + ${extraTar} altr${extraTar === 1 ? 'a' : 'e'} Tarantol${extraTar === 1 ? 'a' : 'e'}`
+          : `1 Tarantola Madre (unica Tarantola prevista)`;
+        mandEl.innerHTML = `
+          <p><strong class="text-[#e2c285]">Obbligatori:</strong> ${tarDetail}, 1 Tamburellista – Uccio, ≥ 1 Tabacchina (Gina, Nina, Carmela, Pia o Rita).</p>
+        `;
+      }
+      if (remEl) {
+        const settingNames = {
+          1: 'Piazza del paese',
+          2: 'Fabbrica del tabacco',
+          3: "Chiesa di Sant'Antonio Abate"
+        };
+        const levelRoles = ROLES_CATALOG
+          .filter(r => r.level === level && r.id !== 'tarantola_madre' && r.id !== 'tamburellista')
+          .map(r => r.name);
+        const otherLevelsRoles = level > 1
+          ? ROLES_CATALOG
+              .filter(r => r.level < level && r.id !== 'tarantola_madre' && r.id !== 'tamburellista' && !r.isTabacchina)
+              .map(r => r.name)
+          : [];
+        const allOtherRoles = [...new Set([...levelRoles, ...otherLevelsRoles])];
+        remEl.innerHTML = `
+          <p><strong class="text-[#9ad0db]">Restanti ruoli (${escapeHtml(settingNames[level] || '')}):</strong> ${allOtherRoles.length > 0 ? escapeHtml(allOtherRoles.join(', ')) : 'Tabacchine (Gina, Nina, Carmela, Pia, Rita) e Mariti (Nzinu, Santinu, Tonino)'}.</p>
+        `;
+      }
       const addBtn = document.getElementById('btn-add-player');
       const isCampaignAfterGame1 = state.mode !== 'single' && (state.campaignGameNumber || 1) > 1;
       if (addBtn) addBtn.disabled = state.setupDraft.length >= 12 || isCampaignAfterGame1;
