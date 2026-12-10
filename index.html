@@ -941,26 +941,9 @@
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed) {
-            state = Object.assign(state, parsed);
-            // Apri sempre dalla schermata di configurazione iniziale quando si apre/ricarica il link
-            state.screen = 'setup';
-            state.phase = 'indagine';
-            if (Array.isArray(state.setupDraft) && state.setupDraft.length < 7) {
-              while (state.setupDraft.length < 7) {
-                state.setupDraft.push({
-                  name: `Giocatore ${state.setupDraft.length + 1}`,
-                  roleId: ''
-                });
-              }
-            }
-          }
-        }
+        localStorage.removeItem(STORAGE_KEY);
       } catch (e) {
-        console.warn('Ripristino stato non riuscito:', e);
+        console.warn('Pulizia localStorage non riuscita:', e);
       }
     }
 
