@@ -579,7 +579,7 @@
   <!-- BANNER ILLUSTRATO DI MONTERUGA (IN FONDO ALLA PAGINA) -->
   <div id="bottom-hero-banner" class="max-w-7xl w-full mx-auto px-3 sm:px-6 pt-2 pb-5">
     <div class="card-panel rounded-2xl overflow-hidden border-[#3c5660] shadow-xl">
-      <img src="banner-monteruga.jpg" alt="Illustrazione di Monteruga – Tarantulus"
+      <img src="photo_5825597553746055294_w.jpg" alt="Illustrazione di Monteruga – Tarantulus"
         class="w-full max-h-72 sm:max-h-96 object-cover object-bottom block" />
     </div>
   </div>
@@ -2759,10 +2759,10 @@
 
     function escapeHtml(str) {
       return String(str)
-        .replace(/&/g, '&')
-        .replace(/</g, '<')
-        .replace(/>/g, '>')
-        .replace(/"/g, '"');
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
     // ==================== MAIN RENDERING ====================
