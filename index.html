@@ -2492,7 +2492,6 @@
 
       if (segretaPickedSelf) {
         segreta.secretTarantulaRevealed = true;
-        dawnMessages.push('Monteruga si risveglia senza vittime nella notte!');
         addChronicle(`[Notte ${state.cycle}] La Tarantola Segreta (${segreta.name}) viene pizzicata/scelta: nessun morto stanotte e da ora gioca con le Tarantole.`);
       } else if (effectiveSegretaPick && activeTarantulas.length > 0) {
         let chosenTargetId = effectiveSegretaPick;
@@ -2558,8 +2557,8 @@
         }
       });
 
-      if (dawnMessages.length === 0) {
-        dawnMessages.push('Monteruga si risveglia senza vittime nella notte!');
+      if (nightDeaths.length === 0) {
+        dawnMessages.unshift('Monteruga si risveglia senza vittime nella notte!');
       }
 
       const violinistaStillAlive = state.level >= 3 && state.players.some(p => p.roleId === 'violinista' && p.alive);
