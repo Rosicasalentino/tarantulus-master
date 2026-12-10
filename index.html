@@ -182,6 +182,44 @@
           </div>
         </div>
 
+        <!-- MASTER (LU CANTASTORIE) -->
+        <div class="bg-[#0b171d] border border-[#3c5660] rounded-xl p-4 mb-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#d9b982]">Conduzione del Gioco</span>
+              <h3 class="font-display text-xl font-bold text-[#efe3cc]">Master – Lu Cantastorie</h3>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#efe3cc] text-[#1f1814] border border-[#2d221c]">
+              +2 pt in classifica a fine partita
+            </span>
+          </div>
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <div class="flex-1">
+              <label for="setup-master-name" class="block text-xs font-semibold text-[#cbbda4] mb-1">Nome del Master (Lu Cantastorie)</label>
+              <input type="text" id="setup-master-name" value="Lu Cantastorie"
+                oninput="updateMasterName(this.value)"
+                placeholder="Inserisci o estrai il nome del Master..."
+                class="w-full bg-[#13252e] border border-[#3c5660] rounded-xl px-3 py-2 text-sm text-[#f5ebd6] focus:outline-none focus:border-[#d9b982]" />
+            </div>
+            <div class="flex flex-wrap items-end gap-2 sm:pt-5">
+              <button onclick="pickMasterFromPlayers()" type="button"
+                class="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#182e38] hover:bg-[#22404e] text-[#efe3cc] border border-[#45606a] transition">
+                👤 Scegli da Giocatori
+              </button>
+              <button onclick="drawRandomMaster()" type="button"
+                class="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#efe3cc] hover:bg-[#e1d0b0] text-[#1f1814] border border-[#2d221c] transition shadow">
+                🎲 Estrai Master
+              </button>
+            </div>
+          </div>
+          <div id="setup-master-picker-row" class="hidden mt-3 pt-3 border-t border-[#243840] flex flex-wrap items-center gap-2">
+            <label for="setup-master-select" class="text-xs text-[#cbbda4]">Seleziona dalla lista giocatori:</label>
+            <select id="setup-master-select" onchange="selectMasterFromDropdown(this.value)"
+              class="bg-[#13252e] border border-[#3c5660] rounded-xl px-3 py-1.5 text-xs text-[#f5ebd6] focus:outline-none focus:border-[#d9b982]">
+            </select>
+          </div>
+        </div>
+
         <!-- PLAYERS LIST & ROLES -->
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <h3 class="font-display text-lg font-bold tracking-wide text-[#efe3cc]">Giocatori in Ordine Orario (6 – 12)</h3>
@@ -807,6 +845,11 @@
       level: 1,
       campaignGameNumber: 1,
       campaignScores: {}, // { playerName: totalPoints }
+      master: {
+        name: 'Lu Cantastorie',
+        roleName: 'Master – Lu Cantastorie',
+        points: 2
+      },
       cycle: 1,
       phase: 'indagine', // 'indagine' | 'ballottaggio' | 'tarantismo'
       players: [],
@@ -1059,9 +1102,64 @@
       renderRoleAssignments();
     }
 
+    function ensureMasterState() {
+      if (!state.master) {
+        state.master = { name: 'Lu Cantastorie', roleName: 'Master – Lu Cantastorie', points: 2 };
+      }
+      if (typeof state.master.points !== 'number') {
+        state.master.points = 2;
+      }
+    }
+
+    function updateMasterName(val) {
+      ensureMasterState();
+      state.master.name = val;
+      saveState();
+    }
+
+    function pickMasterFromPlayers() {
+      const pickerRow = document.getElementById('setup-master-picker-row');
+      const sel = document.getElementById('setup-master-select');
+      if (!pickerRow || !sel) return;
+      const names = state.setupDraft.map((p, idx) => (p.name || '').trim() || `Giocatore ${idx + 1}`);
+      sel.innerHTML = `<option value="">-- Seleziona un nome --</option>` + names.map(n =>
+        `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`
+      ).join('');
+      pickerRow.classList.toggle('hidden');
+    }
+
+    function selectMasterFromDropdown(val) {
+      if (!val) return;
+      ensureMasterState();
+      state.master.name = val;
+      const inp = document.getElementById('setup-master-name');
+      if (inp) inp.value = val;
+      saveState();
+      showToast(`Master (Lu Cantastorie) assegnato a ${val}.`, 'success');
+    }
+
+    function drawRandomMaster() {
+      ensureMasterState();
+      const candidateNames = state.setupDraft
+        .map((p, idx) => (p.name || '').trim() || `Giocatore ${idx + 1}`)
+        .filter(Boolean);
+      const pool = candidateNames.length > 0
+        ? candidateNames
+        : ['Lu Cantastorie', 'Don Carmelo', 'Zia Concetta', 'Mastro Ciccio'];
+      const chosen = pool[Math.floor(Math.random() * pool.length)];
+      state.master.name = chosen;
+      const inp = document.getElementById('setup-master-name');
+      if (inp) inp.value = chosen;
+      saveState();
+      showToast(`Estratto Master (Lu Cantastorie): ${chosen}!`, 'success');
+    }
+
     function renderSetupView() {
+      ensureMasterState();
       document.getElementById('setup-mode').value = state.mode;
       document.getElementById('setup-level').value = String(state.level);
+      const masterInp = document.getElementById('setup-master-name');
+      if (masterInp) masterInp.value = state.master.name || 'Lu Cantastorie';
       syncProgressiveLevelLock();
       renderRoleAssignments();
     }
@@ -1271,7 +1369,15 @@
         };
       });
 
-      addChronicle(`Partita avviata (Livello ${level}, ${state.players.length} giocatori). Tutti ricevono 3 Carte Azione.`);
+      ensureMasterState();
+      const masterInp = document.getElementById('setup-master-name');
+      if (masterInp && masterInp.value.trim()) {
+        state.master.name = masterInp.value.trim();
+      } else if (!state.master.name || !state.master.name.trim()) {
+        state.master.name = 'Lu Cantastorie';
+      }
+      state.master.points = 2;
+      addChronicle(`Master (Lu Cantastorie): ${state.master.name} (+2 pt in classifica a fine partita). Partita avviata (Livello ${level}, ${state.players.length} giocatori). Tutti ricevono 3 Carte Azione.`);
       state.screen = 'game';
       resetTimer();
       saveState();
@@ -2695,6 +2801,13 @@
         state.campaignScores[p.name] = (state.campaignScores[p.name] || 0) + p.totalPoints;
       });
 
+      ensureMasterState();
+      state.master.points = 2;
+      const masterDisplayName = (state.master.name && state.master.name.trim()) ? state.master.name.trim() : 'Lu Cantastorie';
+      state.master.name = masterDisplayName;
+      const masterScoreKey = `${masterDisplayName} (Master – Lu Cantastorie)`;
+      state.campaignScores[masterScoreKey] = (state.campaignScores[masterScoreKey] || 0) + state.master.points;
+
       document.getElementById('gameover-winner-title').textContent = `Vittoria: ${winningFaction}!`;
       document.getElementById('gameover-winner-desc').textContent = description;
       addChronicle(`FINE PARTITA: ${description}`);
@@ -2923,6 +3036,22 @@
       const tbody = document.getElementById('scoreboard-body');
       const sorted = [...state.players].sort((a, b) => b.totalPoints - a.totalPoints);
 
+      ensureMasterState();
+      const mName = (state.master.name && state.master.name.trim()) ? state.master.name.trim() : 'Lu Cantastorie';
+      const mPts = typeof state.master.points === 'number' ? state.master.points : 2;
+      const masterRowHtml = `
+        <tr class="bg-[#182b33]/70 hover:bg-[#1e3540]/80 border-t-2 border-[#d9b982]/40">
+          <td class="py-2.5 px-3 font-bold text-[#efe3cc]">🎭 ${escapeHtml(mName)}</td>
+          <td class="py-2.5 px-3 text-xs text-[#d9b982] font-semibold">Master – Lu Cantastorie</td>
+          <td class="py-2.5 px-3 text-xs"><span class="text-[#d9b982] font-semibold">Conduzione</span></td>
+          <td class="py-2.5 px-3 text-center font-mono text-[#8fa1a8]">—</td>
+          <td class="py-2.5 px-3 text-center font-mono text-[#8fa1a8]">—</td>
+          <td class="py-2.5 px-3 text-center font-mono text-[#7fd1ae] font-semibold">+${mPts}</td>
+          <td class="py-2.5 px-3 text-center font-mono text-[#8fa1a8]">—</td>
+          <td class="py-2.5 px-3 text-right font-bold text-[#7fd1ae] font-mono">${mPts} pt</td>
+        </tr>
+      `;
+
       tbody.innerHTML = sorted.map(p => `
         <tr class="hover:bg-[#162b34]/60">
           <td class="py-2.5 px-3 font-bold text-[#f5ebd6]">${escapeHtml(p.name)}</td>
@@ -2934,7 +3063,7 @@
           <td class="py-2.5 px-3 text-center font-mono">${p.soulmatePoints}</td>
           <td class="py-2.5 px-3 text-right font-bold text-[#efe3cc] font-mono">${p.totalPoints} pt</td>
         </tr>
-      `).join('');
+      `).join('') + masterRowHtml;
 
       const bannerEl = document.getElementById('campaign-next-banner');
       const bannerDoneEl = document.getElementById('campaign-banner-done-num');
