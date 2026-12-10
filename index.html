@@ -3108,7 +3108,7 @@
 
       const viewKey = `${state.screen}|${state.phase}|${state.cycle}|${state.level}|${state.campaignGameNumber}`;
       if (lastRenderedViewKey !== null && lastRenderedViewKey !== viewKey) {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: 'instant' });
       }
       lastRenderedViewKey = viewKey;
 
