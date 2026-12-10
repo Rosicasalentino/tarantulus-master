@@ -181,7 +181,7 @@
               <div id="composition-remaining-info" class="mt-2 pt-2 border-t border-[#22343c] text-xs text-[#cbbda4] space-y-1"></div>
             </div>
             <div id="tarantula-quota-badge" class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-[#efe3cc] text-[#1f1814] border border-[#2d221c] w-fit">
-              5 giocatori in gara → 1 Tarantola
+              6 giocatori in gara → 1 Tarantola
             </div>
           </div>
         </div>
@@ -191,7 +191,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div>
               <span class="text-[11px] font-bold uppercase tracking-wider text-[#d9b982]">Passo 1</span>
-              <h3 class="font-display text-xl font-bold text-[#efe3cc]">Nomi dei Partecipanti (6 – 12)</h3>
+              <h3 class="font-display text-xl font-bold text-[#efe3cc]">Nomi dei Partecipanti (7 – 13: 1 Cantastorie + 6–12 Giocatori)</h3>
               <p id="setup-names-campaign-note" class="hidden text-[11px] text-[#7fd1ae] mt-0.5">Campagna attiva: i nomi dei partecipanti sono già salvati dalla 1ª partita. Puoi procedere direttamente a <em>Lu Cantastorie</em> e ai ruoli.</p>
             </div>
             <button onclick="addPlayerRow()" id="btn-add-player" type="button"
@@ -237,7 +237,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div>
               <span class="text-[11px] font-bold uppercase tracking-wider text-[#d9b982]">Passo 3</span>
-              <h3 class="font-display text-lg font-bold tracking-wide text-[#efe3cc]">Ruoli dei Restanti Giocatori in Ordine Orario</h3>
+              <h3 class="font-display text-lg font-bold tracking-wide text-[#efe3cc]">Ruoli dei Restanti Giocatori in Ordine Orario (6 – 12)</h3>
             </div>
             <div class="flex flex-wrap gap-2">
               <button onclick="randomizeRoles()" type="button"
@@ -879,7 +879,8 @@
         { name: 'Giocatore 3', roleId: 'macara' },
         { name: 'Giocatore 4', roleId: 'tabacchina_gina' },
         { name: 'Giocatore 5', roleId: 'tabacchina_nina' },
-        { name: 'Giocatore 6', roleId: 'marito_nzinu' }
+        { name: 'Giocatore 6', roleId: 'marito_nzinu' },
+        { name: 'Giocatore 7', roleId: 'tabacchina_carmela' }
       ]
     };
 
@@ -937,6 +938,14 @@
           const parsed = JSON.parse(raw);
           if (parsed && parsed.screen) {
             state = Object.assign(state, parsed);
+            if (Array.isArray(state.setupDraft) && state.setupDraft.length < 7) {
+              while (state.setupDraft.length < 7) {
+                state.setupDraft.push({
+                  name: `Giocatore ${state.setupDraft.length + 1}`,
+                  roleId: 'tabacchina_carmela'
+                });
+              }
+            }
           }
         }
       } catch (e) {
@@ -1143,7 +1152,7 @@
 
       const count = state.setupDraft.length;
       if (addBtn) {
-        addBtn.disabled = count >= 12 || isCampaignAfterGame1;
+        addBtn.disabled = count >= 13 || isCampaignAfterGame1;
         addBtn.classList.toggle('hidden', isCampaignAfterGame1);
       }
       if (campNote) {
@@ -1156,7 +1165,7 @@
           <input type="text" value="${escapeHtml(p.name)}" ${isCampaignAfterGame1 ? 'disabled' : ''}
             oninput="handlePlayerNameEdit(${idx}, this.value)"
             class="flex-1 bg-[#0b171d] border border-[#3c5660] rounded-lg px-3 py-1.5 text-sm text-[#f5ebd6] disabled:opacity-70 focus:outline-none focus:border-[#d9b982]" />
-          ${(!isCampaignAfterGame1 && count > 6) ? `<button type="button" onclick="removePlayerRow(${idx})" class="text-[#e37b73] hover:text-[#f5ebd6] text-xs px-1.5" title="Rimuovi">✕</button>` : ''}
+          ${(!isCampaignAfterGame1 && count > 7) ? `<button type="button" onclick="removePlayerRow(${idx})" class="text-[#e37b73] hover:text-[#f5ebd6] text-xs px-1.5" title="Rimuovi">✕</button>` : ''}
         </div>
       `).join('');
     }
@@ -1237,7 +1246,7 @@
     }
 
     function addPlayerRow() {
-      if (state.setupDraft.length >= 12) return;
+      if (state.setupDraft.length >= 13) return;
       const used = new Set(state.setupDraft.map(p => p.roleId));
       const level = parseInt(document.getElementById('setup-level')?.value || state.level, 10) || 1;
       const fallback = ROLES_CATALOG.find(r => r.level <= level && r.faction === 'Paesani' && !used.has(r.id)) || { id: 'marito_nzinu' };
@@ -1250,7 +1259,7 @@
     }
 
     function removePlayerRow(idx) {
-      if (state.setupDraft.length <= 6) return;
+      if (state.setupDraft.length <= 7) return;
       const removedName = (state.setupDraft[idx].name || '').trim();
       state.setupDraft.splice(idx, 1);
       if (state.master && state.master.name === removedName) {
@@ -1264,8 +1273,8 @@
       const level = parseInt(document.getElementById('setup-level').value, 10) || 1;
       const activePlayers = getActiveGamePlayersDraft();
       const count = activePlayers.length;
-      if (count < 5) {
-        showToast('Servono almeno 5 giocatori in gara oltre a Lu Cantastorie.', 'error');
+      if (count < 6) {
+        showToast('Servono almeno 6 giocatori in gara oltre a Lu Cantastorie (minimo 7 partecipanti totali).', 'error');
         return;
       }
       const expectedTarantulas = Math.floor(count / 4);
@@ -1357,7 +1366,7 @@
       }
       const addBtn = document.getElementById('btn-add-player');
       const isCampaignAfterGame1 = state.mode !== 'single' && (state.campaignGameNumber || 1) > 1;
-      if (addBtn) addBtn.disabled = state.setupDraft.length >= 12 || isCampaignAfterGame1;
+      if (addBtn) addBtn.disabled = state.setupDraft.length >= 13 || isCampaignAfterGame1;
 
       const availableRoles = ROLES_CATALOG.filter(r => r.level <= level);
       const container = document.getElementById('setup-players-list');
@@ -1427,8 +1436,13 @@
       }
 
       const activeDrafts = state.setupDraft.filter(p => (p.name || '').trim() !== masterName);
-      if (activeDrafts.length < 5) {
-        errBox.textContent = 'Servono almeno 5 giocatori in gara oltre a Lu Cantastorie.';
+      if (activeDrafts.length < 6) {
+        errBox.textContent = 'Servono almeno 6 giocatori in gara oltre a Lu Cantastorie (minimo 7 partecipanti totali).';
+        errBox.classList.remove('hidden');
+        return;
+      }
+      if (activeDrafts.length > 12) {
+        errBox.textContent = 'Possono partecipare al massimo 12 giocatori in gara oltre a Lu Cantastorie (13 partecipanti totali).';
         errBox.classList.remove('hidden');
         return;
       }
