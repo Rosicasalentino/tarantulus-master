@@ -109,6 +109,12 @@
           Ciclo 1
         </span>
 
+        <!-- STOP ALARM BUTTON (APPEARS WHEN RINGING) -->
+        <button id="btn-alarm-stop" onclick="stopTambourineAlarm()"
+          class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#8e231c] hover:bg-[#a62b23] text-[#f5ebd6] border-2 border-[#efe3cc] animate-pulse transition shadow">
+          <span>🔕 Ferma Tamburello</span>
+        </button>
+
         <!-- UNDO BUTTON -->
         <button id="btn-undo" onclick="undoLastAction()" disabled
           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#182e38] hover:bg-[#213e4b] disabled:opacity-40 disabled:cursor-not-allowed text-[#efe3cc] border border-[#45606a] transition shadow">
@@ -291,11 +297,12 @@
                 <span class="text-xs font-bold uppercase tracking-wider text-[#d9b982]">Giorno • Ciclo <span class="cycle-num">1</span></span>
                 <h2 class="font-display text-2xl font-bold text-[#f5ebd6]">Fase Indagine & Confronto</h2>
               </div>
-              <!-- 5 Min Timer -->
+              <!-- 5 Min Timer + Tambourine Alarm Controls -->
               <div class="flex items-center gap-2 bg-[#091318] px-3 py-2 rounded-xl border border-[#334952]">
                 <span id="timer-display" class="font-mono text-lg font-bold text-[#efe3cc]">05:00</span>
                 <button onclick="toggleTimer()" id="btn-timer-toggle" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#efe3cc] hover:bg-[#dfd0b3] text-[#1f1814]">Avvia</button>
                 <button onclick="resetTimer()" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#182e38] hover:bg-[#23404d] text-[#cbbda4]">Reset</button>
+                <button onclick="toggleTestAlarm()" id="btn-alarm-test" title="Prova / Silenzia allarme tamburello" class="px-2 py-1 rounded-lg text-xs font-semibold bg-[#182e38] hover:bg-[#23404d] text-[#d9b982] border border-[#354c54]">🔔</button>
               </div>
             </div>
 
@@ -851,6 +858,127 @@
 
     const STORAGE_KEY = 'tarantulus_master_state_v7';
 
+    // ==================== TAMBOURINE ALARM (WEB AUDIO API) ====================
+    class TambourineAlarm {
+      constructor() {
+        this.ctx = null;
+        this.intervalId = null;
+        this.isPlaying = false;
+      }
+
+      unlock() {
+        if (!this.ctx) {
+          this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+      }
+
+      playHit(accent = false) {
+        this.unlock();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+        const duration = accent ? 0.18 : 0.12;
+        const bufferSize = Math.floor(this.ctx.sampleRate * duration);
+        const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = Math.random() * 2 - 1;
+        }
+
+        // Sonagli metallici (piattini del tamburello)
+        const noise = this.ctx.createBufferSource();
+        noise.buffer = buffer;
+
+        const highpass = this.ctx.createBiquadFilter();
+        highpass.type = 'highpass';
+        highpass.frequency.value = accent ? 4800 : 5600;
+
+        const gain = this.ctx.createGain();
+        gain.gain.setValueAtTime(accent ? 0.65 : 0.4, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + duration);
+
+        noise.connect(highpass);
+        highpass.connect(gain);
+        gain.connect(this.ctx.destination);
+        noise.start(now);
+
+        // Colpo grave sulla pelle del tamburello sui battiti accentati
+        if (accent) {
+          const osc = this.ctx.createOscillator();
+          const drumGain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(145, now);
+          osc.frequency.exponentialRampToValueAtTime(62, now + 0.12);
+
+          drumGain.gain.setValueAtTime(0.45, now);
+          drumGain.gain.exponentialRampToValueAtTime(0.01, now + 0.13);
+
+          osc.connect(drumGain);
+          drumGain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.14);
+        }
+      }
+
+      start() {
+        if (this.isPlaying) return;
+        this.unlock();
+        this.isPlaying = true;
+        updateAlarmButtonsUI();
+
+        // Ritmo pizzica salentina (terzina incalzante)
+        const playPattern = () => {
+          if (!this.isPlaying) return;
+          this.playHit(true);
+          setTimeout(() => { if (this.isPlaying) this.playHit(false); }, 140);
+          setTimeout(() => { if (this.isPlaying) this.playHit(false); }, 280);
+        };
+
+        playPattern();
+        this.intervalId = setInterval(playPattern, 460);
+      }
+
+      stop() {
+        if (this.intervalId) {
+          clearInterval(this.intervalId);
+          this.intervalId = null;
+        }
+        this.isPlaying = false;
+        updateAlarmButtonsUI();
+      }
+    }
+
+    const tambourineAlarm = new TambourineAlarm();
+
+    function stopTambourineAlarm() {
+      tambourineAlarm.stop();
+    }
+
+    function toggleTestAlarm() {
+      if (tambourineAlarm.isPlaying) {
+        tambourineAlarm.stop();
+      } else {
+        tambourineAlarm.start();
+        showToast('Allarme tamburello attivo (clicca 🔔 o Ferma Tamburello per silenziare).', 'info');
+      }
+    }
+
+    function updateAlarmButtonsUI() {
+      const stopBtn = document.getElementById('btn-alarm-stop');
+      const testBtn = document.getElementById('btn-alarm-test');
+      if (stopBtn) {
+        stopBtn.classList.toggle('hidden', !tambourineAlarm.isPlaying);
+      }
+      if (testBtn) {
+        testBtn.classList.toggle('ring-2', tambourineAlarm.isPlaying);
+        testBtn.classList.toggle('ring-[#d9b982]', tambourineAlarm.isPlaying);
+      }
+    }
+
     // ==================== APPLICATION STATE ====================
     let state = {
       screen: 'setup', // 'setup' | 'game' | 'gameover'
@@ -1066,6 +1194,7 @@
         'Nuova Partita',
         'Vuoi azzerare la partita in corso e tornare alla schermata di configurazione?',
         () => {
+          stopTambourineAlarm();
           undoStack = [];
           state.screen = 'setup';
           state.cycle = 1;
@@ -1446,6 +1575,12 @@
       }
 
       const assignedRoles = activeDrafts.map(p => ROLES_CATALOG.find(r => r.id === p.roleId));
+      if (assignedRoles.some(r => !r)) {
+        errBox.textContent = 'Assegna un ruolo a tutti i giocatori in gara prima di avviare la partita.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
       const expectedTarantulas = Math.floor(assignedRoles.length / 4);
       const actualTarantulas = assignedRoles.filter(r => r.faction === 'Lycosa Tarantula').length;
 
@@ -1535,6 +1670,9 @@
         timerInterval = null;
         btn.textContent = 'Riprendi';
       } else {
+        // Sblocca Web Audio API sull'interazione dell'utente
+        tambourineAlarm.unlock();
+        tambourineAlarm.stop();
         btn.textContent = 'Pausa';
         timerInterval = setInterval(() => {
           if (timerSeconds > 0) {
@@ -1544,6 +1682,7 @@
             clearInterval(timerInterval);
             timerInterval = null;
             btn.textContent = 'Scaduto';
+            tambourineAlarm.start();
             showToast('Tempo della Fase Indagine scaduto!', 'info');
           }
         }, 1000);
@@ -1555,6 +1694,7 @@
         clearInterval(timerInterval);
         timerInterval = null;
       }
+      tambourineAlarm.stop();
       timerSeconds = 300;
       const btn = document.getElementById('btn-timer-toggle');
       if (btn) btn.textContent = 'Avvia';
@@ -1784,13 +1924,13 @@
         ? state.players.find(p => p.seat === state.lastDeadIndex)
         : null;
 
-      // Se non ci sono ancora laurieddri eliminati e c'è parità sui voti tra i candidati di testa, salta il Ballottaggio
       if (state.lastDeadIndex < 0 && sorted.length >= 2) {
         const vFirst = voteMap[sorted[0].id] || 0;
         const vSecond = voteMap[sorted[1].id] || 0;
         const tiedAtSecond = sorted.slice(1).filter(p => (voteMap[p.id] || 0) === vSecond);
         if (vFirst === vSecond || tiedAtSecond.length > 1) {
           pushUndoSnapshot();
+          stopTambourineAlarm();
           state.phase = 'tarantismo';
           const skipMsg = 'Nomina Ballottaggio saltata per parità senza alcun laurieddru eliminato. Si passa al Tarantismo.';
           addChronicle(skipMsg);
@@ -1807,6 +1947,7 @@
       }
 
       pushUndoSnapshot();
+      stopTambourineAlarm();
       state.players.forEach(p => { p.handBeforeBallot = p.handCount; });
       state.ballot = {
         candA: sorted[0].id,
@@ -1856,6 +1997,7 @@
 
     function skipFirstBallottaggio() {
       pushUndoSnapshot();
+      stopTambourineAlarm();
       state.phase = 'tarantismo';
       addChronicle('Fine Fase Indagine (Ciclo 1): Ballottaggio saltato. Inizia la Fase Tarantismo.');
       saveState();
@@ -2088,7 +2230,7 @@
           break;
 
         case '06':
-          addChronicle(`[Difendi] ${actor.name} gioca #06 A Raccogliere Zanguni contro ${target ? target.name : 'l\'avversario'}.`);
+          addChronicle(`[Difendi] ${actor.name} gioca #06 A Raccogliere Zanguni contro ${target ? target.name : 'l'avversario'}.`);
           break;
 
         case '07':
@@ -2296,8 +2438,6 @@
 
     // ==================== TARANTISMO (FIXED NIGHT SCRIPT - REGOLAMENTO v7) ====================
     function getTarantulaBiteablePlayers(alivePlayers) {
-      // Le Tarantole indicano tra i giocatori vivi non appartenenti alle Tarantole note;
-      // se la Tarantola Segreta è viva e non ancora scoperta, può essere indicata come bersaglio
       return alivePlayers.filter(
         p => p.faction !== 'Lycosa Tarantula' || (p.roleId === 'tarantola_segreta' && !p.secretTarantulaRevealed)
       );
@@ -2360,7 +2500,6 @@
       const segretaPlayer = state.players.find(p => p.roleId === 'tarantola_segreta');
       const segretaAlive = !!(segretaPlayer && segretaPlayer.alive);
       const segretaUnrevealed = !!(segretaAlive && !segretaPlayer.secretTarantulaRevealed);
-      // Le Tarantole note (esclusa la Tarantola Segreta non ancora scoperta) svolgono il morso notturno
       const activeTarantulas = state.players.filter(p =>
         p.faction === 'Lycosa Tarantula' &&
         p.alive &&
@@ -2883,7 +3022,6 @@
         return true;
       }
 
-      // Se l'unica Tarantola viva è una Tarantola Segreta non ancora scoperta, non può agire né far scattare la vittoria delle Tarantole
       const knownTarantulasAlive = activeTarantulas.filter(
         p => p.roleId !== 'tarantola_segreta' || p.secretTarantulaRevealed
       );
@@ -2900,6 +3038,7 @@
     }
 
     function finalizeGame(winningFaction, description) {
+      stopTambourineAlarm();
       state.screen = 'gameover';
 
       const deadTarantulasCount = state.players.filter(p => !p.alive && p.faction === 'Lycosa Tarantula').length;
@@ -2963,6 +3102,7 @@
 
     function startNextCampaignGame() {
       if (state.campaignGameNumber >= 3) return;
+      stopTambourineAlarm();
       state.campaignGameNumber += 1;
       if (state.mode === 'progressive') {
         state.level = Math.min(3, state.campaignGameNumber);
