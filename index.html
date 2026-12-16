@@ -119,7 +119,7 @@
 
         <button onclick="toggleDeckModal(true)"
           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#efe3cc] hover:bg-[#e2d1b2] text-[#1f1814] border border-[#2d221c] transition shadow-sm">
-          <span>📜 Mazzo 80 Carte</span>
+          <span>📜 Mazzo 90 Carte</span>
         </button>
 
         <button onclick="confirmReset()"
@@ -287,7 +287,7 @@
           </div>
 
           <div class="card-panel rounded-2xl p-5">
-            <h3 class="font-display text-xl font-bold text-[#efe3cc] mb-1">Registra Carta Indagine (#11 – #26)</h3>
+            <h3 class="font-display text-xl font-bold text-[#efe3cc] mb-1">Registra Carta Indagine (#11 – #28)</h3>
             <div id="ind-card-banner" class="p-3 rounded-xl bg-[#0b171d] border border-[#2c4048] text-xs text-[#8fa1a8] mb-4">
               Nessuna carta Indagine selezionata.
             </div>
@@ -313,7 +313,7 @@
             <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
               <label class="inline-flex items-center gap-2 text-xs text-[#d9b982] cursor-pointer">
                 <input type="checkbox" id="ind-cancelled" class="rounded bg-[#0b171d] border-[#4d6670] text-[#8e231c] focus:ring-0" />
-                <span>Annullata dal bersaglio con <strong>#26 Lettera Stracciata</strong> (consuma comunque la carta)</span>
+                <span>Annullata dal bersaglio con <strong>#28 Lettera Stracciata</strong> (consuma comunque la carta)</span>
               </label>
               <button onclick="recordIndagineCard()"
                 class="px-4 py-2 rounded-xl text-xs font-bold bg-[#efe3cc] hover:bg-[#e0cfa9] text-[#1f1814] border border-[#2d221c] shadow transition">
@@ -596,8 +596,8 @@
     <div class="card-panel rounded-2xl max-w-4xl w-full max-h-[88vh] flex flex-col shadow-2xl border-[#d9b982]/50">
       <div class="p-4 sm:p-5 border-b border-[#2e444c] flex items-center justify-between">
         <div>
-          <h3 class="font-display text-2xl font-bold text-[#efe3cc]">Archivio Ufficiale – Mazzo da 80 Carte Azione</h3>
-          <p class="text-xs text-[#b8ab96]">26 tipologie uniche: 12 Difendi • 8 Pizzica • 60 Indagine</p>
+          <h3 class="font-display text-2xl font-bold text-[#efe3cc]">Archivio Ufficiale – Mazzo da 90 Carte Azione</h3>
+          <p class="text-xs text-[#b8ab96]">29 tipologie uniche: 12 Difendi • 8 Pizzica • 66 Indagine • 4 Medaglione</p>
         </div>
         <button onclick="toggleDeckModal(false)" class="px-3 py-1.5 rounded-xl bg-[#efe3cc] hover:bg-[#e1d0b0] text-[#1f1814] text-xs font-bold">Chiudi ✕</button>
       </div>
@@ -701,22 +701,25 @@
       { id: '08', type: 'Attacco', copies: 2, title: '#08 Dipendenti Fino alla Morte', verse: 'E damme la manu e stringimela forte / e fino alla morte e nu me bandunare', targetType: 'alive_other', desc: 'Legame permanente fino a fine partita: se uno dei due muore durante una Fase Tarantismo, anche l’altro muore.' },
       { id: '09', type: 'Attacco', copies: 2, title: '#09 Persi la Voce', verse: 'Nu pozzu chiù cantare, persi la voce, l’ho persa ieri sera alla fornace', targetType: 'alive_non_ballot', desc: 'Mandi un altro giocatore vivo al Ballottaggio al posto tuo. Se il sostituto vince, ottiene +3 punti in totale.' },
       { id: '10', type: 'Attacco', copies: 2, title: '#10 La Figura de lu Pezzente', verse: 'Se te la piji senza niente fai la figura de lu pezzente', targetType: 'opponent', desc: 'Scopri dal Master l’anima dell’avversario al Ballottaggio. Lui guadagna +1 pt extra garantito (anche se muore), tu rinunci al +1 pt vittoria.' },
-      { id: '11', type: 'Indagine', copies: 3, title: '#11 Voci dall’Aldilà – Fazzoletto', verse: 'A una a una le sentia cantare pariane lu ruciu te lu mare', targetType: 'dead', desc: 'Chiedi a un laurieddrhu se in vita possedeva un fazzoletto (può rispondere Sì/No).' },
-      { id: '12', type: 'Indagine', copies: 3, title: '#12 Voci dall’Aldilà – Bottiglia', verse: 'A una a una le sentia cantare pariane lu ruciu te lu mare', targetType: 'dead', desc: 'Chiedi a un laurieddrhu se in vita possedeva una bottiglia (può rispondere Sì/No).' },
-      { id: '13', type: 'Indagine', copies: 3, title: '#13 Voci dall’Aldilà – Crocifisso', verse: 'A una a una le sentia cantare pariane lu ruciu te lu mare', targetType: 'dead', desc: 'Chiedi a un laurieddrhu se in vita possedeva un crocifisso (può rispondere Sì/No).' },
-      { id: '14', type: 'Indagine', copies: 3, title: '#14 Voci dall’Aldilà – Libro', verse: 'A una a una le sentia cantare pariane lu ruciu te lu mare', targetType: 'dead', desc: 'Chiedi a un laurieddrhu se in vita possedeva un libro (può rispondere Sì/No).' },
-      { id: '15', type: 'Indagine', copies: 3, title: '#15 Voci dall’Aldilà – Copricapo', verse: 'A una a una le sentia cantare pariane lu ruciu te lu mare', targetType: 'dead', desc: 'Chiedi a un laurieddrhu se in vita possedeva un copricapo (può rispondere Sì/No).' },
-      { id: '16', type: 'Indagine', copies: 3, title: '#16 Voci dall’Aldilà – Foglia', verse: 'A una a una le sentia cantare pariane lu ruciu te lu mare', targetType: 'dead', desc: 'Chiedi a un laurieddrhu se in vita possedeva una foglia (può rispondere Sì/No).' },
-      { id: '17', type: 'Indagine', copies: 3, title: '#17 Voci dall’Aldilà – Strumento Musicale', verse: 'A una a una le sentia cantare pariane lu ruciu te lu mare', targetType: 'dead', desc: 'Chiedi a un laurieddrhu se in vita possedeva uno strumento musicale (può rispondere Sì/No).' },
-      { id: '18', type: 'Indagine', copies: 4, title: '#18 Oggetto Nascosto – Fazzoletto', verse: 'Mentre ca la uardai la tinni mente / Comu n’aceddhru ni spariu te nanti', targetType: 'alive_other', desc: 'Chiedi a un giocatore vivo se possiede un fazzoletto (risponde Sì o No).' },
-      { id: '19', type: 'Indagine', copies: 4, title: '#19 Oggetto Nascosto – Foglia', verse: 'Mentre ca la uardai la tinni mente / Comu n’aceddhru ni spariu te nanti', targetType: 'alive_other', desc: 'Chiedi a un giocatore vivo se possiede una foglia (risponde Sì o No).' },
-      { id: '20', type: 'Indagine', copies: 4, title: '#20 Oggetto Nascosto – Strumento Musicale', verse: 'Mentre ca la uardai la tinni mente / Comu n’aceddhru ni spariu te nanti', targetType: 'alive_other', desc: 'Chiedi a un giocatore vivo se possiede uno strumento musicale (risponde Sì o No).' },
-      { id: '21', type: 'Indagine', copies: 4, title: '#21 Oggetto Nascosto – Libro', verse: 'Mentre ca la uardai la tinni mente / Comu n’aceddhru ni spariu te nanti', targetType: 'alive_other', desc: 'Chiedi a un giocatore vivo se possiede un libro (risponde Sì o No).' },
-      { id: '22', type: 'Indagine', copies: 4, title: '#22 Oggetto Nascosto – Crocifisso', verse: 'Mentre ca la uardai la tinni mente / Comu n’aceddhru ni spariu te nanti', targetType: 'alive_other', desc: 'Chiedi a un giocatore vivo se possiede un crocifisso (risponde Sì o No).' },
-      { id: '23', type: 'Indagine', copies: 4, title: '#23 Oggetto Nascosto – Copricapo', verse: 'Mentre ca la uardai la tinni mente / Comu n’aceddhru ni spariu te nanti', targetType: 'alive_other', desc: 'Chiedi a un giocatore vivo se possiede un copricapo (risponde Sì o No).' },
-      { id: '24', type: 'Indagine', copies: 4, title: '#24 Oggetto Nascosto – Bottiglia', verse: 'Mentre ca la uardai la tinni mente / Comu n’aceddhru ni spariu te nanti', targetType: 'alive_other', desc: 'Chiedi a un giocatore vivo se possiede una bottiglia (risponde Sì o No).' },
-      { id: '25', type: 'Indagine', copies: 4, title: '#25 Il Colore del Fazzoletto', verse: 'Te l’ura ca te vitti te ‘mmirai nu segnu fici a menzu, l’occhi toi', targetType: 'alive_other', desc: 'Chiedi a un giocatore vivo il colore del fazzoletto sulla sua carta (o "Non ho un fazzoletto").' },
-      { id: '26', type: 'Indagine', copies: 7, title: '#26 Lettera Stracciata (Reazione)', verse: 'E la lèttera ca me tèsti jèu l’àggiu fàtta pèzzi pèzzi', targetType: 'alive_other', desc: 'Reazione in Fase Indagine: annulla e scarta la Carta Indagine appena giocata contro di te.' }
+      { id: '11', type: 'Indagine', copies: 2, title: '#11 Voci dall’Aldilà – Fazzoletto', verse: 'A una a una le sentia cantare pariane lu ruciu te lu mare', targetType: 'dead', desc: 'Chiedi a un laurieddrhu se in vita possedeva un fazzoletto (risponde Sì/No).' },
+      { id: '12', type: 'Indagine', copies: 2, title: '#12 Voci dall’Aldilà – Bottiglia', verse: 'A una a una le sentia cantare pariane lu ruciu te lu mare', targetType: 'dead', desc: 'Chiedi a un laurieddrhu se in vita possedeva una bottiglia (risponde Sì/No).' },
+      { id: '13', type: 'Indagine', copies: 2, title: '#13 Voci dall’Aldilà – Crocifisso', verse: 'A una a una le sentia cantare pariane lu ruciu te lu mare', targetType: 'dead', desc: 'Chiedi a un laurieddrhu se in vita possedeva un crocifisso (risponde Sì/No).' },
+      { id: '14', type: 'Indagine', copies: 2, title: '#14 Voci dall’Aldilà – Libro', verse: 'A una a una le sentia cantare pariane lu ruciu te lu mare', targetType: 'dead', desc: 'Chiedi a un laurieddrhu se in vita possedeva un libro (risponde Sì/No).' },
+      { id: '15', type: 'Indagine', copies: 2, title: '#15 Voci dall’Aldilà – Chiave', verse: 'A una a una le sentia cantare pariane lu ruciu te lu mare', targetType: 'dead', desc: 'Chiedi a un laurieddrhu se in vita possedeva una chiave (risponde Sì/No).' },
+      { id: '16', type: 'Indagine', copies: 2, title: '#16 Voci dall’Aldilà – Foglia', verse: 'A una a una le sentia cantare pariane lu ruciu te lu mare', targetType: 'dead', desc: 'Chiedi a un laurieddrhu se in vita possedeva una foglia (risponde Sì/No).' },
+      { id: '17', type: 'Indagine', copies: 2, title: '#17 Voci dall’Aldilà – Strumento Musicale', verse: 'A una a una le sentia cantare pariane lu ruciu te lu mare', targetType: 'dead', desc: 'Chiedi a un laurieddrhu se in vita possedeva uno strumento musicale (risponde Sì/No).' },
+      { id: '18', type: 'Indagine', copies: 2, title: '#18 Voci dall’Aldilà – Coppula', verse: 'A una a una le sentia cantare pariane lu ruciu te lu mare', targetType: 'dead', desc: 'Chiedi a un laurieddrhu se in vita possedeva una coppula (risponde Sì/No).' },
+      { id: '19', type: 'Indagine', copies: 4, title: '#19 Oggetto Nascosto – Fazzoletto', verse: 'Mentre ca la uardai la tinni mente / Comu n’aceddhru ni spariu te nanti', targetType: 'alive_other', desc: 'Chiedi a un giocatore vivo se possiede un fazzoletto (risponde Sì o No).' },
+      { id: '20', type: 'Indagine', copies: 4, title: '#20 Oggetto Nascosto – Foglia', verse: 'Mentre ca la uardai la tinni mente / Comu n’aceddhru ni spariu te nanti', targetType: 'alive_other', desc: 'Chiedi a un giocatore vivo se possiede una foglia (risponde Sì o No).' },
+      { id: '21', type: 'Indagine', copies: 4, title: '#21 Oggetto Nascosto – Strumento Musicale', verse: 'Mentre ca la uardai la tinni mente / Comu n’aceddhru ni spariu te nanti', targetType: 'alive_other', desc: 'Chiedi a un giocatore vivo se possiede uno strumento musicale (risponde Sì o No).' },
+      { id: '22', type: 'Indagine', copies: 4, title: '#22 Oggetto Nascosto – Libro', verse: 'Mentre ca la uardai la tinni mente / Comu n’aceddhru ni spariu te nanti', targetType: 'alive_other', desc: 'Chiedi a un giocatore vivo se possiede un libro (risponde Sì o No).' },
+      { id: '23', type: 'Indagine', copies: 4, title: '#23 Oggetto Nascosto – Crocifisso', verse: 'Mentre ca la uardai la tinni mente / Comu n’aceddhru ni spariu te nanti', targetType: 'alive_other', desc: 'Chiedi a un giocatore vivo se possiede un crocifisso (risponde Sì o No).' },
+      { id: '24', type: 'Indagine', copies: 4, title: '#24 Oggetto Nascosto – Chiave', verse: 'Mentre ca la uardai la tinni mente / Comu n’aceddhru ni spariu te nanti', targetType: 'alive_other', desc: 'Chiedi a un giocatore vivo se possiede una chiave (risponde Sì o No).' },
+      { id: '25', type: 'Indagine', copies: 4, title: '#25 Oggetto Nascosto – Bottiglia', verse: 'Mentre ca la uardai la tinni mente / Comu n’aceddhru ni spariu te nanti', targetType: 'alive_other', desc: 'Chiedi a un giocatore vivo se possiede una bottiglia (risponde Sì o No).' },
+      { id: '26', type: 'Indagine', copies: 4, title: '#26 Oggetto Nascosto – Coppula', verse: 'Te l’ura ca te vitti te ‘mmirai nu segnu fici a menzu, l’occhi toi', targetType: 'alive_other', desc: 'Chiedi a un giocatore vivo se possiede una coppula (risponde Sì o No).' },
+      { id: '27', type: 'Indagine', copies: 4, title: '#27 Il Colore del Fazzoletto', verse: 'Te l’ura ca te vitti te ‘mmirai nu segnu fici a menzu, l’occhi toi', targetType: 'alive_other', desc: 'Chiedi a un giocatore vivo il colore del fazzoletto sulla sua carta (o "Non ho un fazzoletto").' },
+      { id: '28', type: 'Indagine', copies: 14, title: '#28 Lettera Stracciata (Reazione)', verse: 'E la lèttera ca me tèsti jèu l’àggiu fàtta pèzzi pèzzi', targetType: 'alive_other', desc: 'Reazione in Fase Indagine: annulla e scarta la Carta Indagine appena giocata contro di te.' },
+      { id: '29', type: 'Medaglione', copies: 4, title: '#29 Carta Medaglione', verse: 'Lu Santu Paulu mia miraculusu, famme la grazia a mie ca su carusu', targetType: 'self', desc: 'Alla fine di una Fase Tarantismo, dopo che il Master annuncia la tua morte, puoi usarla per annullare il morso e sopravvivere.' }
     ];
 
     const STORAGE_KEY = 'tarantulus_master_state_v7';
@@ -1702,7 +1705,7 @@
       };
       state.actionLogs.unshift(entry);
       addChronicle(
-        `[Indagine] ${actor.name} gioca "${card.title}" verso ${target.name}${cancelled ? ' (ANNULLATA da #26 Lettera Stracciata)' : ''}${note ? ' – ' + note : ''}.`
+        `[Indagine] ${actor.name} gioca "${card.title}" verso ${target.name}${cancelled ? ' (ANNULLATA da #28 Lettera Stracciata)' : ''}${note ? ' – ' + note : ''}.`
       );
 
       document.getElementById('ind-note').value = '';
@@ -3262,7 +3265,7 @@
       }
       const body = document.getElementById('modal-deck-body');
       body.innerHTML = ACTION_CARDS.map(c => {
-        const tag = c.type === 'Attacco' ? 'Pizzica (Attacco)' : (c.type === 'Difesa' ? 'Difendi (Difesa)' : 'Indagine');
+        const tag = c.type === 'Attacco' ? 'Pizzica (Attacco)' : (c.type === 'Difesa' ? 'Difendi (Difesa)' : (c.type === 'Medaglione' ? 'Medaglione (Tarantismo)' : 'Indagine'));
         return `
           <div class="parchment-note p-3 rounded-xl">
             <div class="flex items-center justify-between gap-2 mb-1">
