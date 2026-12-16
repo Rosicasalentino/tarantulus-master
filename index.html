@@ -1,673 +1,4 @@
-<!DOCTYPE html>
-<html lang="it">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tarantulus – Plancia di Regia del Master</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400&family=Patrick+Hand&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --night-deep: #091318;
-      --night-card: #102028;
-      --night-elevated: #162a34;
-      --parchment: #efe3cc;
-      --parchment-dark: #dfd0b3;
-      --ink-dark: #1f1814;
-      --ink-muted: #5a4b41;
-      --crimson: #8e231c;
-      --ochre: #b57b2a;
-    }
-    body {
-      font-family: 'Literata', Georgia, serif;
-      background-color: var(--night-deep);
-      background-image:
-        radial-gradient(circle at 15% 10%, rgba(33, 66, 78, 0.35) 0%, transparent 45%),
-        radial-gradient(circle at 85% 90%, rgba(22, 48, 58, 0.4) 0%, transparent 50%),
-        linear-gradient(180deg, #070f13 0%, #0d1b22 50%, #081116 100%);
-      color: var(--parchment);
-    }
-    .font-display {
-      font-family: 'Patrick Hand', cursive, sans-serif;
-      letter-spacing: 0.04em;
-    }
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #0b161c;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #4e4234;
-      border-radius: 9999px;
-      border: 1px solid #26201a;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #7b664f;
-    }
-    .card-parchment-header {
-      background: linear-gradient(180deg, #f5ebd6 0%, #e6d6b8 100%);
-      color: #1f1814;
-      border: 2px solid #2b211b;
-      box-shadow: 0 4px 0 #18120f, 0 10px 20px rgba(0, 0, 0, 0.45);
-    }
-    .card-panel {
-      background: linear-gradient(180deg, #11222a 0%, #0d1b22 100%);
-      border: 1.5px solid #354c54;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(239, 227, 204, 0.08);
-    }
-    .parchment-note {
-      background: linear-gradient(180deg, #f3e8d2 0%, #e5d5b5 100%);
-      color: #211915;
-      border: 1.5px solid #2d221c;
-      box-shadow: 0 3px 0 #1a1410;
-    }
-    .soul-seal {
-      border-radius: 9999px;
-      border: 2px solid #241b16;
-      box-shadow: inset 0 0 0 2px rgba(243, 232, 210, 0.65);
-    }
-  </style>
-</head>
-<body class="min-h-screen flex flex-col selection:bg-[#8e231c] selection:text-[#f5ebd6]">
 
-  <header class="bg-[#0b171d]/95 backdrop-blur border-b-2 border-[#364b52] sticky top-0 z-30 shadow-xl">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-full bg-[#131110] flex items-center justify-center shadow-md border-2 border-[#e8dac0] ring-2 ring-[#241b16]">
-          <svg class="w-7 h-7 text-[#efe3cc]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-            <circle cx="12" cy="12" r="9" stroke-dasharray="2 2" opacity="0.45"/>
-            <circle cx="12" cy="10.5" r="2.3" fill="currentColor"/>
-            <ellipse cx="12" cy="15.2" rx="3.2" ry="3.8" fill="currentColor"/>
-            <path d="M9.5 10L4.5 6.5M14.5 10l5-3.5M8.8 12l-5 1.2M15.2 12l5 1.2M9 14.5l-4.5 4M15 14.5l4.5 4M9.8 17.5l-2 4M14.2 17.5l2 4" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <div class="card-parchment-header px-3.5 py-1 rounded-xl">
-          <div class="flex items-center gap-2">
-            <span class="text-[10px] font-bold tracking-widest uppercase text-[#5a4b41]">✦</span>
-            <h1 class="font-display text-xl sm:text-2xl font-bold tracking-wider text-[#1f1814] leading-none">TARANTULUS</h1>
-            <span class="text-[10px] font-bold tracking-widest uppercase text-[#5a4b41]">✦</span>
-          </div>
-          <p class="text-[11px] font-semibold text-[#5a4b41] leading-tight mt-0.5">Plancia del Master • Villaggio di Monteruga</p>
-        </div>
-      </div>
-
-      <div class="flex flex-wrap items-center gap-2">
-        <span id="badge-mode" class="hidden sm:inline-flex items-center px-3 py-1 rounded-xl text-xs font-semibold bg-[#13262f] text-[#efe3cc] border border-[#3a525b]">
-          Setup Partita
-        </span>
-        <span id="badge-cycle" class="inline-flex items-center px-3 py-1 rounded-xl text-xs font-bold bg-[#efe3cc] text-[#1f1814] border-2 border-[#2a201a] shadow-sm">
-          Ciclo 1
-        </span>
-
-        <button id="btn-alarm-stop" onclick="stopTambourineAlarm()"
-          class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#8e231c] hover:bg-[#a62b23] text-[#f5ebd6] border-2 border-[#efe3cc] animate-pulse transition shadow">
-          <span>🔕 Ferma Tamburello</span>
-        </button>
-
-        <button id="btn-undo" onclick="undoLastAction()" disabled
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#182e38] hover:bg-[#213e4b] disabled:opacity-40 disabled:cursor-not-allowed text-[#efe3cc] border border-[#45606a] transition shadow">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 15L3 9m0 0l6-6M3 9h12a6 6 0 010 12h-3"/>
-          </svg>
-          <span>Annulla</span>
-          <span id="undo-count" class="px-1.5 py-0.2 rounded-full bg-black/40 text-[10px]">0</span>
-        </button>
-
-        <button onclick="toggleDeckModal(true)"
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#efe3cc] hover:bg-[#e2d1b2] text-[#1f1814] border border-[#2d221c] transition shadow-sm">
-          <span>📜 Mazzo 90 Carte</span>
-        </button>
-
-        <button onclick="confirmReset()"
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#6e1d17] hover:bg-[#8c241c] text-[#f5ebd6] border border-[#a83b32]/60 transition shadow-sm">
-          <span>Nuova Partita</span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
-
-  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5">
-    <section id="view-setup" class="space-y-6">
-      <div class="card-panel rounded-2xl p-5 sm:p-6">
-        <div class="parchment-note rounded-xl px-4 py-3 mb-5 flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="font-display text-2xl font-bold text-[#1f1814] leading-tight">1. Configurazione Partita & Campagna</h2>
-            <p class="text-xs sm:text-sm text-[#4a3d35]">Segui i passaggi in ordine: prima i nomi dei partecipanti, poi <em>Lu Cantastorie</em> (Master), infine l'assegnazione dei ruoli senza duplicati.</p>
-          </div>
-          <span id="setup-campaign-step-pill" class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-[#1f1814] text-[#efe3cc]">Monteruga</span>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-          <div class="bg-[#0b171d] p-4 rounded-xl border border-[#2f454d]">
-            <label class="block text-xs font-bold uppercase tracking-wider text-[#d9b982] mb-2">Modalità Partita</label>
-            <select id="setup-mode" onchange="handleSetupModeChange()" class="w-full bg-[#13252e] border border-[#3c5660] rounded-xl px-3 py-2.5 text-sm text-[#f5ebd6] focus:outline-none focus:border-[#d9b982]">
-              <option value="single">Partita Singola</option>
-              <option value="progressive">Campagna Crescente (Liv. 1 → 2 → 3)</option>
-              <option value="fixed3">Campagna Singolo Livello (3 Partite)</option>
-            </select>
-          </div>
-
-          <div class="bg-[#0b171d] p-4 rounded-xl border border-[#2f454d]">
-            <label class="block text-xs font-bold uppercase tracking-wider text-[#d9b982] mb-2">Livello Ruoli Attivo</label>
-            <select id="setup-level" onchange="renderRoleAssignments()" class="w-full bg-[#13252e] border border-[#3c5660] rounded-xl px-3 py-2.5 text-sm text-[#f5ebd6] disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus:border-[#d9b982]">
-              <option value="1">Livello 1 – Piazza del paese</option>
-              <option value="2">Livello 2 – Fabbrica del tabacco</option>
-              <option value="3">Livello 3 – Chiesa di Sant'Antonio Abate</option>
-            </select>
-            <p id="setup-level-lock-hint" class="hidden mt-1.5 text-[11px] text-[#e2c285]">Bloccato automaticamente dalla Campagna Crescente (Livello 1 → 2 → 3).</p>
-          </div>
-
-          <div class="bg-[#0b171d] p-4 rounded-xl border border-[#2f454d] flex flex-col justify-between space-y-2.5">
-            <div>
-              <span class="block text-xs font-bold uppercase tracking-wider text-[#d9b982] mb-1">Composizione</span>
-              <div id="composition-mandatory-info" class="text-xs text-[#f5ebd6] space-y-1">
-                <p><strong class="text-[#e2c285]">Obbligatori:</strong> 1 Tarantola Madre, 1 Tamburellista – Uccio, almeno 1 Tabacchina; 1 Tarantola ogni 4 giocatori in gara (inclusa Madre).</p>
-              </div>
-              <div id="composition-remaining-info" class="mt-2 pt-2 border-t border-[#22343c] text-xs text-[#cbbda4] space-y-1"></div>
-            </div>
-            <div id="tarantula-quota-badge" class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-[#efe3cc] text-[#1f1814] border border-[#2d221c] w-fit">
-              6 giocatori in gara → 1 Tarantola
-            </div>
-          </div>
-        </div>
-
-        <div id="setup-step-names" class="bg-[#0b171d] border border-[#2f454d] rounded-xl p-4 mb-6">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <div>
-              <span class="text-[11px] font-bold uppercase tracking-wider text-[#d9b982]">Passo 1</span>
-              <h3 class="font-display text-xl font-bold text-[#efe3cc]">Nomi dei Partecipanti (7 – 13: 1 Cantastorie + 6–12 Giocatori)</h3>
-              <p id="setup-names-campaign-note" class="hidden text-[11px] text-[#7fd1ae] mt-0.5">Campagna attiva: i nomi dei partecipanti sono già salvati dalla 1ª partita. Puoi procedere direttamente a <em>Lu Cantastorie</em> e ai ruoli.</p>
-            </div>
-            <button onclick="addPlayerRow()" id="btn-add-player" type="button"
-              class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#1d4d44] hover:bg-[#256156] text-[#f5ebd6] border border-[#4c8579]/60 transition">
-              + Aggiungi Giocatore
-            </button>
-          </div>
-          <div id="setup-names-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
-        </div>
-
-        <div id="setup-step-master" class="bg-[#0b171d] border border-[#3c5660] rounded-xl p-4 mb-6">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <div>
-              <span class="text-[11px] font-bold uppercase tracking-wider text-[#d9b982]">Passo 2 • Conduzione del Gioco</span>
-              <h3 class="font-display text-xl font-bold text-[#efe3cc]">Master – Lu Cantastorie</h3>
-            </div>
-            <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#efe3cc] text-[#1f1814] border border-[#2d221c]">
-              +2 pt in classifica a fine partita
-            </span>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
-            <div class="sm:col-span-6">
-              <label for="setup-master-select" class="block text-xs font-semibold text-[#cbbda4] mb-1">Scegli o visualizza Lu Cantastorie (tra i partecipanti)</label>
-              <select id="setup-master-select" onchange="selectMasterFromDropdown(this.value)"
-                class="w-full bg-[#13252e] border border-[#3c5660] rounded-xl px-3 py-2 text-sm text-[#f5ebd6] focus:outline-none focus:border-[#d9b982]">
-              </select>
-            </div>
-            <div class="sm:col-span-6 flex flex-wrap items-center gap-2">
-              <button onclick="drawRandomMaster()" type="button"
-                class="px-4 py-2 rounded-xl text-xs font-bold bg-[#efe3cc] hover:bg-[#e1d0b0] text-[#1f1814] border border-[#2d221c] transition shadow">
-                🎲 Estrai Lu Cantastorie
-              </button>
-              <span id="setup-master-chosen-badge" class="text-xs font-semibold text-[#7fd1ae]"></span>
-            </div>
-          </div>
-          <p id="setup-master-hint" class="mt-2 text-[11px] text-[#cbbda4]">Il partecipante scelto come <em>Lu Cantastorie</em> conduce la partita, non riceve un ruolo tra i giocatori in gara e ottiene +2 pt a fine partita.</p>
-        </div>
-
-        <div id="setup-step-roles" class="mb-6">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <div>
-              <span class="text-[11px] font-bold uppercase tracking-wider text-[#d9b982]">Passo 3</span>
-              <h3 class="font-display text-lg font-bold tracking-wide text-[#efe3cc]">Ruoli dei Restanti Giocatori in Ordine Orario (6 – 12)</h3>
-            </div>
-            <div class="flex flex-wrap gap-2">
-              <button onclick="randomizeRoles()" type="button"
-                class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#efe3cc] hover:bg-[#e1d0b0] text-[#1f1814] border border-[#2d221c] transition shadow">
-                🎲 Estrai Ruoli Casuali
-              </button>
-            </div>
-          </div>
-
-          <div id="setup-players-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
-        </div>
-
-        <div id="setup-validation-msg" class="hidden mb-4 p-3.5 rounded-xl bg-[#4a1410] border border-[#b8443b] text-[#f5ebd6] text-sm"></div>
-
-        <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[#2d434b]">
-          <p class="text-xs text-[#cbbda4]">Ogni giocatore in gara riceve <strong class="text-[#f5ebd6]">3 Carte Azione</strong> coperte; <em>Lu Cantastorie</em> ottiene <strong class="text-[#7fd1ae]">+2 pt</strong> in classifica.</p>
-          <button onclick="startGame()"
-            class="w-full sm:w-auto px-7 py-3 rounded-xl font-display font-bold text-lg tracking-wider bg-[#8e231c] hover:bg-[#a62b23] text-[#f5ebd6] shadow-lg border-2 border-[#efe3cc]/80 transition">
-            AVVIA PARTITA →
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <section id="view-game" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-5">
-      <div class="lg:col-span-8 space-y-5">
-        <div class="card-panel rounded-2xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <span id="step-pill-indagine" class="px-3 py-1.5 rounded-xl text-xs font-bold transition">1. Fase Indagine</span>
-            <span class="text-[#5c7680]">→</span>
-            <span id="step-pill-ballottaggio" class="px-3 py-1.5 rounded-xl text-xs font-bold transition">2. Ballottaggio</span>
-            <span class="text-[#5c7680]">→</span>
-            <span id="step-pill-tarantismo" class="px-3 py-1.5 rounded-xl text-xs font-bold transition">3. Tarantismo</span>
-          </div>
-          <div class="text-xs text-[#cbbda4]">
-            Vivi: <strong id="count-alive" class="text-[#7fd1ae]">0</strong> • Laurieddri: <strong id="count-dead" class="text-[#e37b73]">0</strong>
-          </div>
-        </div>
-
-        <div id="phase-indagine" class="space-y-5">
-          <div class="card-panel rounded-2xl p-5">
-            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-              <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-[#d9b982]">Giorno • Ciclo <span class="cycle-num">1</span></span>
-                <h2 class="font-display text-2xl font-bold text-[#f5ebd6]">Fase Indagine & Confronto</h2>
-              </div>
-              <div class="flex items-center gap-2 bg-[#091318] px-3 py-2 rounded-xl border border-[#334952]">
-                <span id="timer-display" class="font-mono text-lg font-bold text-[#efe3cc]">05:00</span>
-                <button onclick="toggleTimer()" id="btn-timer-toggle" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#efe3cc] hover:bg-[#dfd0b3] text-[#1f1814]">Avvia</button>
-                <button onclick="resetTimer()" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#182e38] hover:bg-[#23404d] text-[#cbbda4]">Reset</button>
-                <button onclick="toggleTestAlarm()" id="btn-alarm-test" title="Prova / Silenzia allarme tamburello" class="px-2 py-1 rounded-lg text-xs font-semibold bg-[#182e38] hover:bg-[#23404d] text-[#d9b982] border border-[#354c54]">🔔</button>
-              </div>
-            </div>
-
-            <div class="parchment-note p-3.5 rounded-xl text-xs sm:text-sm space-y-1">
-              <p><strong>Regole della Fase:</strong> All'inizio di ogni nuova Fase Indagine, chi ha almeno 1 carta in mano pesca 1 carta e può sostituirla o scartarla in fondo al mazzo (0 carte = nessuna pescata). I giocatori discutono liberamente; i <em>laurieddri</em> non possono parlare (salvo risposta diretta a <em>«A una a una le sentia cantare...»</em>). Ogni giocatore vivo può giocare al massimo <strong>1 Carta Indagine</strong>. Nelle risposte alle Carte Indagine tutti devono dire la verità: <strong>solo <em>Lu Mbriacune – Pino</em> può mentire durante le indagini</strong>.</p>
-              <p id="cycle1-skip-notice" class="hidden text-[#8e231c] font-bold pt-1">⚡ Nota Ciclo 1: Al termine dell'Indagine si salta il Ballottaggio e si passa direttamente al Tarantismo!</p>
-            </div>
-          </div>
-
-          <div class="card-panel rounded-2xl p-5">
-            <h3 class="font-display text-xl font-bold text-[#efe3cc] mb-1">Registra Carta Indagine (#11 – #28)</h3>
-            <div id="ind-card-banner" class="p-3 rounded-xl bg-[#0b171d] border border-[#2c4048] text-xs text-[#8fa1a8] mb-4">
-              Nessuna carta Indagine selezionata.
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
-              <div>
-                <label class="block text-xs font-semibold text-[#cbbda4] mb-1">Giocatore che usa la carta</label>
-                <select id="ind-actor" class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6]"></select>
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-[#cbbda4] mb-1">Carta Indagine Giocata</label>
-                <select id="ind-card" onchange="updateIndagineTargetOptions()" class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6]"></select>
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-[#cbbda4] mb-1">Verso chi (Bersaglio interrogato)</label>
-                <select id="ind-target" onchange="syncIndagineCardBanner()" class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6]"></select>
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-[#cbbda4] mb-1">Esito / Note del Master (es. Sì, No, Colore)</label>
-                <input type="text" id="ind-note" placeholder="Es. Risponde: Sì / Fazzoletto rosso..."
-                  class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6] placeholder-[#6f828a]" />
-              </div>
-            </div>
-            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
-              <label class="inline-flex items-center gap-2 text-xs text-[#d9b982] cursor-pointer">
-                <input type="checkbox" id="ind-cancelled" class="rounded bg-[#0b171d] border-[#4d6670] text-[#8e231c] focus:ring-0" />
-                <span>Annullata dal bersaglio con <strong>#28 Lettera Stracciata</strong> (consuma comunque la carta)</span>
-              </label>
-              <button onclick="recordIndagineCard()"
-                class="px-4 py-2 rounded-xl text-xs font-bold bg-[#efe3cc] hover:bg-[#e0cfa9] text-[#1f1814] border border-[#2d221c] shadow transition">
-                + Registra Carta Indagine
-              </button>
-            </div>
-          </div>
-
-          <div id="indagine-nomination-box" class="card-panel rounded-2xl p-5">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <h3 class="font-display text-xl font-bold text-[#efe3cc]">Votazione Nomina Candidati al Ballottaggio</h3>
-              <span id="ind-vote-counter-badge" class="px-3 py-1 rounded-xl text-xs font-bold bg-[#0b171d] text-[#d9b982] border border-[#354c54]">
-                Voti espressi: 0 / 0 votanti
-              </span>
-            </div>
-            <p class="text-xs text-[#b8ab96] mb-4">
-              Votano <strong>tutti i partecipanti</strong> (vivi ad occhi chiusi; <em>laurieddri</em> e <em>La Piccinna</em> ad occhi aperti), esprimendo <strong>al massimo 1 voto ciascuno</strong>. I 2 giocatori vivi più votati vanno al Ballottaggio (parità risolta in senso orario dalla sinistra dell'ultimo <em>laurieddrhu</em>).
-            </p>
-            <div id="ind-votes-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 mb-4"></div>
-            <div id="ind-votes-error" class="hidden mb-4 p-3 rounded-xl bg-[#4a1410] border border-[#b8443b] text-[#f5ebd6] text-xs font-semibold flex items-center gap-2">
-              <span>⚠️</span>
-              <span id="ind-votes-error-text">Il numero totale dei voti supera il numero dei votanti ammessi!</span>
-            </div>
-            <div class="flex justify-end">
-              <button id="btn-to-ballottaggio" onclick="confirmIndagineToBallottaggio()"
-                class="px-5 py-2.5 rounded-xl font-bold text-xs tracking-wide bg-[#8e231c] hover:bg-[#a62b23] disabled:opacity-40 disabled:cursor-not-allowed text-[#f5ebd6] border border-[#efe3cc]/60 shadow transition">
-                CONFERMA CANDIDATI E PASSA AL BALLOTTAGGIO →
-              </button>
-            </div>
-          </div>
-
-          <div id="indagine-cycle1-box" class="hidden card-panel rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <h3 class="font-display text-xl font-bold text-[#efe3cc]">Fine Indagine – 1° Ciclo</h3>
-              <p class="text-xs text-[#b8ab96]">Nel primo ciclo di gioco non si effettua il Ballottaggio.</p>
-            </div>
-            <button onclick="skipFirstBallottaggio()"
-              class="px-5 py-2.5 rounded-xl font-bold text-xs tracking-wide bg-[#8e231c] hover:bg-[#a62b23] text-[#f5ebd6] border border-[#efe3cc]/60 shadow transition">
-              PASSA AL TARANTISMO (NOTTE 1) →
-            </button>
-          </div>
-        </div>
-
-        <div id="phase-ballottaggio" class="hidden space-y-5">
-          <div class="card-panel rounded-2xl p-5 border-[#7a2a24]">
-            <span class="text-xs font-bold uppercase tracking-wider text-[#e37b73]">Giorno • Ciclo <span class="cycle-num">2</span></span>
-            <h2 class="font-display text-2xl font-bold text-[#f5ebd6] mb-3">Fase Ballottaggio</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
-              <div class="parchment-note p-4 rounded-xl flex items-center justify-between">
-                <div>
-                  <span class="text-[11px] uppercase tracking-wider text-[#8e231c] font-bold">Candidato A</span>
-                  <p id="ballot-cand-a-name" class="font-display text-2xl font-bold text-[#1f1814]">—</p>
-                </div>
-                <span id="ballot-cand-a-badges" class="text-xs font-semibold text-[#5a4b41] text-right"></span>
-              </div>
-              <div class="parchment-note p-4 rounded-xl flex items-center justify-between">
-                <div>
-                  <span class="text-[11px] uppercase tracking-wider text-[#8e231c] font-bold">Candidato B</span>
-                  <p id="ballot-cand-b-name" class="font-display text-2xl font-bold text-[#1f1814]">—</p>
-                </div>
-                <span id="ballot-cand-b-badges" class="text-xs font-semibold text-[#5a4b41] text-right"></span>
-              </div>
-            </div>
-            <div id="ballot-active-modifiers" class="hidden p-3 rounded-xl bg-[#0b171d] border border-[#d9b982]/40 text-xs text-[#efe3cc] space-y-1"></div>
-          </div>
-
-          <div class="card-panel rounded-2xl p-5">
-            <h3 class="font-display text-xl font-bold text-[#efe3cc] mb-1">Registra Carta Pizzica (Attacco) o Difendi (Difesa) (#01 – #10)</h3>
-            <div id="bal-card-banner" class="p-3 rounded-xl bg-[#0b171d] border border-[#2c4048] text-xs text-[#8fa1a8] mb-4">
-              Nessuna carta Pizzica o Difendi selezionata.
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
-              <div>
-                <label class="block text-xs font-semibold text-[#cbbda4] mb-1">Giocatore che gioca la carta</label>
-                <select id="bal-actor" onchange="updateBallotCardOptions()" class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6]"></select>
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-[#cbbda4] mb-1">Carta Attacco / Difesa Giocata</label>
-                <select id="bal-card" onchange="updateBallotTargetOptions()" class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6]"></select>
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-[#cbbda4] mb-1">Verso chi (Bersaglio / Scelta)</label>
-                <select id="bal-target" class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6]"></select>
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-[#cbbda4] mb-1">Note del Master (opzionale)</label>
-                <input type="text" id="bal-note" placeholder="Es. Giocata prima delle arringhe..."
-                  class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6] placeholder-[#6f828a]" />
-              </div>
-            </div>
-            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
-              <label class="inline-flex items-center gap-2 text-xs text-[#d9b982] cursor-pointer">
-                <input type="checkbox" id="bal-cancelled" class="rounded bg-[#0b171d] border-[#4d6670] text-[#8e231c] focus:ring-0" />
-                <span>Annullata dal bersaglio con <strong>#06 A Raccogliere Zanguni</strong> (nessun effetto)</span>
-              </label>
-              <button onclick="recordBallottaggioCard()"
-                class="px-4 py-2 rounded-xl text-xs font-bold bg-[#8e231c] hover:bg-[#a62b23] text-[#f5ebd6] border border-[#efe3cc]/50 shadow transition">
-                + Applica & Registra Carta Ballottaggio
-              </button>
-            </div>
-          </div>
-
-          <div class="card-panel rounded-2xl p-5">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <h3 class="font-display text-xl font-bold text-[#efe3cc]">Votazione Finale di Eliminazione</h3>
-              <span id="bal-vote-counter-badge" class="px-3 py-1 rounded-xl text-xs font-bold bg-[#0b171d] text-[#d9b982] border border-[#354c54]">
-                Voti espressi: 0 / 0 votanti
-              </span>
-            </div>
-            <p id="bal-voters-list-hint" class="text-xs text-[#b8ab96] mb-4">
-              Votano ad occhi chiusi <strong>solo i giocatori vivi esclusi i due candidati al Ballottaggio</strong> (anche i <em>laurieddri</em> tengono gli occhi aperti ma NON votano). Ogni votante può dare <strong>al massimo 1 voto</strong>. In caso di parità finale entrambi restano in gioco (0 pt).
-            </p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
-              <div class="p-4 rounded-xl bg-[#0b171d] border border-[#354c54]">
-                <label id="label-votes-a" class="block text-sm font-bold text-[#efe3cc] mb-2">Voti per Candidato A</label>
-                <div class="flex items-center gap-2">
-                  <button type="button" onclick="adjustBallotVote('A', -1)" class="w-9 h-9 rounded-xl bg-[#182e38] hover:bg-[#23414f] font-bold text-lg text-[#efe3cc]">-</button>
-                  <input type="number" id="votes-cand-a" min="0" value="0" oninput="validateBallotVotes()"
-                    class="w-full text-center bg-[#13252e] border border-[#3c5660] rounded-xl py-2 text-lg font-bold text-[#f5ebd6]" />
-                  <button type="button" onclick="adjustBallotVote('A', 1)" class="w-9 h-9 rounded-xl bg-[#182e38] hover:bg-[#23414f] font-bold text-lg text-[#efe3cc]">+</button>
-                </div>
-              </div>
-              <div class="p-4 rounded-xl bg-[#0b171d] border border-[#354c54]">
-                <label id="label-votes-b" class="block text-sm font-bold text-[#efe3cc] mb-2">Voti per Candidato B</label>
-                <div class="flex items-center gap-2">
-                  <button type="button" onclick="adjustBallotVote('B', -1)" class="w-9 h-9 rounded-xl bg-[#182e38] hover:bg-[#23414f] font-bold text-lg text-[#efe3cc]">-</button>
-                  <input type="number" id="votes-cand-b" min="0" value="0" oninput="validateBallotVotes()"
-                    class="w-full text-center bg-[#13252e] border border-[#3c5660] rounded-xl py-2 text-lg font-bold text-[#f5ebd6]" />
-                  <button type="button" onclick="adjustBallotVote('B', 1)" class="w-9 h-9 rounded-xl bg-[#182e38] hover:bg-[#23414f] font-bold text-lg text-[#efe3cc]">+</button>
-                </div>
-              </div>
-            </div>
-            <div id="bal-votes-error" class="hidden mb-4 p-3 rounded-xl bg-[#4a1410] border border-[#b8443b] text-[#f5ebd6] text-xs font-semibold flex items-center gap-2">
-              <span>⚠️</span>
-              <span id="bal-votes-error-text">Il numero totale dei voti supera il numero dei votanti ammessi!</span>
-            </div>
-            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#2d434b]">
-              <p class="text-xs text-[#b8ab96]">A fine Ballottaggio il vincitore scarta le proprie carte in fondo al mazzo e ripesca 3 nuove Carte Azione.</p>
-              <button id="btn-resolve-ballottaggio" onclick="resolveBallottaggio()"
-                class="px-5 py-2.5 rounded-xl font-bold text-xs tracking-wide bg-[#8e231c] hover:bg-[#a62b23] disabled:opacity-40 disabled:cursor-not-allowed text-[#f5ebd6] border border-[#efe3cc]/60 shadow transition">
-                CONFERMA ESITO BALLOTTAGGIO E PASSA AL TARANTISMO →
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div id="phase-tarantismo" class="hidden space-y-5">
-          <div class="card-panel rounded-2xl p-5">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-[#9ad0db]">Notte • Ciclo <span class="cycle-num">1</span></span>
-                <h2 class="font-display text-2xl font-bold text-[#f5ebd6]">Fase Tarantismo (Copione Notturno Fisso)</h2>
-              </div>
-              <span class="px-3 py-1 rounded-xl text-xs font-bold bg-[#efe3cc] text-[#1f1814] border border-[#2d221c]">
-                Recita sempre tutte le battute
-              </span>
-            </div>
-            <p class="parchment-note text-xs p-3 rounded-xl">
-              <strong>Regola Anti-Indizio:</strong> Leggi ad alta voce <em>ogni singola formula</em> prevista dal livello attivo, anche se il ruolo è assente o già <em>laurieddrhu</em>. Quando un ruolo è assente o eliminato, attendi 5 secondi in silenzio prima di passare alla battuta successiva.
-            </p>
-          </div>
-
-          <div id="tarantismo-script-container" class="space-y-4"></div>
-
-          <div class="card-panel rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
-            <p class="text-xs text-[#cbbda4]">Al termine dell'ultima battuta, l'app risolverà automaticamente morsi, protezioni, benedizioni, legami e condizioni di vittoria.</p>
-            <button onclick="resolveTarantismo()"
-              class="w-full sm:w-auto px-6 py-3 rounded-xl font-display font-bold text-lg tracking-wider bg-[#8e231c] hover:bg-[#a62b23] text-[#f5ebd6] shadow-lg border-2 border-[#efe3cc]/80 transition">
-              RISOLVI LA NOTTE E ANNUNCIA L'ALBA →
-            </button>
-          </div>
-        </div>
-
-        <div id="view-gameover" class="hidden space-y-5">
-          <div id="campaign-next-banner" class="hidden card-panel rounded-2xl p-4 sm:p-5 border-2 border-[#efe3cc] bg-gradient-to-r from-[#183834] to-[#11252e] flex flex-wrap items-center justify-between gap-4 shadow-xl">
-            <div class="space-y-1">
-              <span class="inline-block text-[11px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-lg bg-[#efe3cc] text-[#1f1814]">
-                🏕️ Campagna in Corso • Gara <span id="campaign-banner-done-num">1</span>/3 Completata
-              </span>
-              <h3 id="campaign-banner-title" class="font-display text-2xl sm:text-3xl font-bold text-[#f5ebd6] leading-tight">
-                Avvia Partita 2 della Campagna
-              </h3>
-              <p id="campaign-banner-desc" class="text-xs sm:text-sm text-[#cbbda4]">
-                Mantiene i punti cumulativi della campagna e passa al setup della gara successiva (senza azzerare la campagna).
-              </p>
-            </div>
-            <button id="btn-next-campaign-game" onclick="startNextCampaignGame()" type="button"
-              class="w-full sm:w-auto px-6 py-3 rounded-xl font-display font-bold text-lg tracking-wider bg-[#efe3cc] hover:bg-[#e1d0b0] text-[#1f1814] border-2 border-[#2a201a] shadow-lg transition">
-              AVVIA PARTITA CAMPAGNA →
-            </button>
-          </div>
-
-          <div class="card-panel rounded-2xl p-6 border-[#d9b982]">
-            <div class="parchment-note rounded-xl p-4 mb-6">
-              <span class="text-xs font-bold uppercase tracking-widest text-[#8e231c]">Fine Partita</span>
-              <h2 id="gameover-winner-title" class="font-display text-3xl font-bold text-[#1f1814] mt-0.5 mb-1">Vittoria!</h2>
-              <p id="gameover-winner-desc" class="text-sm text-[#3d312a]"></p>
-            </div>
-
-            <div class="overflow-x-auto rounded-xl border border-[#354c54] mb-6">
-              <table class="w-full text-left border-collapse text-sm">
-                <thead>
-                  <tr class="bg-[#091318] text-[#d9b982] text-xs uppercase border-b border-[#354c54]">
-                    <th class="py-3 px-3">Giocatore</th>
-                    <th class="py-3 px-3">Ruolo / Anima</th>
-                    <th class="py-3 px-3">Stato</th>
-                    <th class="py-3 px-3 text-center">Fazione</th>
-                    <th class="py-3 px-3 text-center">Ballottaggi</th>
-                    <th class="py-3 px-3 text-center">Abilità / Carte</th>
-                    <th class="py-3 px-3 text-center">Anima Gemella</th>
-                    <th class="py-3 px-3 text-right">Totale</th>
-                  </tr>
-                </thead>
-                <tbody id="scoreboard-body" class="divide-y divide-[#23373f]"></tbody>
-              </table>
-            </div>
-
-            <div class="flex flex-wrap items-center justify-between gap-3">
-              <div id="campaign-cumulative-box" class="w-full mb-3"></div>
-              <div class="flex flex-wrap items-center gap-3">
-                <button onclick="confirmReset()"
-                  class="px-5 py-2.5 rounded-xl text-xs font-semibold bg-[#5a1712] hover:bg-[#731e18] text-[#f5ebd6] border border-[#a83b32]/60 transition">
-                  ⚠️ Azzera e Riparte da Zero
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <aside class="lg:col-span-4 space-y-5">
-        <div class="card-panel rounded-2xl p-4">
-          <div class="flex items-center justify-between mb-3">
-            <h3 class="font-display text-lg font-bold text-[#efe3cc] tracking-wide">Tavolo & Carte in Mano</h3>
-            <span class="text-[11px] text-[#b8ab96]">Max 3 carte</span>
-          </div>
-          <div id="sidebar-roster" class="space-y-2"></div>
-        </div>
-
-        <div class="card-panel rounded-2xl p-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <h3 class="font-display text-lg font-bold text-[#efe3cc] tracking-wide">Registro Carte Giocate</h3>
-            <div class="flex gap-1">
-              <button onclick="setLogFilter('ALL')" id="filter-ALL" class="px-2 py-0.5 rounded text-[11px] font-bold bg-[#efe3cc] text-[#1f1814]">Tutte</button>
-              <button onclick="setLogFilter('Indagine')" id="filter-Indagine" class="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#182e38] text-[#cbbda4]">Indagine</button>
-              <button onclick="setLogFilter('Attacco')" id="filter-Attacco" class="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#182e38] text-[#cbbda4]">Pizzica</button>
-              <button onclick="setLogFilter('Difesa')" id="filter-Difesa" class="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#182e38] text-[#cbbda4]">Difendi</button>
-            </div>
-          </div>
-          <div id="action-log-list" class="space-y-2 max-h-96 overflow-y-auto pr-1 text-xs">
-            <p class="text-[#788b92] italic">Nessuna carta giocata finora.</p>
-          </div>
-        </div>
-
-        <div class="card-panel rounded-2xl p-4">
-          <h3 class="font-display text-lg font-bold text-[#efe3cc] tracking-wide mb-2">Cronaca di Monteruga</h3>
-          <div id="event-chronicle" class="space-y-1.5 max-h-56 overflow-y-auto pr-1 text-xs text-[#d6c9b2]"></div>
-        </div>
-      </aside>
-    </section>
-  </main>
-
-  <div id="bottom-hero-banner" class="max-w-7xl w-full mx-auto px-3 sm:px-6 pt-2 pb-5">
-    <div class="card-panel rounded-2xl overflow-hidden border-[#3c5660] shadow-xl">
-      <img src="photo_5825597553746055294_w.jpg" alt="Illustrazione di Monteruga – Tarantulus"
-        class="w-full h-auto object-contain block" />
-    </div>
-  </div>
-
-  <footer class="mt-auto border-t border-[#283c44] bg-[#081116]/90 py-3 px-4">
-    <div class="max-w-7xl mx-auto flex items-center justify-center gap-2.5 text-xs text-[#b8ab96]">
-      <img src="nuovo%20logo.png" alt="Logo RosicaSalentino"
-        onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='logo-rosicasalentino.jpg';}else{this.style.display='none';}"
-        class="w-7 h-7 rounded-md object-contain bg-black border border-[#3a525b] shrink-0" />
-      <span>Un gioco di <strong class="text-[#efe3cc] tracking-wide">RosicaSalentino</strong></span>
-    </div>
-  </footer>
-
-  <div id="modal-deck" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
-    <div class="card-panel rounded-2xl max-w-4xl w-full max-h-[88vh] flex flex-col shadow-2xl border-[#d9b982]/50">
-      <div class="p-4 sm:p-5 border-b border-[#2e444c] flex items-center justify-between">
-        <div>
-          <h3 class="font-display text-2xl font-bold text-[#efe3cc]">Archivio Ufficiale – Mazzo da 90 Carte Azione</h3>
-          <p class="text-xs text-[#b8ab96]">29 tipologie uniche: 12 Difendi • 8 Pizzica • 66 Indagine • 4 Medaglione</p>
-        </div>
-        <button onclick="toggleDeckModal(false)" class="px-3 py-1.5 rounded-xl bg-[#efe3cc] hover:bg-[#e1d0b0] text-[#1f1814] text-xs font-bold">Chiudi ✕</button>
-      </div>
-      <div id="modal-deck-body" class="p-4 sm:p-5 overflow-y-auto space-y-3 text-xs"></div>
-    </div>
-  </div>
-
-  <div id="modal-indagine" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="card-panel rounded-2xl max-w-xl w-full p-5 sm:p-6 shadow-2xl border-2 border-[#d9b982]">
-      <div class="parchment-note rounded-xl px-4 py-3 mb-4">
-        <span class="text-[11px] font-bold uppercase tracking-widest text-[#8e231c]">🔍 Fine Fase Indagine • Ciclo <span id="indagine-modal-cycle">2</span></span>
-        <h3 class="font-display text-2xl sm:text-3xl font-bold text-[#1f1814] leading-tight mt-0.5">Dichiarazione Candidati & Passaggio Fase</h3>
-      </div>
-      <div id="indagine-modal-headline" class="p-4 rounded-xl border-2 mb-4 text-center"></div>
-      <div id="indagine-modal-messages" class="space-y-2.5 text-sm sm:text-base text-[#f5ebd6] mb-6 leading-relaxed"></div>
-      <div class="flex justify-end">
-        <button id="indagine-modal-confirm-btn" type="button" onclick="closeIndagineModal()"
-          class="w-full sm:w-auto px-6 py-3 rounded-xl font-display font-bold text-lg tracking-wider bg-[#8e231c] hover:bg-[#a62b23] text-[#f5ebd6] shadow-lg border-2 border-[#efe3cc]/80 transition">
-          CONFERMA E PROSEGUI →
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <div id="modal-ballot" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="card-panel rounded-2xl max-w-xl w-full p-5 sm:p-6 shadow-2xl border-2 border-[#d9b982]">
-      <div class="parchment-note rounded-xl px-4 py-3 mb-4">
-        <span class="text-[11px] font-bold uppercase tracking-widest text-[#8e231c]">⚖️ Fine Fase Ballottaggio • Ciclo <span id="ballot-modal-cycle">2</span></span>
-        <h3 class="font-display text-2xl sm:text-3xl font-bold text-[#1f1814] leading-tight mt-0.5">Dichiarazione Esito Ballottaggio</h3>
-      </div>
-      <div id="ballot-modal-headline" class="p-4 rounded-xl border-2 mb-4 text-center"></div>
-      <div id="ballot-modal-messages" class="space-y-2.5 text-sm sm:text-base text-[#f5ebd6] mb-6 leading-relaxed"></div>
-      <div class="flex justify-end">
-        <button type="button" onclick="closeBallotModal()"
-          class="w-full sm:w-auto px-6 py-3 rounded-xl font-display font-bold text-lg tracking-wider bg-[#8e231c] hover:bg-[#a62b23] text-[#f5ebd6] shadow-lg border-2 border-[#efe3cc]/80 transition">
-          CONFERMA ESITO E PASSA AL TARANTISMO →
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <div id="modal-dawn" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="card-panel rounded-2xl max-w-xl w-full p-5 sm:p-6 shadow-2xl border-2 border-[#d9b982]">
-      <div class="parchment-note rounded-xl px-4 py-3 mb-4">
-        <span class="text-[11px] font-bold uppercase tracking-widest text-[#8e231c]">☀️ Risveglio a Monteruga • Ciclo <span id="dawn-modal-cycle">2</span></span>
-        <h3 class="font-display text-2xl sm:text-3xl font-bold text-[#1f1814] leading-tight mt-0.5">Annuncio dell'Alba</h3>
-      </div>
-      <div id="dawn-modal-messages" class="space-y-2.5 text-sm sm:text-base text-[#f5ebd6] mb-6 leading-relaxed"></div>
-      <div class="flex justify-end">
-        <button type="button" onclick="closeDawnModal()"
-          class="w-full sm:w-auto px-6 py-3 rounded-xl font-display font-bold text-lg tracking-wider bg-[#8e231c] hover:bg-[#a62b23] text-[#f5ebd6] shadow-lg border-2 border-[#efe3cc]/80 transition">
-          PROSEGUI CON LA FASE INDAGINE →
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <div id="modal-confirm" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="card-panel rounded-2xl max-w-md w-full p-5 shadow-2xl border-[#8e231c]">
-      <h3 id="confirm-title" class="font-display text-2xl font-bold text-[#efe3cc] mb-2">Conferma Operazione</h3>
-      <p id="confirm-message" class="text-sm text-[#d6c9b2] mb-5"></p>
-      <div class="flex justify-end gap-3">
-        <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-[#182e38] hover:bg-[#23404d] text-[#efe3cc]">Annulla</button>
-        <button id="confirm-ok-btn" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#8e231c] hover:bg-[#a62b23] text-[#f5ebd6]">Conferma</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const ROLES_CATALOG = [
       { id: 'tarantola_madre', name: 'Tarantola Madre', level: 1, soul: 'Dannata', faction: 'Lycosa Tarantula', soulmate: 'tarantola', unique: true },
       { id: 'tarantola', name: 'Tarantola', level: 1, soul: 'Dannata', faction: 'Lycosa Tarantula', soulmate: 'tarantola_madre', unique: false },
       { id: 'tamburellista', name: 'Tamburellista – Uccio', level: 1, soul: 'Pura', faction: 'Paesani', soulmate: 'tabacchina_gina', unique: true },
@@ -701,14 +32,14 @@
       { id: '08', type: 'Attacco', copies: 2, title: '#08 Dipendenti Fino alla Morte', verse: 'E damme la manu e stringimela forte / e fino alla morte e nu me bandunare', targetType: 'alive_other', desc: 'Legame permanente fino a fine partita: se uno dei due muore durante una Fase Tarantismo, anche l’altro muore.' },
       { id: '09', type: 'Attacco', copies: 2, title: '#09 Persi la Voce', verse: 'Nu pozzu chiù cantare, persi la voce, l’ho persa ieri sera alla fornace', targetType: 'alive_non_ballot', desc: 'Mandi un altro giocatore vivo al Ballottaggio al posto tuo. Se il sostituto vince, ottiene +3 punti in totale.' },
       { id: '10', type: 'Attacco', copies: 2, title: '#10 La Figura de lu Pezzente', verse: 'Se te la piji senza niente fai la figura de lu pezzente', targetType: 'opponent', desc: 'Scopri dal Master l’anima dell’avversario al Ballottaggio. Lui guadagna +1 pt extra garantito (anche se muore), tu rinunci al +1 pt vittoria.' },
-      { id: '11', type: 'Indagine', copies: 2, title: '#11 Voci dall’Aldilà – Fazzoletto', verse: 'A una a una le sentia cantare pariane lu ruciu te lu mare', targetType: 'dead', desc: 'Chiedi a un laurieddrhu se in vita possedeva un fazzoletto (risponde Sì/No).' },
-      { id: '12', type: 'Indagine', copies: 2, title: '#12 Voci dall’Aldilà – Bottiglia', verse: 'A una a una le sentia cantare pariane lu ruciu te lu mare', targetType: 'dead', desc: 'Chiedi a un laurieddrhu se in vita possedeva una bottiglia (risponde Sì/No).' },
-      { id: '13', type: 'Indagine', copies: 2, title: '#13 Voci dall’Aldilà – Crocifisso', verse: 'A una a una le sentia cantare pariane lu ruciu te lu mare', targetType: 'dead', desc: 'Chiedi a un laurieddrhu se in vita possedeva un crocifisso (risponde Sì/No).' },
-      { id: '14', type: 'Indagine', copies: 2, title: '#14 Voci dall’Aldilà – Libro', verse: 'A una a una le sentia cantare pariane lu ruciu te lu mare', targetType: 'dead', desc: 'Chiedi a un laurieddrhu se in vita possedeva un libro (risponde Sì/No).' },
-      { id: '15', type: 'Indagine', copies: 2, title: '#15 Voci dall’Aldilà – Chiave', verse: 'A una a una le sentia cantare pariane lu ruciu te lu mare', targetType: 'dead', desc: 'Chiedi a un laurieddrhu se in vita possedeva una chiave (risponde Sì/No).' },
-      { id: '16', type: 'Indagine', copies: 2, title: '#16 Voci dall’Aldilà – Foglia', verse: 'A una a una le sentia cantare pariane lu ruciu te lu mare', targetType: 'dead', desc: 'Chiedi a un laurieddrhu se in vita possedeva una foglia (risponde Sì/No).' },
-      { id: '17', type: 'Indagine', copies: 2, title: '#17 Voci dall’Aldilà – Strumento Musicale', verse: 'A una a una le sentia cantare pariane lu ruciu te lu mare', targetType: 'dead', desc: 'Chiedi a un laurieddrhu se in vita possedeva uno strumento musicale (risponde Sì/No).' },
-      { id: '18', type: 'Indagine', copies: 2, title: '#18 Voci dall’Aldilà – Coppula', verse: 'A una a una le sentia cantare pariane lu ruciu te lu mare', targetType: 'dead', desc: 'Chiedi a un laurieddrhu se in vita possedeva una coppula (risponde Sì/No).' },
+      { id: '11', type: 'Indagine', copies: 2, title: '#11 Voci dall’Aldilà – Fazzoletto', verse: 'A una a una le sentia cantare pariane lu ruciu te lu mare', targetType: 'dead', desc: 'Chiedi a un Laurieddrhu se in vita possedeva un fazzoletto (risponde Sì/No).' },
+      { id: '12', type: 'Indagine', copies: 2, title: '#12 Voci dall’Aldilà – Bottiglia', verse: 'A una a una le sentia cantare pariane lu ruciu te lu mare', targetType: 'dead', desc: 'Chiedi a un Laurieddrhu se in vita possedeva una bottiglia (risponde Sì/No).' },
+      { id: '13', type: 'Indagine', copies: 2, title: '#13 Voci dall’Aldilà – Crocifisso', verse: 'A una a una le sentia cantare pariane lu ruciu te lu mare', targetType: 'dead', desc: 'Chiedi a un Laurieddrhu se in vita possedeva un crocifisso (risponde Sì/No).' },
+      { id: '14', type: 'Indagine', copies: 2, title: '#14 Voci dall’Aldilà – Libro', verse: 'A una a una le sentia cantare pariane lu ruciu te lu mare', targetType: 'dead', desc: 'Chiedi a un Laurieddrhu se in vita possedeva un libro (risponde Sì/No).' },
+      { id: '15', type: 'Indagine', copies: 2, title: '#15 Voci dall’Aldilà – Chiave', verse: 'A una a una le sentia cantare pariane lu ruciu te lu mare', targetType: 'dead', desc: 'Chiedi a un Laurieddrhu se in vita possedeva una chiave (risponde Sì/No).' },
+      { id: '16', type: 'Indagine', copies: 2, title: '#16 Voci dall’Aldilà – Foglia', verse: 'A una a una le sentia cantare pariane lu ruciu te lu mare', targetType: 'dead', desc: 'Chiedi a un Laurieddrhu se in vita possedeva una foglia (risponde Sì/No).' },
+      { id: '17', type: 'Indagine', copies: 2, title: '#17 Voci dall’Aldilà – Strumento Musicale', verse: 'A una a una le sentia cantare pariane lu ruciu te lu mare', targetType: 'dead', desc: 'Chiedi a un Laurieddrhu se in vita possedeva uno strumento musicale (risponde Sì/No).' },
+      { id: '18', type: 'Indagine', copies: 2, title: '#18 Voci dall’Aldilà – Coppula', verse: 'A una a una le sentia cantare pariane lu ruciu te lu mare', targetType: 'dead', desc: 'Chiedi a un Laurieddrhu se in vita possedeva una coppula (risponde Sì/No).' },
       { id: '19', type: 'Indagine', copies: 4, title: '#19 Oggetto Nascosto – Fazzoletto', verse: 'Mentre ca la uardai la tinni mente / Comu n’aceddhru ni spariu te nanti', targetType: 'alive_other', desc: 'Chiedi a un giocatore vivo se possiede un fazzoletto (risponde Sì o No).' },
       { id: '20', type: 'Indagine', copies: 4, title: '#20 Oggetto Nascosto – Foglia', verse: 'Mentre ca la uardai la tinni mente / Comu n’aceddhru ni spariu te nanti', targetType: 'alive_other', desc: 'Chiedi a un giocatore vivo se possiede una foglia (risponde Sì o No).' },
       { id: '21', type: 'Indagine', copies: 4, title: '#21 Oggetto Nascosto – Strumento Musicale', verse: 'Mentre ca la uardai la tinni mente / Comu n’aceddhru ni spariu te nanti', targetType: 'alive_other', desc: 'Chiedi a un giocatore vivo se possiede uno strumento musicale (risponde Sì o No).' },
@@ -850,7 +181,8 @@
       master: {
         name: '',
         roleName: 'Master – Lu Cantastorie',
-        points: 2
+        points: 2,
+        fixedCampaign: false
       },
       cycle: 1,
       phase: 'indagine',
@@ -1167,6 +499,14 @@
       renderRoleAssignments();
     }
 
+    function toggleMasterFixedCampaign(checked) {
+      ensureMasterState();
+      state.master.fixedCampaign = !!checked;
+      state.master.points = state.master.fixedCampaign ? 0 : 2;
+      saveState();
+      renderMasterControl();
+    }
+
     function renderMasterControl() {
       ensureMasterState();
       syncMasterSelectionWithParticipants();
@@ -1178,8 +518,12 @@
       sel.innerHTML = `<option value="" ${!state.master.name ? 'selected' : ''}></option>` + names.map(n =>
         `<option value="${escapeHtml(n)}" ${state.master.name === n ? 'selected' : ''}>${escapeHtml(n)}</option>`
       ).join('');
+      const fixedCb = document.getElementById('setup-master-fixed-campaign');
+      if (fixedCb) fixedCb.checked = !!state.master.fixedCampaign;
       if (badge) {
-        badge.textContent = state.master.name ? `Cantastorie attuale: ${state.master.name}` : '';
+        badge.textContent = state.master.name
+          ? `Cantastorie attuale: ${state.master.name}${state.master.fixedCampaign ? ' (Fisso campagna • 0 pt)' : ' (+2 pt)'}`
+          : '';
       }
     }
 
@@ -1512,8 +856,9 @@
       });
 
       state.master.name = masterName;
-      state.master.points = 2;
-      addChronicle(`Lu Cantastorie (Master – Carta Cantastorie): ${state.master.name} (+2 pt in classifica a fine partita). Partita avviata (Livello ${level}, ${state.players.length} giocatori in gara). Tutti ricevono 3 Carte Azione.`);
+      const isFixedCamp = !!(state.mode !== 'single' && state.master.fixedCampaign);
+      state.master.points = isFixedCamp ? 0 : 2;
+      addChronicle(`Lu Cantastorie (Master – Carta Cantastorie): ${state.master.name} (${isFixedCamp ? 'Cantastorie fisso di campagna: 0 pt, escluso dalla classifica' : '+2 pt in classifica a fine partita'}). Partita avviata (Livello ${level}, ${state.players.length} giocatori in gara). Tutti ricevono 3 Carte Azione.`);
       state.screen = 'game';
       resetTimer();
       saveState();
@@ -1564,6 +909,22 @@
       if (el) el.textContent = `${m}:${s}`;
     }
 
+
+    const LEVEL_INTRO_SCRIPTS = {
+      1: {
+        title: 'Livello 1 – La piazza del paese (Mattino)',
+        script: '«È mattino. Le tabacchine si apprestano a iniziare il loro lavoro nei campi. La macara attende qualcuno a cui togliere il malocchio, mentre il tamburellista suona le sue canzoni popolari e canta. La piazza si anima, ma tra le case e i campi si nasconde già una minaccia. Tutti aprano gli occhi e controllino la propria carta ruolo e le proprie carte azione: ricordate che devono restare segrete e che è severamente vietato annotare gli oggetti dei personaggi.»'
+      },
+      2: {
+        title: 'Livello 2 – La fabbrica del tabacco (Pomeriggio)',
+        script: '«È pomeriggio. Le tabacchine si muovono verso le manifatture di tabacco per smistare il tabacco filato durante il giorno. La macara attende qualcuno a cui togliere il malocchio, mentre il tamburellista suona le sue canzoni popolari. La tarantata resta nei campi alla ricerca di tarantole da osservare. La mescia discute con lu massaru del lavoro da fare, mentre lu massaru fa i conti della settimana. La piccinna è tornata da scuola e gioca in cortile. Tutti aprano gli occhi e controllino la propria carta ruolo e le proprie carte: ricordate che non potete annotare gli oggetti.»'
+      },
+      3: {
+        title: "Livello 3 – La chiesa di Sant’Antonio Abate (Sera)",
+        script: '«È sera. Le tabacchine tornano a casa dopo la giornata lavorativa e il villaggio si dirige verso la chiesa per la messa serale. La macara attende qualcuno a cui togliere il malocchio, mentre il tamburellista segue il violinista nella sua sonata funebre. Lu Mbriacune vaga senza meta e lu Sacristanu veglia sul sagrato. Tutti aprano gli occhi e controllino la propria carta ruolo e le proprie carte: ricordate il divieto di annotare gli oggetti.»'
+      }
+    };
+
     function renderIndaginePhase() {
       const alivePlayers = state.players.filter(p => p.alive);
 
@@ -1581,6 +942,17 @@
       updateIndagineTargetOptions();
 
       const isCycle1 = state.cycle === 1;
+      const introBox = document.getElementById('level-intro-box');
+      if (introBox) {
+        introBox.classList.toggle('hidden', !isCycle1);
+        if (isCycle1) {
+          const info = LEVEL_INTRO_SCRIPTS[state.level] || LEVEL_INTRO_SCRIPTS[1];
+          const titleEl = document.getElementById('level-intro-title');
+          const scriptEl = document.getElementById('level-intro-script');
+          if (titleEl) titleEl.textContent = info.title;
+          if (scriptEl) scriptEl.textContent = info.script;
+        }
+      }
       document.getElementById('cycle1-skip-notice').classList.toggle('hidden', !isCycle1);
       document.getElementById('indagine-nomination-box').classList.toggle('hidden', isCycle1);
       document.getElementById('indagine-cycle1-box').classList.toggle('hidden', !isCycle1);
@@ -1649,7 +1021,7 @@
       } else if (card.targetType === 'dead') {
         if (deadPlayers.length === 0) {
           targetSel.disabled = true;
-          targetSel.innerHTML = `<option value="">Nessun laurieddrhu presente</option>`;
+          targetSel.innerHTML = `<option value="">Nessun Laurieddrhu presente</option>`;
         } else {
           targetSel.disabled = false;
           targetSel.innerHTML = `<option value="">-- Seleziona bersaglio --</option>` + deadPlayers.map(p =>
@@ -1742,9 +1114,9 @@
       if (totalVotes !== totalVoters) {
         badge.className = 'px-3 py-1 rounded-xl text-xs font-bold bg-[#4a1410] text-[#f5ebd6] border border-[#b8443b]';
         if (totalVotes > totalVoters) {
-          errText.textContent = `Errore votazione: sono stati inseriti ${totalVotes} voti, ma i votanti totali (vivi + laurieddri) sono ${totalVoters}. Ogni giocatore vota una sola volta (nessuna astensione): inserisci esattamente ${totalVoters} voti per proseguire.`;
+          errText.textContent = `Errore votazione: sono stati inseriti ${totalVotes} voti, ma i votanti totali (vivi + Laurieddrhi) sono ${totalVoters}. Ogni giocatore vota una sola volta (nessuna astensione): inserisci esattamente ${totalVoters} voti per proseguire.`;
         } else {
-          errText.textContent = `Votazione incompleta: sono stati inseriti ${totalVotes} voti su ${totalVoters} votanti totali (vivi + laurieddri). Non è prevista astensione: inserisci esattamente ${totalVoters} voti per proseguire.`;
+          errText.textContent = `Votazione incompleta: sono stati inseriti ${totalVotes} voti su ${totalVoters} votanti totali (vivi + Laurieddrhi). Non è prevista astensione: inserisci esattamente ${totalVoters} voti per proseguire.`;
         }
         errBox.classList.remove('hidden');
         btn.disabled = true;
@@ -1787,12 +1159,12 @@
           pushUndoSnapshot();
           stopTambourineAlarm();
           state.phase = 'tarantismo';
-          const skipMsg = 'Nomina Ballottaggio saltata per parità senza alcun laurieddrhu eliminato. Si passa al Tarantismo.';
+          const skipMsg = 'Nomina Ballottaggio saltata per parità senza alcun Laurieddrhu eliminato. Si passa al Tarantismo.';
           addChronicle(skipMsg);
           saveState();
           renderAll();
           openIndagineModal(
-            ['Nessun candidato ammesso al Ballottaggio per parità in assenza di laurieddrhu eliminato.'],
+            ['Nessun candidato ammesso al Ballottaggio per parità in assenza di Laurieddrhu eliminato.'],
             state.cycle,
             { isSkipped: true, subtitle: 'Si passa direttamente alla Fase Tarantismo.' },
             'CONFERMA E PASSA AL TARANTISMO →'
@@ -1823,7 +1195,7 @@
         (sorted.length >= 3 && (voteMap[sorted[2].id] || 0) === vBCount)
       );
       const tieBreakDetail = (hasTieBreak && lastDeadPlayer)
-        ? ` Spareggio in senso orario a partire dal posto successivo all'ultimo laurieddrhu (${lastDeadPlayer.name}, posto #${lastDeadPlayer.seat + 1}).`
+        ? ` Spareggio in senso orario a partire dal posto successivo all'ultimo Laurieddrhu (${lastDeadPlayer.name}, posto #${lastDeadPlayer.seat + 1}).`
         : '';
 
       addChronicle(`Candidati al Ballottaggio (Ciclo ${state.cycle}): ${cA.name} e ${cB.name}.${tieBreakDetail}`);
@@ -2152,7 +1524,7 @@
       const candB = getPlayer(state.ballot.candB);
       const votersNames = eligibleVoters.map(p => p.name).join(', ') || 'Nessuno';
       if (hint) {
-        hint.innerHTML = `Votano ad occhi chiusi <strong>solo i ${eligibleVotersCount} giocatori vivi aventi diritto</strong> (${escapeHtml(votersNames)}). Esclusi dal voto i due candidati al Ballottaggio (${candA ? escapeHtml(candA.name) : ''} e ${candB ? escapeHtml(candB.name) : ''}) e i <em>laurieddri</em>. Non è prevista astensione.`;
+        hint.innerHTML = `Votano ad occhi chiusi <strong>solo i ${eligibleVotersCount} giocatori vivi aventi diritto</strong> (${escapeHtml(votersNames)}). Esclusi dal voto i due candidati al Ballottaggio (${candA ? escapeHtml(candA.name) : ''} e ${candB ? escapeHtml(candB.name) : ''}) e i <em>Laurieddrhi</em>. Non è prevista astensione.`;
       }
 
       badge.textContent = `Voti espressi: ${total} / ${eligibleVotersCount} votanti`;
@@ -2160,9 +1532,9 @@
       if (total !== eligibleVotersCount) {
         badge.className = 'px-3 py-1 rounded-xl text-xs font-bold bg-[#4a1410] text-[#f5ebd6] border border-[#b8443b]';
         if (total > eligibleVotersCount) {
-          errText.textContent = `Errore votazione: il totale dei voti (${total}) supera il numero dei giocatori vivi aventi diritto al voto (${eligibleVotersCount}, esclusi i due candidati al Ballottaggio e i laurieddri). Ogni votante esprime 1 voto (nessuna astensione): inserisci esattamente ${eligibleVotersCount} voti per proseguire.`;
+          errText.textContent = `Errore votazione: il totale dei voti (${total}) supera il numero dei giocatori vivi aventi diritto al voto (${eligibleVotersCount}, esclusi i due candidati al Ballottaggio e i Laurieddrhi). Ogni votante esprime 1 voto (nessuna astensione): inserisci esattamente ${eligibleVotersCount} voti per proseguire.`;
         } else {
-          errText.textContent = `Votazione incompleta: sono stati inseriti ${total} voti su ${eligibleVotersCount} votanti vivi aventi diritto (esclusi i due candidati e i laurieddri). Non è prevista astensione: inserisci esattamente ${eligibleVotersCount} voti per proseguire.`;
+          errText.textContent = `Votazione incompleta: sono stati inseriti ${total} voti su ${eligibleVotersCount} votanti vivi aventi diritto (esclusi i due candidati e i Laurieddrhi). Non è prevista astensione: inserisci esattamente ${eligibleVotersCount} voti per proseguire.`;
         }
         errBox.classList.remove('hidden');
         btn.disabled = true;
@@ -2192,7 +1564,9 @@
       if (vA === vB) {
         if (typeof candA.handBeforeBallot === 'number') candA.handCount = candA.handBeforeBallot;
         if (typeof candB.handBeforeBallot === 'number') candB.handCount = candB.handBeforeBallot;
-        const tieMsg = `Ballottaggio terminato in parità (${vA} - ${vB}): sia ${candA.name} sia ${candB.name} restano in gioco (0 pt).`;
+        candA.handCount = 3;
+        candB.handCount = 3;
+        const tieMsg = `Ballottaggio terminato in parità (${vA} - ${vB}): sia ${candA.name} sia ${candB.name} restano in gioco (0 pt), scartano le vecchie carte e pescano 3 nuove Carte Azione.`;
         addChronicle(tieMsg);
         ballotNotices.push(tieMsg);
         state.phase = 'tarantismo';
@@ -2200,7 +1574,7 @@
         renderAll();
         openBallotModal(ballotNotices, state.cycle, {
           isTie: true,
-          subtitle: `Parità ${vA} - ${vB}: nessun eliminato, entrambi restano in gioco.`
+          subtitle: `Parità ${vA} - ${vB}: entrambi restano in gioco e pescano 3 nuove Carte Azione.`
         });
         return;
       }
@@ -2251,7 +1625,7 @@
         const elimReason = `eliminato al Ballottaggio (${vA} - ${vB})`;
         eliminatePlayer(loser.id, elimReason);
         loser.handCount = 0;
-        const loseCardsMsg = `${loser.name} (${loser.roleName}) è stato eliminato al Ballottaggio (${vA} - ${vB}), diventa un laurieddrhu e lascia le proprie carte in fondo al mazzo.`;
+        const loseCardsMsg = `${loser.name} (${loser.roleName}) è stato eliminato al Ballottaggio (${vA} - ${vB}), diventa un Laurieddrhu e lascia le proprie carte in fondo al mazzo.`;
         addChronicle(loseCardsMsg);
         ballotNotices.push(loseCardsMsg);
         state.ballot.ninaLinks.forEach(link => {
@@ -2259,7 +1633,7 @@
             const nina = getPlayer(link.ninaId);
             if (nina && nina.alive) {
               eliminatePlayer(nina.id, `trascinata nel destino di ${loser.name} (#07 La Tua Nina)`);
-              ballotNotices.push(`${nina.name} (${nina.roleName}) muore insieme a ${loser.name} (#07 La Tua Nina) e diventa un laurieddrhu.`);
+              ballotNotices.push(`${nina.name} (${nina.roleName}) muore insieme a ${loser.name} (#07 La Tua Nina) e diventa un Laurieddrhu.`);
             }
           }
         });
@@ -2313,13 +1687,13 @@
           active: sacCanAct,
           statusText: sacCanAct
             ? `Giocatore attivo: ${sacristanu.name} (Immune alle Tarantole; Tabacchine protette esclusa La Tarantata)`
-            : 'Ruolo assente o laurieddrhu (recita e attendi 5 sec)',
+            : 'Ruolo assente o Laurieddrhu (recita e attendi 5 sec)',
           script: `«Apra gli occhi lu Sacristanu di Galatina e mi indichi chi desidera benedire. Sacristanu, chiuda gli occhi.»`,
           controlHtml: `
             <label class="block text-xs font-semibold text-[#d9b982] mb-1">Persona benedetta (diversa ogni turno, non se stesso; se benedice una Tarantola muore; finché vivo né lui né le Tabacchine - esclusa La Tarantata - muoiono di notte):</label>
             ${sacCanAct ? `<p class="text-[11px] text-[#f2cf8d] mb-1.5">✋ <strong>Pizzica / tocca</strong> discretamente la persona scelta da Lu Sacristanu per la benedizione.</p>` : ''}
             <select id="night-sacristanu-target" ${!sacCanAct ? 'disabled' : ''} class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6] disabled:opacity-40 disabled:cursor-not-allowed">
-              <option value="">${!sacCanAct ? '-- Ruolo assente o laurieddrhu (nessuna azione) --' : '-- Nessuna benedizione --'}</option>
+              <option value="">${!sacCanAct ? '-- Ruolo assente o Laurieddrhu (nessuna azione) --' : '-- Nessuna benedizione --'}</option>
               ${sacCanAct ? sacTargets.map(p => `<option value="${p.id}">${escapeHtml(p.name)} (${p.roleName})</option>`).join('') : ''}
             </select>
           `
@@ -2329,17 +1703,17 @@
         const violAlive = !!(violinista && violinista.alive);
         const canLaurieddriAct = violAlive && deadPlayers.length > 0;
         blocks.push({
-          title: '2. Laurieddri & Il Violinista – Totò (Visita Notturna)',
+          title: '2. Laurieddrhi & Il Violinista – Totò (Visita Notturna)',
           active: canLaurieddriAct,
           statusText: canLaurieddriAct
-            ? `Violinista in gioco (cenno di SÌ) • Laurieddri: ${deadPlayers.length}`
-            : 'Violinista non in gioco (cenno di NO) o nessun laurieddrhu (recita e attendi 5 sec)',
-          script: `«Aprano gli occhi i laurieddri. Farò cenno di sì se il Violinista è ancora in gioco, oppure di no se non è in gioco. Laurieddri, solo se il violinista è in gioco, scegliete concordemente una persona da visitare. Laurieddri, chiudete gli occhi.»`,
+            ? `Violinista in gioco (cenno di SÌ) • Laurieddrhi: ${deadPlayers.length}`
+            : 'Violinista non in gioco (cenno di NO) o nessun Laurieddrhu (recita e attendi 5 sec)',
+          script: `«Aprano gli occhi i Laurieddrhi. Farò cenno di sì se il Violinista è ancora in gioco, oppure di no se non è in gioco. Laurieddrhi, solo se il violinista è in gioco, scegliete concordemente una persona da visitare. Laurieddrhi, chiudete gli occhi.»`,
           controlHtml: `
-            <label class="block text-xs font-semibold text-[#d9b982] mb-1">Giocatore vivo visitato dai Laurieddri (annulla l'attacco delle Tarantole su di lui):</label>
-            ${canLaurieddriAct ? `<p class="text-[11px] text-[#f2cf8d] mb-1.5">👍 <strong>Cenno di SÌ</strong> (Violinista in gioco) e ✋ <strong>pizzica / tocca</strong> discretamente il giocatore vivo visitato dai Laurieddri.</p>` : `<p class="text-[11px] text-[#9cb0b8] mb-1.5">👎 <strong>Cenno di NO</strong> (Violinista assente o eliminato; non indicare chi è il Violinista).</p>`}
-            <select id="night-laurieddri-visit" ${!canLaurieddriAct ? 'disabled' : ''} class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6] disabled:opacity-40 disabled:cursor-not-allowed">
-              <option value="">${!canLaurieddriAct ? '-- Ruolo assente/laurieddrhu o nessun laurieddrhu (nessuna azione) --' : '-- Nessuna visita --'}</option>
+            <label class="block text-xs font-semibold text-[#d9b982] mb-1">Giocatore vivo visitato dai Laurieddrhi (annulla l'attacco delle Tarantole su di lui):</label>
+            ${canLaurieddriAct ? `<p class="text-[11px] text-[#f2cf8d] mb-1.5">👍 <strong>Cenno di SÌ</strong> (Violinista in gioco) e ✋ <strong>pizzica / tocca</strong> discretamente il giocatore vivo visitato dai Laurieddrhi.</p>` : `<p class="text-[11px] text-[#9cb0b8] mb-1.5">👎 <strong>Cenno di NO</strong> (Violinista assente o eliminato; non indicare chi è il Violinista).</p>`}
+            <select id="night-Laurieddrhi-visit" ${!canLaurieddriAct ? 'disabled' : ''} class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6] disabled:opacity-40 disabled:cursor-not-allowed">
+              <option value="">${!canLaurieddriAct ? '-- Ruolo assente/Laurieddrhu o nessun Laurieddrhu (nessuna azione) --' : '-- Nessuna visita --'}</option>
               ${canLaurieddriAct ? alivePlayers.map(p => `<option value="${p.id}">${escapeHtml(p.name)}</option>`).join('') : ''}
             </select>
           `
@@ -2373,7 +1747,7 @@
               <div>
                 <label class="block text-xs font-semibold text-[#d9b982] mb-1">1° giocatore indicato da pizzicare (escluse le Tarantole; Lu Sacristanu e le Tabacchine - esclusa La Tarantata - non muoiono finché il Sacristanu è vivo):</label>
                 <select id="night-tarantula-target" onchange="syncTarantulaTwoTargetSelects()" ${!canTarBite ? 'disabled' : ''} class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6] disabled:opacity-40 disabled:cursor-not-allowed">
-                  <option value="">${!canTarBite ? '-- Ruolo assente/laurieddrhu o nessun bersaglio --' : '-- Seleziona 1° giocatore --'}</option>
+                  <option value="">${!canTarBite ? '-- Ruolo assente/Laurieddrhu o nessun bersaglio --' : '-- Seleziona 1° giocatore --'}</option>
                   ${canTarBite ? biteableTargets.map(p => `<option value="${p.id}">${escapeHtml(p.name)} (${p.roleName})</option>`).join('') : ''}
                 </select>
               </div>
@@ -2399,7 +1773,7 @@
 
         let segretaControl = '';
         if (!segretaAlive) {
-          segretaControl = `<select id="night-segreta-choice" disabled class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6] disabled:opacity-40 disabled:cursor-not-allowed"><option value="">-- Ruolo assente o laurieddrhu (nessuna azione) --</option></select>`;
+          segretaControl = `<select id="night-segreta-choice" disabled class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6] disabled:opacity-40 disabled:cursor-not-allowed"><option value="">-- Ruolo assente o Laurieddrhu (nessuna azione) --</option></select>`;
         } else if (segretaPlayer.secretTarantulaRevealed) {
           segretaControl = `<p class="text-xs text-[#9cb0b8]">La Tarantola Segreta è già stata scoperta e si sveglia insieme alle altre Tarantole.</p>`;
         } else if (!canTarBite) {
@@ -2423,7 +1797,7 @@
           title: '3b. Tarantola Segreta (Scelta Bersaglio)',
           active: segretaCanChoose,
           statusText: !segretaAlive
-            ? 'Ruolo assente o laurieddrhu (recita e attendi 5 sec)'
+            ? 'Ruolo assente o Laurieddrhu (recita e attendi 5 sec)'
             : (segretaPlayer.secretTarantulaRevealed
                 ? `Già scoperta (${segretaPlayer.name} agisce con le Tarantole)`
                 : (canTarBite
@@ -2444,7 +1818,7 @@
             <label class="block text-xs font-semibold text-[#d9b982] mb-1">Cittadino scelto da pizzicare (escluse le Tarantole; +2/+1 pt al 1° turno se Tamburellista):</label>
             ${canTarBite ? `<p class="text-[11px] text-[#f2cf8d] mb-1.5">✋ <strong>Pizzica / tocca</strong> discretamente il giocatore indicato dalle Tarantole.</p>` : ''}
             <select id="night-tarantula-target" ${!canTarBite ? 'disabled' : ''} class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6] disabled:opacity-40 disabled:cursor-not-allowed">
-              <option value="">${!canTarBite ? '-- Ruolo assente o laurieddrhu (nessuna azione) --' : '-- Seleziona vittima --'}</option>
+              <option value="">${!canTarBite ? '-- Ruolo assente o Laurieddrhu (nessuna azione) --' : '-- Seleziona vittima --'}</option>
               ${canTarBite ? biteableTargets.map(p => `<option value="${p.id}">${escapeHtml(p.name)} (${p.roleName})</option>`).join('') : ''}
             </select>
           `
@@ -2458,13 +1832,13 @@
       blocks.push({
         title: `${level >= 3 ? '4' : '2'}. Tamburellista – Uccio (Protezione con la Pizzica)`,
         active: tambCanAct,
-        statusText: tambCanAct ? `Giocatore attivo: ${tamburellista.name}` : 'Ruolo assente o laurieddrhu (recita e attendi 5 sec)',
+        statusText: tambCanAct ? `Giocatore attivo: ${tamburellista.name}` : 'Ruolo assente o Laurieddrhu (recita e attendi 5 sec)',
         script: `«Apra gli occhi il Tamburellista e mi indichi a chi vuole suonare la sua pizzica questa sera. Tamburellista, chiuda gli occhi.»`,
         controlHtml: `
           <label class="block text-xs font-semibold text-[#d9b982] mb-1">Giocatore protetto (non può proteggere se stesso; +2 pt se salva una Tabacchina):</label>
           ${tambCanAct ? `<p class="text-[11px] text-[#f2cf8d] mb-1.5">✋ <strong>Pizzica / tocca</strong> discretamente il giocatore protetto dal Tamburellista.</p>` : ''}
           <select id="night-tamburellista-target" ${!tambCanAct ? 'disabled' : ''} class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6] disabled:opacity-40 disabled:cursor-not-allowed">
-            <option value="">${!tambCanAct ? '-- Ruolo assente o laurieddrhu (nessuna azione) --' : '-- Nessuno --'}</option>
+            <option value="">${!tambCanAct ? '-- Ruolo assente o Laurieddrhu (nessuna azione) --' : '-- Nessuno --'}</option>
             ${tambCanAct ? tambTargets.map(p => `<option value="${p.id}">${escapeHtml(p.name)} (${p.roleName})</option>`).join('') : ''}
           </select>
         `
@@ -2477,13 +1851,13 @@
       blocks.push({
         title: `${level >= 3 ? '5' : '3'}. Macara – Meluccia (Indagine sull'Anima)`,
         active: macCanAct,
-        statusText: macCanAct ? `Giocatore attivo: ${macara.name}` : 'Ruolo assente o laurieddrhu (recita e attendi 5 sec)',
+        statusText: macCanAct ? `Giocatore attivo: ${macara.name}` : 'Ruolo assente o Laurieddrhu (recita e attendi 5 sec)',
         script: `«Apra gli occhi la Macara e mi indichi di quale giocatore vuole conoscere l'anima. Macara, chiuda gli occhi.»`,
         controlHtml: `
           <label class="block text-xs font-semibold text-[#d9b982] mb-1">Giocatore indagato dalla Macara (mostra Pura o Dannata):</label>
           ${macCanAct ? `<p class="text-[11px] text-[#f2cf8d] mb-1.5">✋ <strong>Pizzica / tocca</strong> discretamente il giocatore indagato dalla Macara (e fai cenno Pura/Dannata alla Macara).</p>` : ''}
           <select id="night-macara-target" ${!macCanAct ? 'disabled' : ''} class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6] disabled:opacity-40 disabled:cursor-not-allowed">
-            <option value="">${!macCanAct ? '-- Ruolo assente o laurieddrhu (nessuna azione) --' : '-- Nessuno --'}</option>
+            <option value="">${!macCanAct ? '-- Ruolo assente o Laurieddrhu (nessuna azione) --' : '-- Nessuno --'}</option>
             ${macCanAct ? macTargets.map(p => `<option value="${p.id}">${escapeHtml(p.name)} → Anima ${p.soul}</option>`).join('') : ''}
           </select>
         `
@@ -2498,7 +1872,7 @@
           active: mesciaCanAct,
           statusText: mesciaCanAct
             ? `1° Tarantismo: Mescia (${mescia.name}) riconosce Lu Massaru (${massaru.name})`
-            : 'Ruolo assente o laurieddrhu (recita e attendi 5 sec)',
+            : 'Ruolo assente o Laurieddrhu (recita e attendi 5 sec)',
           script: `«Apra gli occhi la Mescia. Lu massaru alzi la mano mantenendo gli occhi chiusi. Mescia, chiuda gli occhi. Lu massaru abbassi la mano.»`,
           controlHtml: `<p class="text-xs text-[#9cb0b8]">La Mescia riconosce Lu Massaru; Lu Massaru non riconosce lei.</p>`
         });
@@ -2616,7 +1990,7 @@
       const tamburellistaTargetId = document.getElementById('night-tamburellista-target')?.value || '';
       const macaraTargetId = document.getElementById('night-macara-target')?.value || '';
       const sacristanuTargetId = document.getElementById('night-sacristanu-target')?.value || '';
-      const laurieddriVisitId = document.getElementById('night-laurieddri-visit')?.value || '';
+      const laurieddriVisitId = document.getElementById('night-Laurieddrhi-visit')?.value || '';
 
       const sacristanu = state.players.find(p => p.roleId === 'sacristanu');
       const sacAlive = !!(sacristanu && sacristanu.alive);
@@ -2677,7 +2051,7 @@
         missing.push('seleziona la persona benedetta da Lu Sacristanu');
       }
       if (level >= 3 && canLaurieddriAct && !laurieddriVisitId) {
-        missing.push('seleziona il giocatore visitato dai Laurieddri e dal Violinista');
+        missing.push('seleziona il giocatore visitato dai Laurieddrhi e dal Violinista');
       }
       if (tambCanAct && !tamburellistaTargetId) {
         missing.push('seleziona il giocatore protetto dal Tamburellista');
@@ -2712,7 +2086,7 @@
       const tamburellistaTargetId = document.getElementById('night-tamburellista-target')?.value || '';
       const macaraTargetId = document.getElementById('night-macara-target')?.value || '';
       const sacristanuTargetId = document.getElementById('night-sacristanu-target')?.value || '';
-      const laurieddriVisitId = document.getElementById('night-laurieddri-visit')?.value || '';
+      const laurieddriVisitId = document.getElementById('night-Laurieddrhi-visit')?.value || '';
 
       const madre = state.players.find(p => p.roleId === 'tarantola_madre' && p.alive);
       const tarantoleBase = state.players.filter(p => p.roleId === 'tarantola' && p.alive);
@@ -2790,7 +2164,7 @@
           } else if (protectedByCard) {
             addChronicle(`[Notte ${state.cycle}] ${victim.name} si salva dal morso grazie a una Carta Difesa!`);
           } else if (protectedByLaurieddri) {
-            addChronicle(`[Notte ${state.cycle}] I laurieddri guidati dal Violinista visitano ${victim.name} e annullano l'attacco delle Tarantole!`);
+            addChronicle(`[Notte ${state.cycle}] I Laurieddrhi guidati dal Violinista visitano ${victim.name} e annullano l'attacco delle Tarantole!`);
           } else if (immuneSacristanu) {
             addChronicle(`[Notte ${state.cycle}] Lu Sacristanu (${victim.name}) è immune al morso delle Tarantole!`);
           } else if (protectedBySacristanuTabacchina) {
@@ -2806,10 +2180,12 @@
         }
       }
 
+      const announcedDeadIds = [];
       nightDeaths.forEach(d => {
         const p = getPlayer(d.id);
         if (p && p.alive) {
           eliminatePlayer(p.id, d.reason);
+          announcedDeadIds.push(p.id);
           dawnMessages.push(`${p.name} è stato eliminato nella notte!`);
           state.deathBonds.forEach(bond => {
             const partnerId = bond.aId === p.id ? bond.bId : (bond.bId === p.id ? bond.aId : null);
@@ -2817,6 +2193,7 @@
               const partner = getPlayer(partnerId);
               if (partner && partner.alive) {
                 eliminatePlayer(partner.id, `legato fino alla morte a ${p.name} (#08)`);
+                announcedDeadIds.push(partner.id);
                 dawnMessages.push(`${partner.name} muore insieme a ${p.name}!`);
               }
             }
@@ -2824,7 +2201,7 @@
         }
       });
 
-      if (nightDeaths.length === 0) {
+      if (announcedDeadIds.length === 0) {
         dawnMessages.unshift('Monteruga si risveglia senza vittime nella notte!');
       }
 
@@ -2842,6 +2219,14 @@
 
       state.nightProtections = [];
 
+      saveState();
+      renderAll();
+
+      if (announcedDeadIds.length > 0) {
+        openMedaglioneModal(announcedDeadIds, dawnMessages, nextCycleNum);
+        return;
+      }
+
       if (checkVictoryConditions()) {
         saveState();
         renderAll();
@@ -2854,6 +2239,94 @@
       saveState();
       renderAll();
       openDawnModal(dawnMessages, state.cycle);
+    }
+
+    let pendingMedaglioneContext = null;
+
+    function openMedaglioneModal(deadIds, dawnMessages, nextCycleNum) {
+      pendingMedaglioneContext = { deadIds, dawnMessages, nextCycleNum };
+      const listEl = document.getElementById('medaglione-modal-list');
+      if (listEl) {
+        listEl.innerHTML = deadIds.map(pid => {
+          const p = getPlayer(pid);
+          if (!p) return '';
+          return `
+            <label class="flex items-center justify-between gap-3 p-3 rounded-xl bg-[#0b171d] border border-[#3c5660] cursor-pointer">
+              <div class="flex items-center gap-2.5">
+                <input type="checkbox" class="medaglione-check rounded bg-[#13252e] border-[#d9b982] text-[#8e231c] focus:ring-0" value="${escapeHtml(p.id)}" />
+                <div>
+                  <span class="font-bold text-[#f5ebd6]">${escapeHtml(p.name)}</span>
+                  <span class="text-xs text-[#cbbda4]"> (${escapeHtml(p.roleName)})</span>
+                </div>
+              </div>
+              <span class="text-[11px] font-bold text-[#d9b982]">Usa #29 Medaglione</span>
+            </label>
+          `;
+        }).join('');
+      }
+      const modal = document.getElementById('modal-medaglione');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeMedaglioneModal() {
+      const modal = document.getElementById('modal-medaglione');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function confirmMedaglioneCheck(hasSelectedAny) {
+      if (!pendingMedaglioneContext) return;
+      const { deadIds, dawnMessages, nextCycleNum } = pendingMedaglioneContext;
+      const checkedIds = hasSelectedAny
+        ? Array.from(document.querySelectorAll('.medaglione-check:checked')).map(cb => cb.value)
+        : [];
+
+      closeMedaglioneModal();
+      pendingMedaglioneContext = null;
+
+      const updatedDawnMessages = [...dawnMessages];
+      if (checkedIds.length > 0) {
+        checkedIds.forEach(pid => {
+          const p = getPlayer(pid);
+          if (p) {
+            p.alive = true;
+            p.handCount = Math.max(0, (p.handCount || 0) - 1);
+            const entry = {
+              cycle: state.cycle,
+              phase: 'Tarantismo',
+              type: 'Difesa',
+              actorName: p.name,
+              cardTitle: '#29 Carta Medaglione',
+              targetName: p.name,
+              cancelled: false,
+              note: 'Annulla morte notturna a fine Fase Tarantismo'
+            };
+            state.actionLogs.unshift(entry);
+            const medMsg = `🏅 Carta Medaglione (#29): ${p.name} annulla la morte notturna e resta in vita!`;
+            updatedDawnMessages.push(medMsg);
+            addChronicle(`[Notte ${state.cycle}] ${medMsg}`);
+          }
+        });
+        const remainingDead = deadIds.filter(id => !checkedIds.includes(id));
+        if (remainingDead.length > 0) {
+          const lastRem = getPlayer(remainingDead[remainingDead.length - 1]);
+          if (lastRem) state.lastDeadIndex = lastRem.seat;
+        } else {
+          state.lastDeadIndex = -1;
+        }
+      }
+
+      if (checkVictoryConditions()) {
+        saveState();
+        renderAll();
+        return;
+      }
+
+      state.cycle = nextCycleNum;
+      state.phase = 'indagine';
+      resetTimer();
+      saveState();
+      renderAll();
+      openDawnModal(updatedDawnMessages, state.cycle);
     }
 
     function checkVictoryConditions() {
@@ -2929,11 +2402,14 @@
       });
 
       ensureMasterState();
-      state.master.points = 2;
+      const isFixedCampFinal = !!(state.mode !== 'single' && state.master.fixedCampaign);
+      state.master.points = isFixedCampFinal ? 0 : 2;
       const masterDisplayName = (state.master.name && state.master.name.trim()) ? state.master.name.trim() : 'Lu Cantastorie';
       state.master.name = masterDisplayName;
-      const masterScoreKey = `${masterDisplayName} (Master – Lu Cantastorie)`;
-      state.campaignScores[masterScoreKey] = (state.campaignScores[masterScoreKey] || 0) + state.master.points;
+      if (!isFixedCampFinal) {
+        const masterScoreKey = `${masterDisplayName} (Master – Lu Cantastorie)`;
+        state.campaignScores[masterScoreKey] = (state.campaignScores[masterScoreKey] || 0) + state.master.points;
+      }
 
       document.getElementById('gameover-winner-title').textContent = `Vittoria: ${winningFaction}!`;
       document.getElementById('gameover-winner-desc').textContent = description;
@@ -2976,7 +2452,7 @@
       if (!p || !p.alive) return;
       p.alive = false;
       state.lastDeadIndex = p.seat;
-      addChronicle(`💀 ${p.name} (${p.roleName}) diventa un laurieddrhu: ${reason}.`);
+      addChronicle(`💀 ${p.name} (${p.roleName}) diventa un Laurieddrhu: ${reason}.`);
     }
 
     function getClockwiseDistanceFromLastDead(seat) {
