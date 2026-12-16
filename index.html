@@ -33,7 +33,6 @@
       font-family: 'Patrick Hand', cursive, sans-serif;
       letter-spacing: 0.04em;
     }
-    /* Custom scrollbar in tinta pergamena e notte */
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
@@ -49,7 +48,6 @@
     ::-webkit-scrollbar-thumb:hover {
       background: #7b664f;
     }
-    /* Effetto bordo carta illustrata a mano */
     .card-parchment-header {
       background: linear-gradient(180deg, #f5ebd6 0%, #e6d6b8 100%);
       color: #1f1814;
@@ -76,11 +74,9 @@
 </head>
 <body class="min-h-screen flex flex-col selection:bg-[#8e231c] selection:text-[#f5ebd6]">
 
-  <!-- TOP HEADER BAR (CARTIGLIO MONTERUGA) -->
   <header class="bg-[#0b171d]/95 backdrop-blur border-b-2 border-[#364b52] sticky top-0 z-30 shadow-xl">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <!-- Sigillo Ragnatela / Tarantola -->
         <div class="w-11 h-11 rounded-full bg-[#131110] flex items-center justify-center shadow-md border-2 border-[#e8dac0] ring-2 ring-[#241b16]">
           <svg class="w-7 h-7 text-[#efe3cc]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
             <circle cx="12" cy="12" r="9" stroke-dasharray="2 2" opacity="0.45"/>
@@ -89,7 +85,6 @@
             <path d="M9.5 10L4.5 6.5M14.5 10l5-3.5M8.8 12l-5 1.2M15.2 12l5 1.2M9 14.5l-4.5 4M15 14.5l4.5 4M9.8 17.5l-2 4M14.2 17.5l2 4" stroke-linecap="round"/>
           </svg>
         </div>
-        <!-- Cartiglio Titolo -->
         <div class="card-parchment-header px-3.5 py-1 rounded-xl">
           <div class="flex items-center gap-2">
             <span class="text-[10px] font-bold tracking-widest uppercase text-[#5a4b41]">✦</span>
@@ -100,7 +95,6 @@
         </div>
       </div>
 
-      <!-- Status Pills & Controls -->
       <div class="flex flex-wrap items-center gap-2">
         <span id="badge-mode" class="hidden sm:inline-flex items-center px-3 py-1 rounded-xl text-xs font-semibold bg-[#13262f] text-[#efe3cc] border border-[#3a525b]">
           Setup Partita
@@ -109,13 +103,11 @@
           Ciclo 1
         </span>
 
-        <!-- STOP ALARM BUTTON (APPEARS WHEN RINGING) -->
         <button id="btn-alarm-stop" onclick="stopTambourineAlarm()"
           class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#8e231c] hover:bg-[#a62b23] text-[#f5ebd6] border-2 border-[#efe3cc] animate-pulse transition shadow">
           <span>🔕 Ferma Tamburello</span>
         </button>
 
-        <!-- UNDO BUTTON -->
         <button id="btn-undo" onclick="undoLastAction()" disabled
           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#182e38] hover:bg-[#213e4b] disabled:opacity-40 disabled:cursor-not-allowed text-[#efe3cc] border border-[#45606a] transition shadow">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -125,13 +117,11 @@
           <span id="undo-count" class="px-1.5 py-0.2 rounded-full bg-black/40 text-[10px]">0</span>
         </button>
 
-        <!-- DECK REFERENCE MODAL BUTTON -->
         <button onclick="toggleDeckModal(true)"
           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#efe3cc] hover:bg-[#e2d1b2] text-[#1f1814] border border-[#2d221c] transition shadow-sm">
           <span>📜 Mazzo 80 Carte</span>
         </button>
 
-        <!-- RESET BUTTON -->
         <button onclick="confirmReset()"
           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#6e1d17] hover:bg-[#8c241c] text-[#f5ebd6] border border-[#a83b32]/60 transition shadow-sm">
           <span>Nuova Partita</span>
@@ -140,13 +130,9 @@
     </div>
   </header>
 
-  <!-- TOAST / NOTIFICATION BANNER -->
   <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
-  <!-- MAIN CONTAINER -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5">
-
-    <!-- ==================== VIEW 1: SETUP ==================== -->
     <section id="view-setup" class="space-y-6">
       <div class="card-panel rounded-2xl p-5 sm:p-6">
         <div class="parchment-note rounded-xl px-4 py-3 mb-5 flex flex-wrap items-center justify-between gap-2">
@@ -157,7 +143,6 @@
           <span id="setup-campaign-step-pill" class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-[#1f1814] text-[#efe3cc]">Monteruga</span>
         </div>
 
-        <!-- CAMPAIGN / LEVEL / QUOTA SETTINGS -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
           <div class="bg-[#0b171d] p-4 rounded-xl border border-[#2f454d]">
             <label class="block text-xs font-bold uppercase tracking-wider text-[#d9b982] mb-2">Modalità Partita</label>
@@ -192,7 +177,6 @@
           </div>
         </div>
 
-        <!-- PASSO 1: NOMI DEI GIOCATORI -->
         <div id="setup-step-names" class="bg-[#0b171d] border border-[#2f454d] rounded-xl p-4 mb-6">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div>
@@ -208,7 +192,6 @@
           <div id="setup-names-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
         </div>
 
-        <!-- PASSO 2: ESTRAI O DECIDI LU CANTASTORIE (MASTER) -->
         <div id="setup-step-master" class="bg-[#0b171d] border border-[#3c5660] rounded-xl p-4 mb-6">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div>
@@ -238,7 +221,6 @@
           <p id="setup-master-hint" class="mt-2 text-[11px] text-[#cbbda4]">Il partecipante scelto come <em>Lu Cantastorie</em> conduce la partita, non riceve un ruolo tra i giocatori in gara e ottiene +2 pt a fine partita.</p>
         </div>
 
-        <!-- PASSO 3: RUOLI DEI RESTANTI GIOCATORI -->
         <div id="setup-step-roles" class="mb-6">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div>
@@ -268,13 +250,8 @@
       </div>
     </section>
 
-    <!-- ==================== VIEW 2: ACTIVE GAMEPLAY ==================== -->
     <section id="view-game" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-5">
-
-      <!-- LEFT / MAIN COLUMN (8 cols) -->
       <div class="lg:col-span-8 space-y-5">
-
-        <!-- PHASE STEPPER -->
         <div class="card-panel rounded-2xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <span id="step-pill-indagine" class="px-3 py-1.5 rounded-xl text-xs font-bold transition">1. Fase Indagine</span>
@@ -288,16 +265,13 @@
           </div>
         </div>
 
-        <!-- ==================== PHASE A: INDAGINE ==================== -->
         <div id="phase-indagine" class="space-y-5">
-          <!-- Timer & Narrative -->
           <div class="card-panel rounded-2xl p-5">
             <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
               <div>
                 <span class="text-xs font-bold uppercase tracking-wider text-[#d9b982]">Giorno • Ciclo <span class="cycle-num">1</span></span>
                 <h2 class="font-display text-2xl font-bold text-[#f5ebd6]">Fase Indagine & Confronto</h2>
               </div>
-              <!-- 5 Min Timer + Tambourine Alarm Controls -->
               <div class="flex items-center gap-2 bg-[#091318] px-3 py-2 rounded-xl border border-[#334952]">
                 <span id="timer-display" class="font-mono text-lg font-bold text-[#efe3cc]">05:00</span>
                 <button onclick="toggleTimer()" id="btn-timer-toggle" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#efe3cc] hover:bg-[#dfd0b3] text-[#1f1814]">Avvia</button>
@@ -312,13 +286,11 @@
             </div>
           </div>
 
-          <!-- LOG CARTE INDAGINE -->
           <div class="card-panel rounded-2xl p-5">
             <h3 class="font-display text-xl font-bold text-[#efe3cc] mb-1">Registra Carta Indagine (#11 – #26)</h3>
             <div id="ind-card-banner" class="p-3 rounded-xl bg-[#0b171d] border border-[#2c4048] text-xs text-[#8fa1a8] mb-4">
               Nessuna carta Indagine selezionata.
             </div>
-
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
               <div>
                 <label class="block text-xs font-semibold text-[#cbbda4] mb-1">Giocatore che usa la carta</label>
@@ -338,7 +310,6 @@
                   class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6] placeholder-[#6f828a]" />
               </div>
             </div>
-
             <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
               <label class="inline-flex items-center gap-2 text-xs text-[#d9b982] cursor-pointer">
                 <input type="checkbox" id="ind-cancelled" class="rounded bg-[#0b171d] border-[#4d6670] text-[#8e231c] focus:ring-0" />
@@ -351,7 +322,6 @@
             </div>
           </div>
 
-          <!-- VOTAZIONE NOMINA CANDIDATI AL BALLOTTAGGIO (SE CICLO > 1) -->
           <div id="indagine-nomination-box" class="card-panel rounded-2xl p-5">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
               <h3 class="font-display text-xl font-bold text-[#efe3cc]">Votazione Nomina Candidati al Ballottaggio</h3>
@@ -362,15 +332,11 @@
             <p class="text-xs text-[#b8ab96] mb-4">
               Votano <strong>tutti i partecipanti</strong> (vivi ad occhi chiusi; <em>laurieddri</em> e <em>La Piccinna</em> ad occhi aperti), esprimendo <strong>al massimo 1 voto ciascuno</strong>. I 2 giocatori vivi più votati vanno al Ballottaggio (parità risolta in senso orario dalla sinistra dell'ultimo <em>laurieddru</em>).
             </p>
-
             <div id="ind-votes-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 mb-4"></div>
-
-            <!-- VALIDATION ERROR BANNER FOR VOTES -->
             <div id="ind-votes-error" class="hidden mb-4 p-3 rounded-xl bg-[#4a1410] border border-[#b8443b] text-[#f5ebd6] text-xs font-semibold flex items-center gap-2">
               <span>⚠️</span>
               <span id="ind-votes-error-text">Il numero totale dei voti supera il numero dei votanti ammessi!</span>
             </div>
-
             <div class="flex justify-end">
               <button id="btn-to-ballottaggio" onclick="confirmIndagineToBallottaggio()"
                 class="px-5 py-2.5 rounded-xl font-bold text-xs tracking-wide bg-[#8e231c] hover:bg-[#a62b23] disabled:opacity-40 disabled:cursor-not-allowed text-[#f5ebd6] border border-[#efe3cc]/60 shadow transition">
@@ -379,7 +345,6 @@
             </div>
           </div>
 
-          <!-- SKIP BALLOTTAGGIO BUTTON (SOLO CICLO 1) -->
           <div id="indagine-cycle1-box" class="hidden card-panel rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
             <div>
               <h3 class="font-display text-xl font-bold text-[#efe3cc]">Fine Indagine – 1° Ciclo</h3>
@@ -392,13 +357,10 @@
           </div>
         </div>
 
-        <!-- ==================== PHASE B: BALLOTTAGGIO ==================== -->
         <div id="phase-ballottaggio" class="hidden space-y-5">
-          <!-- Candidates Banner -->
           <div class="card-panel rounded-2xl p-5 border-[#7a2a24]">
             <span class="text-xs font-bold uppercase tracking-wider text-[#e37b73]">Giorno • Ciclo <span class="cycle-num">2</span></span>
             <h2 class="font-display text-2xl font-bold text-[#f5ebd6] mb-3">Fase Ballottaggio</h2>
-
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
               <div class="parchment-note p-4 rounded-xl flex items-center justify-between">
                 <div>
@@ -415,17 +377,14 @@
                 <span id="ballot-cand-b-badges" class="text-xs font-semibold text-[#5a4b41] text-right"></span>
               </div>
             </div>
-
             <div id="ballot-active-modifiers" class="hidden p-3 rounded-xl bg-[#0b171d] border border-[#d9b982]/40 text-xs text-[#efe3cc] space-y-1"></div>
           </div>
 
-          <!-- REGISTRA CARTE PIZZICA (ATTACCO) E DIFENDI (DIFESA) -->
           <div class="card-panel rounded-2xl p-5">
             <h3 class="font-display text-xl font-bold text-[#efe3cc] mb-1">Registra Carta Pizzica (Attacco) o Difendi (Difesa) (#01 – #10)</h3>
             <div id="bal-card-banner" class="p-3 rounded-xl bg-[#0b171d] border border-[#2c4048] text-xs text-[#8fa1a8] mb-4">
               Nessuna carta Pizzica o Difendi selezionata.
             </div>
-
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
               <div>
                 <label class="block text-xs font-semibold text-[#cbbda4] mb-1">Giocatore che gioca la carta</label>
@@ -445,7 +404,6 @@
                   class="w-full bg-[#0b171d] border border-[#354c54] rounded-xl px-3 py-2 text-sm text-[#f5ebd6] placeholder-[#6f828a]" />
               </div>
             </div>
-
             <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
               <label class="inline-flex items-center gap-2 text-xs text-[#d9b982] cursor-pointer">
                 <input type="checkbox" id="bal-cancelled" class="rounded bg-[#0b171d] border-[#4d6670] text-[#8e231c] focus:ring-0" />
@@ -458,7 +416,6 @@
             </div>
           </div>
 
-          <!-- VOTAZIONE FINALE BALLOTTAGGIO CON CONTROLLO VOTANTI -->
           <div class="card-panel rounded-2xl p-5">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
               <h3 class="font-display text-xl font-bold text-[#efe3cc]">Votazione Finale di Eliminazione</h3>
@@ -469,7 +426,6 @@
             <p id="bal-voters-list-hint" class="text-xs text-[#b8ab96] mb-4">
               Votano ad occhi chiusi <strong>solo i giocatori vivi esclusi i due candidati al Ballottaggio</strong> (anche i <em>laurieddri</em> tengono gli occhi aperti ma NON votano). Ogni votante può dare <strong>al massimo 1 voto</strong>. In caso di parità finale entrambi restano in gioco (0 pt).
             </p>
-
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
               <div class="p-4 rounded-xl bg-[#0b171d] border border-[#354c54]">
                 <label id="label-votes-a" class="block text-sm font-bold text-[#efe3cc] mb-2">Voti per Candidato A</label>
@@ -480,7 +436,6 @@
                   <button type="button" onclick="adjustBallotVote('A', 1)" class="w-9 h-9 rounded-xl bg-[#182e38] hover:bg-[#23414f] font-bold text-lg text-[#efe3cc]">+</button>
                 </div>
               </div>
-
               <div class="p-4 rounded-xl bg-[#0b171d] border border-[#354c54]">
                 <label id="label-votes-b" class="block text-sm font-bold text-[#efe3cc] mb-2">Voti per Candidato B</label>
                 <div class="flex items-center gap-2">
@@ -491,13 +446,10 @@
                 </div>
               </div>
             </div>
-
-            <!-- VALIDATION ERROR BANNER FOR BALLOT VOTES -->
             <div id="bal-votes-error" class="hidden mb-4 p-3 rounded-xl bg-[#4a1410] border border-[#b8443b] text-[#f5ebd6] text-xs font-semibold flex items-center gap-2">
               <span>⚠️</span>
               <span id="bal-votes-error-text">Il numero totale dei voti supera il numero dei votanti ammessi!</span>
             </div>
-
             <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#2d434b]">
               <p class="text-xs text-[#b8ab96]">A fine Ballottaggio chi ha almeno 1 carta in mano pesca 1 carta per eventuale sostituzione.</p>
               <button id="btn-resolve-ballottaggio" onclick="resolveBallottaggio()"
@@ -508,7 +460,6 @@
           </div>
         </div>
 
-        <!-- ==================== PHASE C: TARANTISMO (NOTTE) ==================== -->
         <div id="phase-tarantismo" class="hidden space-y-5">
           <div class="card-panel rounded-2xl p-5">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
@@ -525,7 +476,6 @@
             </p>
           </div>
 
-          <!-- SCRIPT STEPS CONTAINER -->
           <div id="tarantismo-script-container" class="space-y-4"></div>
 
           <div class="card-panel rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
@@ -537,7 +487,6 @@
           </div>
         </div>
 
-        <!-- ==================== VIEW 3: GAME OVER / SCOREBOARD ==================== -->
         <div id="view-gameover" class="hidden space-y-5">
           <div id="campaign-next-banner" class="hidden card-panel rounded-2xl p-4 sm:p-5 border-2 border-[#efe3cc] bg-gradient-to-r from-[#183834] to-[#11252e] flex flex-wrap items-center justify-between gap-4 shadow-xl">
             <div class="space-y-1">
@@ -593,13 +542,9 @@
             </div>
           </div>
         </div>
-
       </div>
 
-      <!-- RIGHT SIDEBAR (4 cols): ROSTER, HANDS & ACTION LOG -->
       <aside class="lg:col-span-4 space-y-5">
-
-        <!-- ROSTER & HAND TRACKER -->
         <div class="card-panel rounded-2xl p-4">
           <div class="flex items-center justify-between mb-3">
             <h3 class="font-display text-lg font-bold text-[#efe3cc] tracking-wide">Tavolo & Carte in Mano</h3>
@@ -608,7 +553,6 @@
           <div id="sidebar-roster" class="space-y-2"></div>
         </div>
 
-        <!-- ACTION CARDS LOG -->
         <div class="card-panel rounded-2xl p-4">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <h3 class="font-display text-lg font-bold text-[#efe3cc] tracking-wide">Registro Carte Giocate</h3>
@@ -624,17 +568,14 @@
           </div>
         </div>
 
-        <!-- EVENT CHRONICLE -->
         <div class="card-panel rounded-2xl p-4">
           <h3 class="font-display text-lg font-bold text-[#efe3cc] tracking-wide mb-2">Cronaca di Monteruga</h3>
           <div id="event-chronicle" class="space-y-1.5 max-h-56 overflow-y-auto pr-1 text-xs text-[#d6c9b2]"></div>
         </div>
-
       </aside>
     </section>
   </main>
 
-  <!-- BANNER ILLUSTRATO DI MONTERUGA (IN FONDO ALLA PAGINA, IMMAGINE INTERA SENZA RITAGLI) -->
   <div id="bottom-hero-banner" class="max-w-7xl w-full mx-auto px-3 sm:px-6 pt-2 pb-5">
     <div class="card-panel rounded-2xl overflow-hidden border-[#3c5660] shadow-xl">
       <img src="photo_5825597553746055294_w.jpg" alt="Illustrazione di Monteruga – Tarantulus"
@@ -642,7 +583,6 @@
     </div>
   </div>
 
-  <!-- FOOTER FIRMA ROSICASALENTINO -->
   <footer class="mt-auto border-t border-[#283c44] bg-[#081116]/90 py-3 px-4">
     <div class="max-w-7xl mx-auto flex items-center justify-center gap-2.5 text-xs text-[#b8ab96]">
       <img src="nuovo%20logo.png" alt="Logo RosicaSalentino"
@@ -652,7 +592,6 @@
     </div>
   </footer>
 
-  <!-- ==================== MODAL: MAZZO 80 CARTE REFERENCE ==================== -->
   <div id="modal-deck" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
     <div class="card-panel rounded-2xl max-w-4xl w-full max-h-[88vh] flex flex-col shadow-2xl border-[#d9b982]/50">
       <div class="p-4 sm:p-5 border-b border-[#2e444c] flex items-center justify-between">
@@ -666,7 +605,6 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL: ANNUNCIO FINE INDAGINE ==================== -->
   <div id="modal-indagine" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="card-panel rounded-2xl max-w-xl w-full p-5 sm:p-6 shadow-2xl border-2 border-[#d9b982]">
       <div class="parchment-note rounded-xl px-4 py-3 mb-4">
@@ -684,7 +622,6 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL: ANNUNCIO DEL BALLOTTAGGIO ==================== -->
   <div id="modal-ballot" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="card-panel rounded-2xl max-w-xl w-full p-5 sm:p-6 shadow-2xl border-2 border-[#d9b982]">
       <div class="parchment-note rounded-xl px-4 py-3 mb-4">
@@ -702,7 +639,6 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL: ANNUNCIO DELL'ALBA ==================== -->
   <div id="modal-dawn" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="card-panel rounded-2xl max-w-xl w-full p-5 sm:p-6 shadow-2xl border-2 border-[#d9b982]">
       <div class="parchment-note rounded-xl px-4 py-3 mb-4">
@@ -719,7 +655,6 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL: CUSTOM CONFIRMATION ==================== -->
   <div id="modal-confirm" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="card-panel rounded-2xl max-w-md w-full p-5 shadow-2xl border-[#8e231c]">
       <h3 id="confirm-title" class="font-display text-2xl font-bold text-[#efe3cc] mb-2">Conferma Operazione</h3>
@@ -732,9 +667,7 @@
   </div>
 
   <script>
-    // ==================== DATA DEFINITIONS (REGOLAMENTO v7) ====================
     const ROLES_CATALOG = [
-      // LIVELLO 1 – PIAZZA DEL PAESE
       { id: 'tarantola_madre', name: 'Tarantola Madre', level: 1, soul: 'Dannata', faction: 'Lycosa Tarantula', soulmate: 'tarantola', unique: true },
       { id: 'tarantola', name: 'Tarantola', level: 1, soul: 'Dannata', faction: 'Lycosa Tarantula', soulmate: 'tarantola_madre', unique: false },
       { id: 'tamburellista', name: 'Tamburellista – Uccio', level: 1, soul: 'Pura', faction: 'Paesani', soulmate: 'tabacchina_gina', unique: true },
@@ -747,14 +680,10 @@
       { id: 'marito_nzinu', name: 'Marito della tabacchina – Nzinu', level: 1, soul: 'Pura', faction: 'Paesani', soulmate: 'tabacchina_carmela', unique: true },
       { id: 'marito_santinu', name: 'Marito della tabacchina – Santinu', level: 1, soul: 'Pura', faction: 'Paesani', soulmate: 'tabacchina_pia', unique: true },
       { id: 'marito_tonino', name: 'Marito della tabacchina – Tonino', level: 1, soul: 'Pura', faction: 'Paesani', soulmate: 'tabacchina_rita', unique: true },
-
-      // LIVELLO 2 – FABBRICA DEL TABACCO
       { id: 'massaru', name: 'Massaru – Don Mario', level: 2, soul: 'Dannata', faction: 'Paesani', soulmate: 'mescia', unique: true },
       { id: 'mescia', name: 'Mescia – Dorina', level: 2, soul: 'Pura', faction: 'Paesani', soulmate: 'massaru', unique: true },
       { id: 'piccinna', name: 'La Piccinna – Giovannina', level: 2, soul: 'Pura', faction: 'Paesani', soulmate: 'tarantata', unique: true },
       { id: 'tarantata', name: 'La Tarantata – Tetta', level: 2, soul: 'Pura', faction: 'Paesani', soulmate: 'piccinna', unique: true, isTabacchina: true },
-
-      // LIVELLO 3 – CHIESA DI SANT'ANTONIO ABATE
       { id: 'mbriacune', name: 'Lu Mbriacune – Pino', level: 3, soul: 'Dannata', faction: 'Paesani', soulmate: null, unique: true },
       { id: 'violinista', name: 'Il Violinista – Totò', level: 3, soul: 'Dannata', faction: 'Paesani', soulmate: 'sacristanu', unique: true },
       { id: 'tarantola_segreta', name: 'Tarantola Segreta', level: 3, soul: 'Dannata', faction: 'Lycosa Tarantula', soulmate: null, unique: true },
@@ -762,81 +691,16 @@
     ];
 
     const ACTION_CARDS = [
-      // DIFESA (#01 - #06)
-      {
-        id: '01', type: 'Difesa', copies: 2,
-        title: '#01 Il Tamburello di Nociglia',
-        verse: 'E lu tamburellu meu è de Nucija / Na mo jata ci lu canta e ci lu pija',
-        targetType: 'alive_any',
-        desc: 'Proteggi un giocatore vivo (anche te stesso) dal morso delle Tarantole nella notte successiva.'
-      },
-      {
-        id: '02', type: 'Difesa', copies: 2,
-        title: '#02 La Uzzeddha (Vino)',
-        verse: 'La sanità te l’omu è la uzzeddha',
-        targetType: 'self',
-        desc: 'Se vieni eliminato in questo Ballottaggio, guadagni +3 punti extra a fine partita.'
-      },
-      {
-        id: '03', type: 'Difesa', copies: 2,
-        title: '#03 Ferie dai Campi',
-        verse: 'E lu sule calau calau mena patrunu ca me ne vau',
-        targetType: 'self',
-        desc: 'Nella notte successiva a questo Ballottaggio sei immune dal morso delle Tarantole.'
-      },
-      {
-        id: '04', type: 'Difesa', copies: 2,
-        title: '#04 Grazia di San Paolo',
-        verse: 'e Santu Paulu miu te le Galatina, famme la grazia a mie fammela ‘mprima',
-        targetType: 'opponent',
-        desc: 'Il Ballottaggio è annullato: nessuno esce, tu 0 pt, l’avversario prende +1 pt ed entrambi ripescate 1 carta.'
-      },
-      {
-        id: '05', type: 'Difesa', copies: 2,
-        title: '#05 Una Vita in Più',
-        verse: 'Fimmene fimmene ca sciati allu tabaccu, ne sciati doi e nde turnati quattru',
-        targetType: 'self',
-        desc: 'Se perdi questo Ballottaggio resti vivo (0 pt) e il tuo avversario resta in gioco e prende +1 pt.'
-      },
-      {
-        id: '06', type: 'Difesa', copies: 2,
-        title: '#06 A Raccogliere Zanguni',
-        verse: 'La mamma m’ha mandatu a li zanguni, m’ha dittu ca stasera ammore miu sò maccarruni',
-        targetType: 'attacker',
-        desc: 'Reazione al Ballottaggio: annulla l’effetto di una Carta Azione giocata contro di te.'
-      },
-
-      // ATTACCO / PIZZICA (#07 - #10)
-      {
-        id: '07', type: 'Attacco', copies: 2,
-        title: '#07 La Tua Nina',
-        verse: 'Na iddha se chiama Nina e tene l’occhi / Ca ci la guardi tie te ne nnamori',
-        targetType: 'alive_non_ballot',
-        desc: 'Indica un vivo fuori dal Ballottaggio come Nina: se muori al Ballottaggio muore con te; se sopravvivi +1 pt a entrambi.'
-      },
-      {
-        id: '08', type: 'Attacco', copies: 2,
-        title: '#08 Dipendenti Fino alla Morte',
-        verse: 'E damme la manu e stringimela forte / e fino alla morte e nu me bandunare',
-        targetType: 'alive_other',
-        desc: 'Legame permanente fino a fine partita: se uno dei due muore durante una Fase Tarantismo, anche l’altro muore.'
-      },
-      {
-        id: '09', type: 'Attacco', copies: 2,
-        title: '#09 Persi la Voce',
-        verse: 'Nu pozzu chiù cantare, persi la voce, l’ho persa ieri sera alla fornace',
-        targetType: 'alive_non_ballot',
-        desc: 'Mandi un altro giocatore vivo al Ballottaggio al posto tuo. Se il sostituto vince, ottiene +3 punti in totale.'
-      },
-      {
-        id: '10', type: 'Attacco', copies: 2,
-        title: '#10 La Figura de lu Pezzente',
-        verse: 'Se te la piji senza niente fai la figura de lu pezzente',
-        targetType: 'opponent',
-        desc: 'Scopri dal Master l’anima dell’avversario al Ballottaggio. Lui guadagna +1 pt extra garantito (anche se muore), tu rinunci al +1 pt vittoria.'
-      },
-
-      // INDAGINE (#11 - #26)
+      { id: '01', type: 'Difesa', copies: 2, title: '#01 Il Tamburello di Nociglia', verse: 'E lu tamburellu meu è de Nucija / Na mo jata ci lu canta e ci lu pija', targetType: 'alive_any', desc: 'Proteggi un giocatore vivo (anche te stesso) dal morso delle Tarantole nella notte successiva.' },
+      { id: '02', type: 'Difesa', copies: 2, title: '#02 La Uzzeddha (Vino)', verse: 'La sanità te l’omu è la uzzeddha', targetType: 'self', desc: 'Se vieni eliminato in questo Ballottaggio, guadagni +3 punti extra a fine partita.' },
+      { id: '03', type: 'Difesa', copies: 2, title: '#03 Ferie dai Campi', verse: 'E lu sule calau calau mena patrunu ca me ne vau', targetType: 'self', desc: 'Nella notte successiva a questo Ballottaggio sei immune dal morso delle Tarantole.' },
+      { id: '04', type: 'Difesa', copies: 2, title: '#04 Grazia di San Paolo', verse: 'e Santu Paulu miu te le Galatina, famme la grazia a mie fammela ‘mprima', targetType: 'opponent', desc: 'Il Ballottaggio è annullato: nessuno esce, tu 0 pt, l’avversario prende +1 pt ed entrambi ripescate 1 carta.' },
+      { id: '05', type: 'Difesa', copies: 2, title: '#05 Una Vita in Più', verse: 'Fimmene fimmene ca sciati allu tabaccu, ne sciati doi e nde turnati quattru', targetType: 'self', desc: 'Se perdi questo Ballottaggio resti vivo (0 pt) e il tuo avversario resta in gioco e prende +1 pt.' },
+      { id: '06', type: 'Difesa', copies: 2, title: '#06 A Raccogliere Zanguni', verse: 'La mamma m’ha mandatu a li zanguni, m’ha dittu ca stasera ammore miu sò maccarruni', targetType: 'attacker', desc: 'Reazione al Ballottaggio: annulla l’effetto di una Carta Azione giocata contro di te.' },
+      { id: '07', type: 'Attacco', copies: 2, title: '#07 La Tua Nina', verse: 'Na iddha se chiama Nina e tene l’occhi / Ca ci la guardi tie te ne nnamori', targetType: 'alive_non_ballot', desc: 'Indica un vivo fuori dal Ballottaggio come Nina: se muori al Ballottaggio muore con te; se sopravvivi +1 pt a entrambi.' },
+      { id: '08', type: 'Attacco', copies: 2, title: '#08 Dipendenti Fino alla Morte', verse: 'E damme la manu e stringimela forte / e fino alla morte e nu me bandunare', targetType: 'alive_other', desc: 'Legame permanente fino a fine partita: se uno dei due muore durante una Fase Tarantismo, anche l’altro muore.' },
+      { id: '09', type: 'Attacco', copies: 2, title: '#09 Persi la Voce', verse: 'Nu pozzu chiù cantare, persi la voce, l’ho persa ieri sera alla fornace', targetType: 'alive_non_ballot', desc: 'Mandi un altro giocatore vivo al Ballottaggio al posto tuo. Se il sostituto vince, ottiene +3 punti in totale.' },
+      { id: '10', type: 'Attacco', copies: 2, title: '#10 La Figura de lu Pezzente', verse: 'Se te la piji senza niente fai la figura de lu pezzente', targetType: 'opponent', desc: 'Scopri dal Master l’anima dell’avversario al Ballottaggio. Lui guadagna +1 pt extra garantito (anche se muore), tu rinunci al +1 pt vittoria.' },
       { id: '11', type: 'Indagine', copies: 3, title: '#11 Voci dall’Aldilà – Fazzoletto', verse: 'A una a una le sentia cantare pariane lu ruciu te lu mare', targetType: 'dead', desc: 'Chiedi a un laurieddru se in vita possedeva un fazzoletto (può rispondere Sì/No).' },
       { id: '12', type: 'Indagine', copies: 3, title: '#12 Voci dall’Aldilà – Bottiglia', verse: 'A una a una le sentia cantare pariane lu ruciu te lu mare', targetType: 'dead', desc: 'Chiedi a un laurieddru se in vita possedeva una bottiglia (può rispondere Sì/No).' },
       { id: '13', type: 'Indagine', copies: 3, title: '#13 Voci dall’Aldilà – Crocifisso', verse: 'A una a una le sentia cantare pariane lu ruciu te lu mare', targetType: 'dead', desc: 'Chiedi a un laurieddru se in vita possedeva un crocifisso (può rispondere Sì/No).' },
@@ -844,7 +708,6 @@
       { id: '15', type: 'Indagine', copies: 3, title: '#15 Voci dall’Aldilà – Copricapo', verse: 'A una a una le sentia cantare pariane lu ruciu te lu mare', targetType: 'dead', desc: 'Chiedi a un laurieddru se in vita possedeva un copricapo (può rispondere Sì/No).' },
       { id: '16', type: 'Indagine', copies: 3, title: '#16 Voci dall’Aldilà – Foglia', verse: 'A una a una le sentia cantare pariane lu ruciu te lu mare', targetType: 'dead', desc: 'Chiedi a un laurieddru se in vita possedeva una foglia (può rispondere Sì/No).' },
       { id: '17', type: 'Indagine', copies: 3, title: '#17 Voci dall’Aldilà – Strumento Musicale', verse: 'A una a una le sentia cantare pariane lu ruciu te lu mare', targetType: 'dead', desc: 'Chiedi a un laurieddru se in vita possedeva uno strumento musicale (può rispondere Sì/No).' },
-
       { id: '18', type: 'Indagine', copies: 4, title: '#18 Oggetto Nascosto – Fazzoletto', verse: 'Mentre ca la uardai la tinni mente / Comu n’aceddhru ni spariu te nanti', targetType: 'alive_other', desc: 'Chiedi a un giocatore vivo se possiede un fazzoletto (risponde Sì o No).' },
       { id: '19', type: 'Indagine', copies: 4, title: '#19 Oggetto Nascosto – Foglia', verse: 'Mentre ca la uardai la tinni mente / Comu n’aceddhru ni spariu te nanti', targetType: 'alive_other', desc: 'Chiedi a un giocatore vivo se possiede una foglia (risponde Sì o No).' },
       { id: '20', type: 'Indagine', copies: 4, title: '#20 Oggetto Nascosto – Strumento Musicale', verse: 'Mentre ca la uardai la tinni mente / Comu n’aceddhru ni spariu te nanti', targetType: 'alive_other', desc: 'Chiedi a un giocatore vivo se possiede uno strumento musicale (risponde Sì o No).' },
@@ -889,7 +752,6 @@
           data[i] = Math.random() * 2 - 1;
         }
 
-        // Sonagli metallici (piattini del tamburello)
         const noise = this.ctx.createBufferSource();
         noise.buffer = buffer;
 
@@ -906,7 +768,6 @@
         gain.connect(this.ctx.destination);
         noise.start(now);
 
-        // Colpo grave sulla pelle del tamburello sui battiti accentati
         if (accent) {
           const osc = this.ctx.createOscillator();
           const drumGain = this.ctx.createGain();
@@ -930,7 +791,6 @@
         this.isPlaying = true;
         updateAlarmButtonsUI();
 
-        // Ritmo pizzica salentina (terzina incalzante)
         const playPattern = () => {
           if (!this.isPlaying) return;
           this.playHit(true);
@@ -979,33 +839,32 @@
       }
     }
 
-    // ==================== APPLICATION STATE ====================
     let state = {
-      screen: 'setup', // 'setup' | 'game' | 'gameover'
-      mode: 'single',  // 'single' | 'progressive' | 'fixed3'
+      screen: 'setup',
+      mode: 'single',
       level: 1,
       campaignGameNumber: 1,
-      campaignScores: {}, // { playerName: totalPoints }
+      campaignScores: {},
       master: {
         name: '',
         roleName: 'Master – Lu Cantastorie',
         points: 2
       },
       cycle: 1,
-      phase: 'indagine', // 'indagine' | 'ballottaggio' | 'tarantismo'
+      phase: 'indagine',
       players: [],
       lastDeadIndex: -1,
       ballot: {
         candA: null,
         candB: null,
-        ninaLinks: [],      // { ownerId, ninaId }
-        uzzeddhaIds: [],    // playerIds who played #02
-        extraLifeIds: [],   // playerIds who played #05
-        pezzenteInfo: null, // { attackerId, victimId }
-        replacedBoost: {}   // { playerId: 3 } for #09 winner boost
+        ninaLinks: [],
+        uzzeddhaIds: [],
+        extraLifeIds: [],
+        pezzenteInfo: null,
+        replacedBoost: {}
       },
-      nightProtections: [], // playerIds protected from tarantula bite this night (#01, #03)
-      deathBonds: [],       // { aId, bId } permanent night death link (#08)
+      nightProtections: [],
+      deathBonds: [],
       actionLogs: [],
       chronicle: [],
       logFilter: 'ALL',
@@ -1025,7 +884,6 @@
     let timerInterval = null;
     let lastRenderedViewKey = null;
 
-    // ==================== PERSISTENCE & UNDO ====================
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -1075,7 +933,6 @@
       }
     }
 
-    // ==================== TOAST & CONFIRM MODALS ====================
     function showToast(msg, type = 'info') {
       const container = document.getElementById('toast-container');
       const el = document.createElement('div');
@@ -1216,7 +1073,6 @@
       );
     }
 
-    // ==================== SETUP LOGIC ====================
     function syncProgressiveLevelLock() {
       const modeSel = document.getElementById('setup-mode');
       const levelSel = document.getElementById('setup-level');
@@ -1374,9 +1230,6 @@
 
     function addPlayerRow() {
       if (state.setupDraft.length >= 13) return;
-      const used = new Set(state.setupDraft.map(p => p.roleId));
-      const level = parseInt(document.getElementById('setup-level')?.value || state.level, 10) || 1;
-      const fallback = ROLES_CATALOG.find(r => r.level <= level && r.faction === 'Paesani' && !used.has(r.id)) || { id: 'marito_nzinu' };
       state.setupDraft.push({
         name: `Giocatore ${state.setupDraft.length + 1}`,
         roleId: ''
@@ -1421,7 +1274,7 @@
         .filter(r => r.isTabacchina && r.level <= level && r.id !== 'tarantata')
         .map(r => r.id);
       shuffleArray(tabacchinePool);
-      paesaniPool.push(tabacchinePool.pop());
+      if (tabacchinePool.length > 0) paesaniPool.push(tabacchinePool.pop());
 
       const otherPaesani = ROLES_CATALOG
         .filter(r => r.faction === 'Paesani' && r.level <= level && !paesaniPool.includes(r.id))
@@ -1431,8 +1284,11 @@
       while (paesaniPool.length < paesaniNeeded && otherPaesani.length > 0) {
         paesaniPool.push(otherPaesani.pop());
       }
+      while (paesaniPool.length < paesaniNeeded) {
+        paesaniPool.push('marito_nzinu');
+      }
 
-      const finalDeck = [...tarantulaPool, ...paesaniPool];
+      const finalDeck = [...tarantulaPool.slice(0, expectedTarantulas), ...paesaniPool.slice(0, paesaniNeeded)];
       shuffleArray(finalDeck);
 
       activePlayers.forEach((p, idx) => {
@@ -1500,6 +1356,7 @@
       container.innerHTML = '';
 
       activePlayers.forEach((p, idx) => {
+        const draftIdx = state.setupDraft.indexOf(p);
         if (p.roleId && !availableRoles.some(r => r.id === p.roleId)) {
           p.roleId = '';
         }
@@ -1515,7 +1372,7 @@
             <span class="w-6 h-6 rounded-full bg-[#efe3cc] text-[#1f1814] border border-[#2d221c] text-xs font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
             <span class="text-sm font-bold text-[#f5ebd6] truncate">${escapeHtml((p.name || '').trim() || `Giocatore ${idx + 1}`)}</span>
           </div>
-          <select onchange="setActivePlayerRole('${escapeHtml((p.name || '').trim())}', this.value)"
+          <select onchange="setActivePlayerRoleByIdx(${draftIdx}, this.value)"
             class="w-1/2 bg-[#13252e] border border-[#3c5660] rounded-lg px-2 py-1.5 text-xs text-[#efe3cc] focus:outline-none focus:border-[#d9b982]">
             ${optionsHtml}
           </select>
@@ -1524,10 +1381,9 @@
       });
     }
 
-    function setActivePlayerRole(playerName, roleId) {
-      const target = state.setupDraft.find(p => (p.name || '').trim() === playerName);
-      if (target) {
-        target.roleId = roleId;
+    function setActivePlayerRoleByIdx(draftIdx, roleId) {
+      if (draftIdx >= 0 && state.setupDraft[draftIdx]) {
+        state.setupDraft[draftIdx].roleId = roleId;
         saveState();
       }
     }
@@ -1662,7 +1518,6 @@
       renderAll();
     }
 
-    // ==================== TIMER LOGIC ====================
     function toggleTimer() {
       const btn = document.getElementById('btn-timer-toggle');
       if (timerInterval) {
@@ -1670,7 +1525,6 @@
         timerInterval = null;
         btn.textContent = 'Riprendi';
       } else {
-        // Sblocca Web Audio API sull'interazione dell'utente
         tambourineAlarm.unlock();
         tambourineAlarm.stop();
         btn.textContent = 'Pausa';
@@ -1708,7 +1562,6 @@
       if (el) el.textContent = `${m}:${s}`;
     }
 
-    // ==================== INDAGINE PHASE & VOTE VALIDATION ====================
     function renderIndaginePhase() {
       const alivePlayers = state.players.filter(p => p.alive);
 
@@ -2013,7 +1866,6 @@
       );
     }
 
-    // ==================== BALLOTTAGGIO PHASE & VOTE VALIDATION ====================
     function renderBallottaggioPhase() {
       const candA = getPlayer(state.ballot.candA);
       const candB = getPlayer(state.ballot.candB);
@@ -2230,7 +2082,7 @@
           break;
 
         case '06':
-          addChronicle(`[Difendi] ${actor.name} gioca #06 A Raccogliere Zanguni contro ${target ? target.name : 'l'avversario'}.`);
+          addChronicle(`[Difendi] ${actor.name} gioca #06 A Raccogliere Zanguni contro ${target ? target.name : "l'avversario"}.`);
           break;
 
         case '07':
@@ -2436,7 +2288,6 @@
       }
     }
 
-    // ==================== TARANTISMO (FIXED NIGHT SCRIPT - REGOLAMENTO v7) ====================
     function getTarantulaBiteablePlayers(alivePlayers) {
       return alivePlayers.filter(
         p => p.faction !== 'Lycosa Tarantula' || (p.roleId === 'tarantola_segreta' && !p.secretTarantulaRevealed)
@@ -3011,7 +2862,6 @@
       openDawnModal(dawnMessages, state.cycle);
     }
 
-    // ==================== VICTORY & SCORING (REGOLAMENTO v7) ====================
     function checkVictoryConditions() {
       const alive = state.players.filter(p => p.alive);
       const activeTarantulas = alive.filter(p => p.faction === 'Lycosa Tarantula');
@@ -3118,7 +2968,6 @@
       renderAll();
     }
 
-    // ==================== HELPERS ====================
     function getPlayer(id) {
       return state.players.find(p => p.id === id) || null;
     }
@@ -3166,13 +3015,12 @@
 
     function escapeHtml(str) {
       return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"');
     }
 
-    // ==================== MAIN RENDERING ====================
     function renderAll() {
       const setupSec = document.getElementById('view-setup');
       const gameSec = document.getElementById('view-game');
@@ -3442,7 +3290,6 @@
       modal.classList.remove('hidden');
     }
 
-    // ==================== INITIALIZATION ====================
     window.addEventListener('DOMContentLoaded', () => {
       loadState();
       renderAll();
