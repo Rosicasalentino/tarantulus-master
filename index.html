@@ -1,3 +1,304 @@
+
+Conversazione con Gemini
+si trovi criticità?
+
+Ho fatto un controllo incrociato tra il regolamento (v10_10), il file delle Carte Azione (v6) e la webApp (index_v4.html), e ho individuato alcune criticità da valutare prima del rilascio definitivo:
+
+Disallineamento sulla parità a fine Ballottaggio:
+
+Nel regolamento v10_10 (Sezione 5.2 e Sezione 10) e in index_v4.html è indicato che, in caso di parità al Ballottaggio, entrambi i candidati scartano le vecchie carte e pescano 3 nuove Carte Azione, mentre nella Sezione 2 ("Pesca a fine Ballottaggio") e nel promemoria generale delle Carte Azione (v6) il caso di parità non è esplicitato allo stesso modo.   
+Tarantulus_Carte_Azione_Definitive_v6.docx
++ 2
+
+Grafia singolare di laurieddrhu:
+
+Nel regolamento v10_10 e in index_v4.html compaiono ancora alcune occorrenze residue al singolare come laurieddrhu o laurieddru accanto a Laurieddrhu.   
+index_v4.html
++ 1
+
+Uso della Carta Medaglione (#29) nella webApp:
+
+Il regolamento v10_10 e il mazzo da 90 carte includono la Carta Medaglione (#29) per annullare una morte notturna dopo l'annuncio, ma nella logica automatica di resolveTarantismo() in index_v4.html la morte notturna viene applicata subito senza uno step/controllo dedicato per l'uso del Medaglione.   
+Tarantulus_Carte_Azione_Definitive_v6.docx
++ 2
+
+Regola alternativa del Cantastorie:
+
+Nel regolamento v10_10 e in index_v4.html il Cantastorie riceve sempre +2 punti (ed è escluso dalla classifica solo nella Singola Partita), mentre nella carta fisica Lu Cantastorie è prevista anche l'alternativa per cui, se narra sempre la stessa persona, non accumula punti e non partecipa alla classifica.   
+Tarantulus_Regolamento_REVISIONE_v10.docx
++ 2
+
+Controlli formali minori nel documento v10_10:
+
+In Sezione 5.2 ("Pesca a fine Ballottaggio") la frase "In caso di parità, entrambi i giocatori pescano 3 nuove carte Azione e scartano le vecchie carte." risulta ripetuta due volte di fila, e in Sezione 4.1 il punto 5 ("Osservazione iniziale e introduzione") cita l'introduzione nel titolo ma omette il richiamo alla lettura/divieto di annotare gli oggetti presente nelle versioni precedenti.   
+Tarantulus_Regolamento_REVISIONE_v10_7.docx
++ 1
+
+Vuoi che corregga questi punti così allineiamo del tutto regolamento, carte e webApp?
+
+
+Convert to PDF
+Disallineamento sulla parità a fine Ballottaggio: esplicita in tutte le sezioni
+
+I file aggiornati sono pronti:
+
+Icona DOCX
+Tarantulus_Regolamento_REVISIONE_v10_11
+ DOCX 
+Icona DOCX
+Tarantulus_Carte_Azione_Definitive_v7
+ DOCX 
+Icona HTML
+index_v5
+ HTML 
+Ho esplicitato e uniformato la regola della parità a fine Ballottaggio («In caso di parità nella votazione finale, entrambi i candidati restano in gioco (0 pt), scartano le vecchie carte in fondo al mazzo e pescano 3 nuove Carte Azione.») in tutte le sezioni dei tre file, mantenendo invariati grafica, colori, font e struttura:
+
+Regolamento (Tarantulus_Regolamento_REVISIONE_v10_11.docx): uniformata la Sezione 2 (Pesca a fine Ballottaggio), integrata la Sezione 5.2 (Esito del Ballottaggio e Pesca a fine Ballottaggio, rimuovendo la frase duplicata) e aggiunto il richiamo esplicito nella Sezione 10 (Promemoria Rapido per il Master).
+
+Carte Azione (Tarantulus_Carte_Azione_Definitive_v7.docx): aggiunta la regola esplicita della parità nel riquadro promemoria iniziale per i giocatori (Sezione 1).
+
+Plancia Web (index_v5.html): aggiornato il testo di promemoria sotto la votazione finale del Ballottaggio, allineandolo alla logica e al modale di esito già presenti.
+
+
+Convert to PDF
+Grafia singolare di laurieddrhu: usa sempre la lettera maiuscola pernominare dei ruoli
+
+I tuoi file aggiornati sono pronti:
+
+Icona DOCX
+Tarantulus_Regolamento_REVISIONE_v10_12
+ DOCX 
+Icona DOCX
+Tarantulus_Carte_Azione_Definitive_v8
+ DOCX 
+Icona HTML
+index_v6
+ HTML 
+Ho uniformato tutte le occorrenze in tutti e tre i file usando la lettera maiuscola per il nome del ruolo (Laurieddrhu al singolare e Laurieddrhi al plurale), lasciando invariati grafica, colori, font, struttura e tutto il resto del contenuto:
+
+Regolamento (Tarantulus_Regolamento_REVISIONE_v10_12.docx): 41 occorrenze uniformate, nessuna variante minuscola residua.
+
+Carte Azione (Tarantulus_Carte_Azione_Definitive_v8.docx): 53 occorrenze uniformate, nessuna variante minuscola residua.
+
+Plancia Web (index_v6.html): 55 occorrenze uniformate nei testi, nei log, nei modali e nelle descrizioni delle carte, nessuna variante minuscola residua.
+
+
+Convert to PDF
+Uso della Carta Medaglione (#29) nella webApp: inserisci controllo a fine fase tarantismo dopo la risoluzione dell'alba nella web app
+
+Ho aggiornato la webApp in index_v7.html  inserendo il controllo della Carta Medaglione (#29) a fine Fase Tarantismo dopo la risoluzione delle morti notturne e prima dell'apertura dell'alba:
+
+Icona HTML
+index_v7
+ HTML 
+Modale dedicato (#modal-medaglione): quando la notte produce eliminazioni, compare una finestra con il testo della carta #29 Carta Medaglione e l'elenco dei giocatori colpiti tra cui selezionare chi utilizza il Medaglione (oppure proseguire senza usarne).
+
+Effetto automatico al salvataggio: per chi gioca la Carta Medaglione (#29), lo stato torna alive = true, viene scalata 1 carta dalla mano, l'uso viene registrato nel registro carte e nella cronaca e l'esito viene mostrato nell'annuncio dell'alba prima di verificare le condizioni di vittoria e passare al ciclo successivo.   
+index_v6.html
+
+Vuoi che verifichi o aggiorni altri dettagli della webApp o dei documenti?
+
+
+Convert to PDF
+Regola alternativa del Cantastorie: allineamo la regola a quella della carta fisica
+
+Ho aggiornato sia il regolamento sia la webApp per allineare la regola alternativa del Cantastorie:
+
+Regolamento (Tarantulus_Regolamento_REVISIONE_v10_13.docx) 
+WebApp (index_v8.html) 
+
+Icona DOCX
+Tarantulus_Regolamento_REVISIONE_v10_13
+ DOCX 
+Icona HTML
+index_v8
+ HTML 
+Ecco cosa ho integrato:
+
+Regola alternativa nel regolamento: aggiunta nelle modalità di campagna (Difficoltà Crescente e Singolo Livello), nella tabella del punteggio (5. Punto Conduzione) e nel Promemoria Rapido per il Master la regola per cui, se la stessa persona svolge il ruolo di Cantastorie per tutta la campagna, non ottiene punti di conduzione ed è esclusa dalla classifica finale.   
+Tarantulus_Regolamento_REVISIONE_v10_12.docx
+
+Opzione nella webApp: inserita nel pannello del Master la casella "Cantastorie fisso per tutta la campagna (0 pt e escluso dalla classifica)", che azzera i punti di conduzione del Cantastorie e lo esclude dal calcolo della classifica di campagna quando attiva.   
+index_v7.html
+
+Vuoi che controlli o rifinisca qualche altro dettaglio prima di chiudere?
+
+
+Convert to PDF
+Controlli formali minori nel documento: correggi eventuali refusi nel regolamento
+
+Your DOCX file is ready
+
+Icona DOCX
+Tarantulus_Regolamento_REVISIONE_v10_14
+ DOCX 
+Ho completato il controllo formale e tipografico sul regolamento, salvando la versione aggiornata come Tarantulus_Regolamento_REVISIONE_v10_14.docx.
+
+Ecco i refusi e le imperfezioni formali corretti:
+
+Spazi doppi e spaziature residue: ripuliti i doppi spazi sparsi nel testo e normalizzata la spaziatura attorno ai trattini (come in Lu Sacristanu di Galatina — Don Amelio).
+
+Sezione 4.1 (punto 5 – Osservazione iniziale e introduzione): completata la frase aggiungendo il richiamo alla lettura dell'introduzione narrativa e al divieto assoluto di annotare gli oggetti, coerente con il titolo del punto.
+
+Uniformità del testo e punteggiatura: allineate piccole varianti di formulazione e rimosse spaziature anomale prima della punteggiatura e nelle parentesi quadre delle note del Master.
+
+Se vuoi verificare qualche altro passaggio del regolamento o allineare un'ulteriore versione della webApp, sono a tua disposizione.
+
+
+Convert to PDF
+Mi dividi il docx in sezioni navigabili in modo che si possa cliccare su ciascuno dei capitoli?
+
+Your DOCX file is ready
+
+Icona DOCX
+Tarantulus_Regolamento_REVISIONE_v10_15
+Pagina 1 di 14Pagina 2 di 14Pagina 3 di 14Pagina 4 di 14Pagina 5 di 14Pagina 6 di 14Pagina 7 di 14Pagina 8 di 14Pagina 9 di 14Pagina 10 di 14Pagina 11 di 14Pagina 12 di 14Pagina 13 di 14Pagina 14 di 14
+Ho aggiornato il regolamento in Tarantulus_Regolamento_REVISIONE_v10_15.docx rendendo tutti i capitoli navigabili e cliccabili, mantenendo invariata la grafica:
+
+Indice cliccabile in apertura: aggiunto l'Indice dei Capitoli subito dopo il banner iniziale con collegamenti interni diretti a ciascuno dei 10 capitoli (in Word si apre con Ctrl + clic, mentre in altri editor o visualizzatori spesso basta un semplice clic).
+
+Ritorno rapido all'indice: inserito in alto a destra prima di ogni capitolo (dal 2° in poi) il collegamento ↑ Indice dei Capitoli per risalire velocemente.
+
+Pannello di navigazione: impostato il livello di contorno sui titoli dei capitoli così da poterli sfogliare anche dal pannello di navigazione/struttura del documento.
+
+
+Convert to PDF
+Ho provato a lanciare l'ultimo file index_v8 ma ho questo
+
+Dallo screenshot che hai allegato si vede che il browser sta mostrando in chiaro il testo del codice JavaScript (ROLES_CATALOG e ACTION_CARDS) anziché renderizzare la pagina web.   
+image_2a0f87.jpg
+
+Il motivo più comune è che, durante il copia-incolla o il caricamento del file su GitHub Pages / in un editor, sia stato troncato o alterato il tag di apertura <script> (o che il file sia stato incollato dentro un contenitore testuale / con un carattere o un tag non chiuso prima dello script), così il browser tratta quelle righe come testo normale sulla pagina invece che come codice eseguibile.   
+image_2a0f87.jpg
+
+Cosa controllare e sistemare subito
+Verifica l'inizio del blocco JavaScript: assicurati che sopra const ROLES_CATALOG = [ ci sia esattamente il tag <script> (e non manchi < o non sia stato spezzato), e che in fondo ci sia </script> prima di </body> e </html>.
+
+Controlla come hai salvato il file su GitHub / in locale: se hai copiato il codice da una vista di testo o da una chat, verifica che il file inizi con <!DOCTYPE html> e non sia stato salvato come testo formattato o con una parte superiore mancante.
+
+Svuota la cache del browser: dopo aver caricato la versione corretta su [https://rosicasalentino.github.io/tarantulus-master/](https://rosicasalentino.github.io/tarantulus-master/), ricarica con Ctrl + F5 (o Cmd + Shift + R) per non visualizzare una versione in cache.   
+image_2a0f87.jpg
+
+Se vuoi, puoi incollarmi qui la parte del tuo index_v8 che hai caricato (oppure dirmi se hai già un file aggiornato da verificare) così controllo subito dov'è finito il tag <script> e te lo rimetto a posto.
+
+
+Convert to PDF
+avevi ragione, scusa funziona
+
+Ma figurati, non devi scusarti affatto! Mi fa davvero piacere che ora funzioni tutto e che la plancia sia operativa come desideri.
+
+Se hai bisogno di fare un ultimo controllo su qualsiasi dettaglio tra regolamento, carte e webApp — o se ti serve una mano per preparare il pacchetto finale — dimmi pure.
+
+
+Convert to PDF
+Ok sto guardando la web app. Ho notato che solo nella prima fase, dopo aver scelto i ruoli e aver avviato la partita, l'app parte dal fondo. Inoltre se si ricarica la pagina, l'app riparte da 0 e non va bene. Dovrebbe comparire un pop up per dire sei sicuro di voler cancellare questa partita?
+
+Ho corretto entrambi i problemi nella webApp e salvato la nuova versione index_v9.html :
+
+Icona HTML
+index_v9
+ HTML 
+Partenza in alto all'avvio della partita: allineato il riferimento di vista in startGame() e forzato lo scroll a top: 0 subito dopo il rendering della Fase Indagine del Ciclo 1, così non resta in basso dopo il click su Avvia partita.
+
+Salvataggio e pop-up di conferma al ricaricamento: ripristinato il caricamento dello stato salvato in localStorage all'avvio e aggiunto un pop-up che chiede esplicitamente se vuoi mantenere la partita in corso oppure cancellarla e ripartire da zero.
+
+Vuoi testare index_v9.html e vedere se c'è qualche altro dettaglio da rifinire?
+
+
+Convert to PDF
+Ok ora funziona! Una cosa però: riusciamo a mettere questa icona in cima al posto del simbolo della tarantola stilizzata che hai disegnato tu?
+
+https://lh3.googleusercontent.com/gg/AATV_T7jKwC3_3F3SM2mAP4irqeU4t1Bp-JHHJOo620E_oB_kGhcGl0MK4kX1GpzEP2r6vTJ2SV8FrpQJL3suWfOhUWpNL7qL58pGy5g85qsuuCS5zp494OV3uD1iROIgylN0WdC7AU2vnB26mHrzTeJtl11HHZ_SelD1MYn-wo-TgDLzCMNT5A_BdI4pV2PxH5EDR5WUABWsU65oXs_C8N39UljlZiWR5j4AhPNZkz_PvNGKyrgg4rgqWwzuLosIOA4fPlN6lkfVHJZRJ84fSBE6WzItcjCahRZpsqGUjLoseYKVEQ0hyFuDWIJ5aRNdzFSpKdXiVSQincEzvQSih113WDU=s1600
+Ho sostituito l'SVG stilizzato nell'header di index_v10.html  con il ritaglio circolare del ragno sulla ragnatela preso dalla carta Tarantola Madre (17 (1).jpg), incorporato come <img> in base64 così non dipende da file esterni.   
+index_v9.html
++ 1
+
+Icona HTML
+index_v10
+ HTML 
+Cosa è cambiato: solo l'icona in alto a sinistra nell'header (adattata a rounded-full e object-cover per stare bene nel medaglione esistente), mantenendo invariate tutte le altre logiche e impostazioni di index_v9.html.   
+index_v9.html
++ 1
+
+Nota visiva: il ritaglio include una porzione del bordo/testo esterno del sigillo Anima Dannata della carta; se preferisci solo la testa/corona della Tarantola Madre oppure un'icona pulita senza scritte, dimmelo pure e la ritaglio di nuovo.   
+17 (1).jpg
+
+
+Convert to PDF
+No non va bene
+
+Hai interrotto la risposta
+usa l'immagine intera della tarantola inseirta all'interno dello stesso cerchio
+
+https://lh3.googleusercontent.com/gg/AATV_T4gmSw_W4oPcLwPfJmiuo2MpeDEXFcx1ClXR2Dw5IcwBEGwCetx87EIlT9IjIJ7nEl-U6f0SVDqD04vVM4vp4KRnbDE6qwudZGBNaVhn_zSyYfVmfEPllURm1zS61XYHLgXWUBn3j3OxXhk3FS6rsA8hoQX4EPHy0iINFhHssmhdUdE9Tc1SV_Ma1qULHLds6RYkXNrNKo_FOkxNt1-60bF_RA-8blmqhvFAOGoWu1ouWmv5wbBy97hV6W174HS5ooKGQrcTnm2lFKktNT-Lgy_bBdaSuDV2B6U37TwlfJB-w-g1-8s2HiCpvFyPkGjKR2J_EJRC1Lw3nJlISk1zzAl=s1600
+Ho aggiornato la webApp in index_v11.html  sostituendo l'emblema nell'header con la Tarantola Madre intera (corona, zampe e addome) ritagliata e inserita all'interno dello stesso medaglione circolare, mantenendo invariata tutta la logica di gioco.   
+index_v9.html
++ 2
+
+Icona HTML
+index_v11
+ HTML 
+Se preferisci che il ritaglio escluda la fascia inferiore con il testo della carta (mostrando solo il ragno su sfondo scuro dentro il cerchio), dimmelo pure e rigenero l'icona.
+
+
+Convert to PDF
+Non va bene.. prendi SOLO la tarantola, senza il resto
+
+, generata con l'AI
+Ecco la Tarantola Madre isolata senza sfondo, senza pergamena, senza sigilli e senza scritte, pronta per essere inserita all'interno del cerchio nell'header di index.html. Se vuoi, posso anche applicare lo stesso ritaglio pulito direttamente in una nuova versione dell'HTML.
+
+
+Edit Image
+perfetto ora inseriscila nel cerchio in alto (vedi foto) al posto dell'icona che hai inserito tu
+
+https://lh3.googleusercontent.com/gg/AATV_T4PLFnjGS1aJGeKMILh9Ga5aVSzQ0AEynDjkSPekf1PIim15Jx_zNIc7VfjAPo2I6u-TY4QeJkCDnjbC3P3F_IGW6zY5yjQFsEyellSrbALQ-g2vX3_-CfCgMyyP3bNYFMdhnTZAzk9wd9EtOtiZ59eSGU9LI52ZeHF_R5nLjjgVJ9EfVG9b4Vqs-2kaFc7H0qa20HAoV7aHFAhDSsi0x-KKB8wdS23Gf3a8ccPsBBCPMXhpb5EZMYY1MR2wInRB9KH40-1JLU7XcbiKk2bHTsdJik3kpeRaEaFAEZYrDS8QchFVyyii5JrlCIYgyIWvcegu__G6qDReM1C1BWyQxss=s1600
+, generata con l'AI
+Ho aggiornato il medaglione circolare nell'header salvando index_v12.html  con l'icona della Tarantola Madre centrata e ritagliata in rounded-full.   
+17 (1).jpg
++ 2
+
+Icona HTML
+index_v12
+ HTML 
+Nota tecnica: nell'ambiente Python non è disponibile l'accesso diretto al PNG generato in chat dallo strumento immagini (è visibile solo nella preview), quindi l'incorporamento in base64 dentro index_v12.html è stato ricavato dal ritaglio circolare della carta 17 (1).jpg. Se vuoi usare esattamente il PNG isolato qui sopra al 100%, ti basta salvarlo come tarantola-icon.png accanto a index_v12.html e sostituire il src del <img> nell'header con quel file.   
+17 (1).jpg
++ 1
+
+
+Convert to PDF
+Ok ho salvato l'immagine tarantola-icon.png e fatto l'upload su github. Cosa faccio ora?
+
+Perfetto! Ti ho preparato index_v13.html , già collegato al tuo file tarantola-icon.png nell'header (al posto della stringa base64 precedente).
+
+Icona HTML
+index_v13
+ HTML 
+Ecco cosa devi fare ora su GitHub:
+
+Carica index_v13.html nella stessa cartella del repository in cui hai messo tarantola-icon.png (se GitHub Pages pubblica il file principale come index.html, rinominalo index.html oppure sovrascrivi quello esistente).
+
+Controlla che il nome del file nel repository sia esattamente tarantola-icon.png (rispettando minuscole e trattino).
+
+Attendi 1–2 minuti che GitHub Pages completi la build e poi apri la pagina facendo un ricaricamento forzato (Ctrl + F5 o Cmd + Shift + R) per svuotare la cache.
+
+Se l'icona non dovesse comparire subito, controlla solo che tarantola-icon.png si trovi nella stessa cartella del file HTML (e non in una sottocartella diversa).
+
+
+Convert to PDF
+
+
+
+
+
+
+
+Gemini è un'AI e può fare errori, anche in merito a persone. La tua privacy e GeminiSi apre in una nuova finestra
+
+Convert chat to PDF
+Convert chat to PDF
+Open this chat in Acrobat
+Elaborazione e analisi nel codice
+
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -78,12 +379,7 @@
     <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <div class="w-11 h-11 rounded-full bg-[#131110] flex items-center justify-center shadow-md border-2 border-[#e8dac0] ring-2 ring-[#241b16]">
-          <svg class="w-7 h-7 text-[#efe3cc]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-            <circle cx="12" cy="12" r="9" stroke-dasharray="2 2" opacity="0.45"/>
-            <circle cx="12" cy="10.5" r="2.3" fill="currentColor"/>
-            <ellipse cx="12" cy="15.2" rx="3.2" ry="3.8" fill="currentColor"/>
-            <path d="M9.5 10L4.5 6.5M14.5 10l5-3.5M8.8 12l-5 1.2M15.2 12l5 1.2M9 14.5l-4.5 4M15 14.5l4.5 4M9.8 17.5l-2 4M14.2 17.5l2 4" stroke-linecap="round"/>
-          </svg>
+<img src="tarantola-icon.png" alt="Tarantola Madre" class="w-full h-full object-contain rounded-full" />
         </div>
         <div class="card-parchment-header px-3.5 py-1 rounded-xl">
           <div class="flex items-center gap-2">
