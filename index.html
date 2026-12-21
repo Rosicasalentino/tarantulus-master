@@ -1102,6 +1102,65 @@
       document.getElementById('modal-confirm').classList.add('hidden');
     }
 
+    function getDefaultSetupDraft() {
+      return [
+        { name: 'Giocatore 1', roleId: '' },
+        { name: 'Giocatore 2', roleId: '' },
+        { name: 'Giocatore 3', roleId: '' },
+        { name: 'Giocatore 4', roleId: '' },
+        { name: 'Giocatore 5', roleId: '' },
+        { name: 'Giocatore 6', roleId: '' },
+        { name: 'Giocatore 7', roleId: '' }
+      ];
+    }
+
+    function resetAllGameState(removeStorage = false) {
+      stopTambourineAlarm();
+      undoStack = [];
+      state = {
+        screen: 'setup',
+        mode: 'single',
+        level: 1,
+        campaignGameNumber: 1,
+        campaignScores: {},
+        master: {
+          name: '',
+          roleName: 'Master – Lu Cantastorie',
+          points: 2,
+          fixedCampaign: false
+        },
+        cycle: 1,
+        phase: 'indagine',
+        players: [],
+        lastDeadIndex: -1,
+        ballot: {
+          candA: null,
+          candB: null,
+          ninaLinks: [],
+          uzzeddhaIds: [],
+          extraLifeIds: [],
+          pezzenteInfo: null,
+          replacedBoost: {}
+        },
+        nightProtections: [],
+        deathBonds: [],
+        actionLogs: [],
+        chronicle: [],
+        logFilter: 'ALL',
+        setupDraft: getDefaultSetupDraft()
+      };
+      if (removeStorage) {
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (e) {
+          console.warn('Rimozione localStorage non riuscita:', e);
+        }
+      }
+      saveState();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
     function confirmReset() {
       const cancelBtn = document.querySelector('#modal-confirm button[onclick="closeConfirmModal()"]');
       if (cancelBtn) { cancelBtn.textContent = 'Annulla'; cancelBtn.onclick = closeConfirmModal; }
@@ -1109,26 +1168,9 @@
       if (okBtn) { okBtn.textContent = 'Conferma'; }
       openConfirmModal(
         'Nuova Partita',
-        'Vuoi azzerare la partita in corso e tornare alla schermata di configurazione?',
+        'Vuoi azzerare la partita in corso e tornare alle impostazioni predefinite (Partita Singola, Livello 1, 7 partecipanti)?',
         () => {
-          stopTambourineAlarm();
-          undoStack = [];
-          state.screen = 'setup';
-          state.cycle = 1;
-          state.phase = 'indagine';
-          state.players = [];
-          state.actionLogs = [];
-          state.chronicle = [];
-          state.nightProtections = [];
-          state.deathBonds = [];
-          state.campaignGameNumber = 1;
-          state.campaignScores = {};
-          state.master = { name: '', roleName: 'Master – Lu Cantastorie', points: 2 };
-          if (Array.isArray(state.setupDraft)) {
-            state.setupDraft.forEach(p => { p.roleId = ''; });
-          }
-          saveState();
-          renderAll();
+          resetAllGameState(true);
         }
       );
     }
@@ -3489,25 +3531,7 @@
     }
 
     function resetGameDirectly() {
-      stopTambourineAlarm();
-      undoStack = [];
-      state.screen = 'setup';
-      state.cycle = 1;
-      state.phase = 'indagine';
-      state.players = [];
-      state.actionLogs = [];
-      state.chronicle = [];
-      state.nightProtections = [];
-      state.deathBonds = [];
-      state.campaignGameNumber = 1;
-      state.campaignScores = {};
-      state.master = { name: '', roleName: 'Master – Lu Cantastorie', points: 2, fixedCampaign: false };
-      if (Array.isArray(state.setupDraft)) {
-        state.setupDraft.forEach(p => { p.roleId = ''; });
-      }
-      saveState();
-      renderAll();
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      resetAllGameState(true);
     }
 
     window.addEventListener('DOMContentLoaded', () => {
