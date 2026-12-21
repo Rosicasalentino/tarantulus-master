@@ -972,9 +972,25 @@
 
     function loadState() {
       try {
-        localStorage.removeItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          state = {
+            ...state,
+            ...parsed,
+            master: {
+              ...state.master,
+              ...(parsed.master || {})
+            },
+            ballot: {
+              ...state.ballot,
+              ...(parsed.ballot || {})
+            }
+          };
+        }
       } catch (e) {
-        console.warn('Pulizia localStorage non riuscita:', e);
+        console.warn('Caricamento localStorage non riuscito:', e);
       }
     }
 
@@ -1092,6 +1108,10 @@
     }
 
     function confirmReset() {
+      const cancelBtn = document.querySelector('#modal-confirm button[onclick="closeConfirmModal()"]');
+      if (cancelBtn) { cancelBtn.textContent = 'Annulla'; cancelBtn.onclick = closeConfirmModal; }
+      const okBtn = document.getElementById('confirm-ok-btn');
+      if (okBtn) { okBtn.textContent = 'Conferma'; }
       openConfirmModal(
         'Nuova Partita',
         'Vuoi azzerare la partita in corso e tornare alla schermata di configurazione?',
@@ -1571,9 +1591,11 @@
       state.master.points = isFixedCamp ? 0 : 2;
       addChronicle(`Lu Cantastorie (Master – Carta Cantastorie): ${state.master.name} (${isFixedCamp ? 'Cantastorie fisso di campagna: 0 pt, escluso dalla classifica' : '+2 pt in classifica a fine partita'}). Partita avviata (Livello ${level}, ${state.players.length} giocatori in gara). Tutti ricevono 3 Carte Azione.`);
       state.screen = 'game';
+      lastRenderedViewKey = `${state.screen}|${state.phase}|${state.cycle}|${state.level}|${state.campaignGameNumber}`;
       resetTimer();
       saveState();
       renderAll();
+      window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
     function toggleTimer() {
@@ -3467,9 +3489,57 @@
       modal.classList.remove('hidden');
     }
 
+    function hasActiveGameInProgress() {
+      return state.screen === 'game' || (Array.isArray(state.players) && state.players.length > 0 && state.screen !== 'setup');
+    }
+
+    function resetGameDirectly() {
+      stopTambourineAlarm();
+      undoStack = [];
+      state.screen = 'setup';
+      state.cycle = 1;
+      state.phase = 'indagine';
+      state.players = [];
+      state.actionLogs = [];
+      state.chronicle = [];
+      state.nightProtections = [];
+      state.deathBonds = [];
+      state.campaignGameNumber = 1;
+      state.campaignScores = {};
+      state.master = { name: '', roleName: 'Master – Lu Cantastorie', points: 2, fixedCampaign: false };
+      if (Array.isArray(state.setupDraft)) {
+        state.setupDraft.forEach(p => { p.roleId = ''; });
+      }
+      saveState();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       loadState();
       renderAll();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      if (hasActiveGameInProgress()) {
+        openConfirmModal(
+          'Partita in corso rilevata',
+          'Hai ricaricato o riaperto la pagina mentre una partita era in corso. Vuoi mantenere la partita salvata o cancellarla e ripartire da zero?',
+          () => {
+            resetGameDirectly();
+          }
+        );
+        const cancelBtn = document.querySelector('#modal-confirm button[onclick="closeConfirmModal()"]');
+        if (cancelBtn) {
+          cancelBtn.textContent = 'Mantieni Partita';
+          cancelBtn.onclick = () => {
+            closeConfirmModal();
+            showToast('Partita ripristinata.', 'info');
+          };
+        }
+        const okBtn = document.getElementById('confirm-ok-btn');
+        if (okBtn) {
+          okBtn.textContent = 'Cancella e Riparte da Zero';
+        }
+      }
     });
   </script>
 </body>
