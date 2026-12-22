@@ -1070,21 +1070,32 @@
       if (modal) modal.classList.add('hidden');
     }
 
-    function openDawnModal(messages, nextCycle) {
+    function openDawnModal(messages, nextCycle, promptMedaglioneAfter = false) {
       const modal = document.getElementById('modal-dawn');
       const cycleEl = document.getElementById('dawn-modal-cycle');
       const listEl = document.getElementById('dawn-modal-messages');
+      const btn = modal ? modal.querySelector('button[onclick="closeDawnModal()"]') : null;
       if (!modal || !listEl) return;
       if (cycleEl) cycleEl.textContent = String(nextCycle);
       listEl.innerHTML = messages.map(m =>
         `<div class="p-3.5 rounded-xl bg-[#0b171d] border border-[#3c5660] text-[#f5ebd6]">${escapeHtml(m)}</div>`
       ).join('');
+      if (btn) {
+        btn.textContent = promptMedaglioneAfter
+          ? 'CONTROLLA MEDAGLIONI (#29) →'
+          : 'PROSEGUI CON LA FASE INDAGINE →';
+      }
       modal.classList.remove('hidden');
     }
 
     function closeDawnModal() {
       const modal = document.getElementById('modal-dawn');
       if (modal) modal.classList.add('hidden');
+      if (pendingDawnAfterMedaglione) {
+        const ctx = pendingDawnAfterMedaglione;
+        pendingDawnAfterMedaglione = null;
+        openMedaglioneModal(ctx.deadIds, ctx.dawnMessages, ctx.nextCycleNum);
+      }
     }
 
     function openConfirmModal(title, message, onConfirm) {
@@ -2989,11 +3000,16 @@
 
       state.nightProtections = [];
 
+      // Prima risolvi la Fase Tarantismo e annuncia i morti all'alba
+      state.cycle = nextCycleNum;
+      state.phase = 'indagine';
+      resetTimer();
       saveState();
       renderAll();
 
       if (announcedDeadIds.length > 0) {
-        openMedaglioneModal(announcedDeadIds, dawnMessages, nextCycleNum);
+        pendingDawnAfterMedaglione = { deadIds: announcedDeadIds, dawnMessages, nextCycleNum };
+        openDawnModal(dawnMessages, state.cycle, true);
         return;
       }
 
@@ -3003,15 +3019,11 @@
         return;
       }
 
-      state.cycle = nextCycleNum;
-      state.phase = 'indagine';
-      resetTimer();
-      saveState();
-      renderAll();
-      openDawnModal(dawnMessages, state.cycle);
+      openDawnModal(dawnMessages, state.cycle, false);
     }
 
     let pendingMedaglioneContext = null;
+    let pendingDawnAfterMedaglione = null;
 
     function openMedaglioneModal(deadIds, dawnMessages, nextCycleNum) {
       pendingMedaglioneContext = { deadIds, dawnMessages, nextCycleNum };
@@ -3061,19 +3073,19 @@
             p.alive = true;
             p.handCount = Math.max(0, (p.handCount || 0) - 1);
             const entry = {
-              cycle: state.cycle,
+              cycle: Math.max(1, nextCycleNum - 1),
               phase: 'Tarantismo',
               type: 'Difesa',
               actorName: p.name,
               cardTitle: '#29 Carta Medaglione',
               targetName: p.name,
               cancelled: false,
-              note: 'Annulla morte notturna a fine Fase Tarantismo'
+              note: 'Annulla morte notturna dopo annuncio alba'
             };
             state.actionLogs.unshift(entry);
             const medMsg = `🏅 Carta Medaglione (#29): ${p.name} annulla la morte notturna e resta in vita!`;
             updatedDawnMessages.push(medMsg);
-            addChronicle(`[Notte ${state.cycle}] ${medMsg}`);
+            addChronicle(`[Notte ${Math.max(1, nextCycleNum - 1)}] ${medMsg}`);
           }
         });
         const remainingDead = deadIds.filter(id => !checkedIds.includes(id));
@@ -3096,7 +3108,9 @@
       resetTimer();
       saveState();
       renderAll();
-      openDawnModal(updatedDawnMessages, state.cycle);
+      if (checkedIds.length > 0) {
+        openDawnModal(updatedDawnMessages, state.cycle, false);
+      }
     }
 
     function checkVictoryConditions() {
