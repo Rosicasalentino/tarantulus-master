@@ -2291,8 +2291,7 @@
         actorName: actor.name,
         cardTitle: card.title,
         targetName: target ? target.name : actor.name,
-        cancelled,
-        note
+        cancelled
       };
       state.actionLogs.unshift(entry);
 
@@ -2335,6 +2334,11 @@
             if (actor.handCount < 3) actor.handCount += 1;
             if (opp && opp.handCount < 3) opp.handCount += 1;
             addChronicle(`[Difendi] ${actor.name} gioca #04 Grazia di San Paolo! Ballottaggio annullato: ${opp ? opp.name : 'Avversario'} prende +1 pt ed entrambi ripescano 1 carta.`);
+            if (checkVictoryConditions()) {
+              saveState();
+              renderAll();
+              return;
+            }
             state.phase = 'tarantismo';
             saveState();
             renderAll();
@@ -2387,7 +2391,6 @@
           break;
       }
 
-      document.getElementById('bal-note').value = '';
       document.getElementById('bal-cancelled').checked = false;
       saveState();
       renderAll();
@@ -3044,7 +3047,7 @@
           const protectedByCard = state.nightProtections.includes(victim.id);
           const protectedByTamburellista = tamburellista && tamburellistaTargetId === victim.id;
           const protectedByLaurieddri = violinista && state.players.some(p => !p.alive) && laurieddriVisitId === victim.id;
-          const protectedBySacristanuTabacchina = sacristanu && sacristanu.alive && !nightDeaths.some(d => d.id === sacristanu.id) && victim.isTabacchina && victim.id !== 'tarantata';
+          const protectedBySacristanuTabacchina = sacristanu && sacristanu.alive && !nightDeaths.some(d => d.id === sacristanu.id) && victim.isTabacchina && victim.roleId !== 'tarantata';
           const immuneSacristanu = victim.roleId === 'sacristanu';
 
           if (protectedByTamburellista) {
@@ -3195,8 +3198,7 @@
               actorName: p.name,
               cardTitle: '#29 Carta Medaglione',
               targetName: p.name,
-              cancelled: false,
-              note: 'Annulla morte notturna dopo annuncio alba'
+              cancelled: false
             };
             state.actionLogs.unshift(entry);
             const medMsg = `🏅 Carta Medaglione (#29): ${p.name} annulla la morte notturna e resta in vita!`;
